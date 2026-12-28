@@ -142,8 +142,8 @@ stays readable at 1080p. At 8 it is 0.5, which does not for text-heavy pages. So
 | Trainer | Columns at 4/N. The XP bar holds 30 segments instead of 20 with no change in width | Compact columns: icon, name and the train buttons; description shown for the focused column only |
 | Surgeon | Pages at 4/N, beasts behind at the same ratio | Online: your own page full size in the centre, the others as small tiles showing beast and chosen surgery. Local: 4/N and accept small text |
 | Pre-game lobby | Six gates in one row: pages at 4/N and the camera pulled back so the cloned cells fit | Two tiers of four cells, or a wider room; needs a look at the scene |
-| Results, final stats | Rows at 4/N | Same, or page through players |
-| End-of-run podium | New stand positions beside the four-player set | Second row behind |
+| Results, final stats | Built: pages keep their size, gap 150 to 30, row at 0.957 for six | Page through players |
+| End-of-run podium | Built: two of the game's statue sets side by side (3 + 3, 3 + 2), camera moved back | Stepped: second set on a taller pedestal behind |
 
 Answers to the three layout questions:
 
@@ -203,7 +203,7 @@ and screen rectangles from the running game.
 - Whether eight players fit in the fight camera, and frame time with more enemies.
 - The 3D rooms (lobby cells, trainer, surgeon line-up) were measured as UI rectangles only; camera and prop positions
   for 5+ need a pass in the running game.
-- Kick, Twitch polls, host migration and the individual boss scripts were not read.
+- Kick, Twitch polls and host migration were not read. The boss scripts were (`CHANGELOG.md`): no per-player limits.
 - Dense slots: several arrays are sized by player count but indexed by slot, so a gap after a disconnect would throw.
   True at four players too; the lobby work must keep slots without gaps.
 
@@ -242,5 +242,7 @@ Wrong or missing:
 - Player 5's button glyphs show the global device (slot 4 is `eInputSource.GLOBAL`).
 
 Afflictions across six: fight, healer, trainer and surgeon checked in local co-op with injuries on players 5 and 6
-(`CHANGELOG.md`). Not run yet: boss, results and podium, restore of a saved run, anything online.
+(`CHANGELOG.md`). Boss fights, the surgeon after a boss, win and loss endings, podium and final stats checked with six
+(`CHANGELOG.md`); enemy budget and big boss health are extended to five and six (`Balance.cs`, `[Balance]` config).
+Not run yet: restore of a saved run, anything online.
 Do not copy a `ChainAttachmentPoint`: a second one under the ring made memory run away in the hub (see `CHANGELOG.md`).

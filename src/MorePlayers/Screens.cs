@@ -140,18 +140,43 @@ namespace MorePlayers
 
         internal static void ShopCard(UILobbyShopSelectionPage card) => Grow.List(card.playerIndicatorsFocus, Cap);
 
-        // UIGameResultCrowd.Initialise (94F0B0) makes one page per client under pageLayout.
+        const float CrowdWidth = 2440f, CrowdGap = 30f;
+
+        // UIGameResultCrowd.Initialise (94F0B0) makes one page per client under pageLayout: 400 wide, gap 150.
         internal static void CrowdPages(UIGameResultCrowd ui)
         {
             var pages = ui.pages;
-            if (pages == null || ui.pageLayout == null) return;
-            Rows.Fit(ui.pageLayout.transform.TryCast<RectTransform>(), pages.Count > Stock ? (float)Stock / pages.Count : 1f, 1f);
+            var group = ui.pageLayout == null ? null : ui.pageLayout.TryCast<HorizontalOrVerticalLayoutGroup>();
+            if (pages == null || pages.Count == 0 || group == null) return;
+            Tight(group, pages[0].transform.TryCast<RectTransform>(), pages.Count, CrowdWidth, CrowdGap);
+        }
+
+        // UIGameResultFinalStats.Initialise (959540) makes one group page per client: 400 wide, gap 150.
+        internal static void FinalStatsPages(UIGameResultFinalStats ui)
+        {
+            var pages = ui.groupPlayerPages;
+            var group = ui.groupPlayerPageLayout == null ? null : ui.groupPlayerPageLayout.TryCast<HorizontalOrVerticalLayoutGroup>();
+            if (pages == null || pages.Count == 0 || group == null) return;
+            Tight(group, pages[0].transform.TryCast<RectTransform>(), pages.Count, CrowdWidth, CrowdGap);
+        }
+
+        static readonly System.Collections.Generic.Dictionary<int, float> _rowGap = new();
+
+        // Above four pages: the row's gap shrinks to `gap` and the row scales down only as far as `width` needs.
+        static void Tight(HorizontalOrVerticalLayoutGroup group, RectTransform page, int n, float width, float gap)
+        {
+            var row = group.transform.TryCast<RectTransform>();
+            if (!_rowGap.TryGetValue(group.GetInstanceID(), out float stock)) _rowGap[group.GetInstanceID()] = stock = group.spacing;
+            group.spacing = n > Stock ? gap : stock;
+            Rows.Fit(row, 1f, 1f);
+            if (n <= Stock || page == null) return;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(row);
+            Rows.Fit(row, Mathf.Min(1f, width / (n * page.rect.width + (n - 1) * gap)), 1f);
         }
 
         internal static void SurgeonUi(UILobbySurgeon ui) => Grow.List(ui.playerCursors, Cap);
 
         const float SurgeonWidth = 2440f, SurgeonGap = 20f;
-        static readonly System.Collections.Generic.Dictionary<int, float> _surgeonGap = new();
 
         // Pages are 500 wide in a horizontal group with a gap of 100; the stock four fill 2300 of 2560.
         internal static void SurgeonPages(UILobbySurgeon ui)
@@ -159,15 +184,7 @@ namespace MorePlayers
             var pages = ui.playerPages;
             var group = ui.playerLayoutGroup == null ? null : ui.playerLayoutGroup.TryCast<HorizontalOrVerticalLayoutGroup>();
             if (pages == null || pages.Count == 0 || group == null) return;
-            var row = group.transform.TryCast<RectTransform>();
-            if (!_surgeonGap.TryGetValue(group.GetInstanceID(), out float gap)) _surgeonGap[group.GetInstanceID()] = gap = group.spacing;
-            int n = pages.Count;
-            group.spacing = n > Stock ? SurgeonGap : gap;
-            Rows.Fit(row, 1f, 1f);
-            if (n <= Stock) return;
-            LayoutRebuilder.ForceRebuildLayoutImmediate(row);
-            float page = pages[0].transform.TryCast<RectTransform>().rect.width;
-            Rows.Fit(row, Mathf.Min(1f, SurgeonWidth / (n * page + (n - 1) * SurgeonGap)), 1f);
+            Tight(group, pages[0].transform.TryCast<RectTransform>(), pages.Count, SurgeonWidth, SurgeonGap);
         }
 
         // SetupEnvironment (847AB0): models 1.15 apart on a line; set piece k is active only when k == players - 1.

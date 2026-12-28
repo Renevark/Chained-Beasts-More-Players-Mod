@@ -17,6 +17,7 @@ namespace MorePlayers
 
         internal static ManualLogSource L;
         internal static int BarSlots = 5;
+        internal static float Base5 = 3f, Base6 = 3.35f, Factor5 = 1.27f, Factor6 = 1.31f;
         Harmony _harmony;
         int _failed;
 
@@ -27,6 +28,10 @@ namespace MorePlayers
                 "Raise the player limit to " + Capacity + ". Local co-op only for now: do not join or host online games with this on.");
             if (!enabled.Value) { L.LogInfo("More Players is off (General/Enabled)."); return; }
             BarSlots = Config.Bind("Layout", "PlayerBarSlots", 5, "Slots per row of a page in the bottom player bar above four players; the rest scroll. 7 shows all (smallest), 4 gives the largest icons.").Value;
+            Base5 = UnityEngine.Mathf.Clamp(Config.Bind("Balance", "EnemyBudgetFive", 3f, "Enemy budget and big boss health base for five players. The game's own values: 1.6 for two players, 2.15 for three, 2.6 for four.").Value, 0.5f, 20f);
+            Base6 = UnityEngine.Mathf.Clamp(Config.Bind("Balance", "EnemyBudgetSix", 3.35f, "The same for six players.").Value, 0.5f, 20f);
+            Factor5 = UnityEngine.Mathf.Clamp(Config.Bind("Balance", "DifficultyFactorFive", 1.27f, "Second factor on the same two values for five players. The game's own: 1.08, 1.1536, 1.218 for two, three, four.").Value, 0.5f, 20f);
+            Factor6 = UnityEngine.Mathf.Clamp(Config.Bind("Balance", "DifficultyFactorSix", 1.31f, "The same for six players.").Value, 0.5f, 20f);
             if (!IL2CPPChainloader.Instance.Plugins.ContainsKey(MoreColors))
             {
                 L.LogError("More Players needs More Colors: every player needs a colour of their own. Nothing was changed.");
@@ -78,6 +83,15 @@ namespace MorePlayers
             Patch(typeof(SurgeryGenerator), nameof(SurgeryGenerator.GetSurgeries), null, nameof(Hooks.SurgeriesPost));
             Patch(typeof(RunDataManager), nameof(RunDataManager.PerformSurgeryRpc), nameof(Hooks.SurgeryPre), null, finalizer: nameof(Hooks.SurgeryFinal));
             Patch(typeof(StringManager), nameof(StringManager.GetSurgeryDesc), nameof(Hooks.SurgeryDescPre), null, finalizer: nameof(Hooks.SurgeryDescFinal));
+            Patch(typeof(DifficultyConfig), nameof(DifficultyConfig.GetPlayerCountMultiplier), null, nameof(Hooks.CountFactorPost));
+            Patch(typeof(GladiatorConsts), "get_PlayerCountLevelDifficultyMultiplier", null, nameof(Hooks.LevelBudgetPost));
+            Patch(typeof(GladiatorConsts), nameof(GladiatorConsts.GetEnemyDayDamageScalingMultiplier), null, nameof(Hooks.DayScalingPost));
+            Patch(typeof(GladiatorConsts), nameof(GladiatorConsts.DownedPlayerWaveSpeedUp), null, nameof(Hooks.DownedSpeedUpPost));
+            Patch(typeof(GladiatorConsts), "get_CrowdMaxSupportMultiplier", null, nameof(Hooks.CrowdSupportPost));
+            Patch(typeof(CrowdManager), nameof(CrowdManager.GetMaxSupportFromEnemy), null, nameof(Hooks.SupportPerHealthPost));
+            Patch(typeof(WaveDef), nameof(WaveDef.GenerateWave), nameof(Hooks.WavePre), null);
+            Patch(typeof(RunEndPoses), nameof(RunEndPoses.Initialise), null, nameof(Hooks.PodiumPost));
+            Patch(typeof(UIGameResultFinalStats), nameof(UIGameResultFinalStats.Initialise), null, nameof(Hooks.FinalStatsPost));
             if (_failed > 0 || !Patcher.Apply(Capacity))
             {
                 _harmony.UnpatchSelf();

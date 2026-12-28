@@ -274,6 +274,60 @@ namespace MorePlayers
             return __exception;
         }
 
+        internal static void FinalStatsPost(UIGameResultFinalStats __instance)
+        {
+            try { Screens.FinalStatsPages(__instance); }
+            catch (Exception e) { Fail(nameof(FinalStatsPost), e); }
+        }
+
+        internal static void PodiumPost(RunEndPoses __instance)
+        {
+            try { Podium.Arrange(__instance); }
+            catch (Exception e) { Fail(nameof(PodiumPost), e); }
+        }
+
+        internal static void CountFactorPost(DifficultyConfig __instance, int playerCount, ref float __result)
+        {
+            try { Balance.CountFactor(__instance, playerCount, ref __result); }
+            catch (Exception e) { Fail(nameof(CountFactorPost), e); }
+        }
+
+        internal static void LevelBudgetPost(ref float __result)
+        {
+            try { Balance.LevelBudget(ref __result); }
+            catch (Exception e) { Fail(nameof(LevelBudgetPost), e); }
+        }
+
+        internal static void DayScalingPost(EnemyTier tier, bool isHealthNotDamage, ref float __result)
+        {
+            try { Balance.DayScaling(tier, isHealthNotDamage, ref __result); }
+            catch (Exception e) { Fail(nameof(DayScalingPost), e); }
+        }
+
+        internal static void DownedSpeedUpPost(int playerCount, ref float __result)
+        {
+            try { Balance.DownedSpeedUp(playerCount, ref __result); }
+            catch (Exception e) { Fail(nameof(DownedSpeedUpPost), e); }
+        }
+
+        internal static void CrowdSupportPost(ref float __result)
+        {
+            try { Balance.CrowdSupport(ref __result); }
+            catch (Exception e) { Fail(nameof(CrowdSupportPost), e); }
+        }
+
+        internal static void SupportPerHealthPost(ref float __result)
+        {
+            try { Balance.SupportPerHealth(ref __result); }
+            catch (Exception e) { Fail(nameof(SupportPerHealthPost), e); }
+        }
+
+        internal static void WavePre()
+        {
+            try { Balance.EliteBonus(); }
+            catch (Exception e) { Fail(nameof(WavePre), e); }
+        }
+
         // Four weapon racks and four rack types exist; the count is max(2, players) with no upper bound.
         internal static void DayOptionsPost(RunDataManager __instance)
         {

@@ -80,6 +80,58 @@ namespace MorePlayers
             return sb.ToString();
         }
 
+        // "call MorePlayers.AfflictAid.Fight x": the player-count multipliers and every live enemy with its health.
+        internal static string Fight(string arg)
+        {
+            var sb = new StringBuilder();
+            int n = PlayerManager.Instance.PlayerCount;
+            sb.Append($"players {n} | budget {GladiatorConsts.PlayerCountLevelDifficultyMultiplier:0.###} | boss health {GladiatorConsts.GetEnemyDayDamageScalingMultiplier(EnemyTier.BigBoss, true):0.###}");
+            sb.Append($" | pleb health {GladiatorConsts.GetEnemyDayDamageScalingMultiplier(EnemyTier.Pleb, true):0.###} damage {GladiatorConsts.GetEnemyDayDamageScalingMultiplier(EnemyTier.Pleb, false):0.###}");
+            sb.Append($" | downed speed-up {GladiatorConsts.DownedPlayerWaveSpeedUp(n):0.##} | crowd {GladiatorConsts.CrowdMaxSupportMultiplier:0.###} | elite per player {GladiatorConsts.EliteUpgradePercPerExtraPlayer:0.###} | max enemies {GladiatorConsts.MaxEnemies}");
+            var manager = UnityEngine.Object.FindObjectOfType<EnemyManager>();
+            if (manager == null) return sb.ToString();
+            sb.Append($" | wave {manager.currentWave.Value} | enemies {manager.currentEnemies.Count}:");
+            for (int i = 0; i < manager.currentEnemies.Count; i++)
+            {
+                var e = manager.currentEnemies[i];
+                if (e != null) sb.Append($" {e.name.Replace("(Clone)", "")} {e.health.Value}/{e.MaxHealth}");
+            }
+            return sb.ToString();
+        }
+
+        // "call MorePlayers.AfflictAid.Hurt <percent>": damages every big boss by that share of its full health.
+        internal static string Hurt(string arg)
+        {
+            var manager = UnityEngine.Object.FindObjectOfType<EnemyManager>();
+            if (manager == null) return "no fight";
+            ulong source = PlayerManager.Instance.players[0].NetworkObjectId;
+            var sb = new StringBuilder();
+            var bosses = manager.currentBigBosses;
+            for (int i = 0; i < bosses.Count; i++)
+            {
+                var e = bosses[i];
+                if (e == null) continue;
+                int damage = (int)(e.MaxHealth * float.Parse(arg, System.Globalization.CultureInfo.InvariantCulture) / 100f);
+                e.TakeDamageRpc(damage, source, false, DamageType.Slash, false, false, false, false, new Unity.Netcode.RpcParams());
+                sb.Append($"{e.name.Replace("(Clone)", "")} -{damage} -> {e.health.Value}/{e.MaxHealth} ");
+            }
+            return sb.Length == 0 ? "no big boss" : sb.ToString();
+        }
+
+        // "call MorePlayers.AfflictAid.Stuns x": which players show the stunned effect right now.
+        internal static string Stuns(string arg)
+        {
+            var sb = new StringBuilder();
+            var players = PlayerManager.Instance.players;
+            for (int i = 0; i < players.Count; i++)
+            {
+                var p = players[i];
+                bool stunned = p.stunnedPFX != null && p.stunnedPFX.isPlaying;
+                sb.Append($"P{p.PlayerIndex + 1}:{(stunned ? "stunned" : "-")} ");
+            }
+            return sb.ToString();
+        }
+
         internal static string Modes(string arg)
         {
             var library = GameLibrary.Instance;
