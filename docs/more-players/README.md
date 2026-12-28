@@ -143,7 +143,7 @@ stays readable at 1080p. At 8 it is 0.5, which does not for text-heavy pages. So
 | Surgeon | Pages at 4/N, beasts behind at the same ratio | Online: your own page full size in the centre, the others as small tiles showing beast and chosen surgery. Local: 4/N and accept small text |
 | Pre-game lobby | Six gates in one row: pages at 4/N and the camera pulled back so the cloned cells fit | Two tiers of four cells, or a wider room; needs a look at the scene |
 | Results, final stats | Built: pages keep their size, gap 150 to 30, row at 0.957 for six | Page through players |
-| End-of-run podium | Built: two of the game's statue sets side by side (3 + 3, 3 + 2), camera moved back | Stepped: second set on a taller pedestal behind |
+| End-of-run podium | Built: two of the game's statue sets side by side (3 + 3, 3 + 2), camera moved back; chosen over 4 + 2 and the stepped candidates | None |
 
 Answers to the three layout questions:
 
