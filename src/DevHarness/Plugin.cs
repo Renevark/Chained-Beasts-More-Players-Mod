@@ -1,0 +1,136 @@
+using System;
+using System.Reflection;
+using BepInEx;
+using BepInEx.Logging;
+using BepInEx.Unity.IL2CPP;
+using HarmonyLib;
+using Il2CppInterop.Runtime.Injection;
+using UnityEngine;
+
+namespace CbDev
+{
+    [BepInPlugin(Guid, "CB Dev Harness", "0.1.0")]
+    public class Plugin : BasePlugin
+    {
+        public const string Guid = "cb.devharness";
+        internal static ManualLogSource L;
+        internal static int WinX, WinY, WinW = 1280, WinH = 720;
+        internal static bool HasWindowRect;
+
+        public override void Load()
+        {
+            L = Log;
+            if (Environment.GetEnvironmentVariable("CB_DEV") != "1") { L.LogInfo("CB_DEV not set, idle."); return; }
+
+            var rect = Environment.GetEnvironmentVariable("CB_DEV_WINDOW");
+            if (!string.IsNullOrEmpty(rect))
+            {
+                var p = rect.Split(',');
+                if (p.Length == 4 && int.TryParse(p[0], out WinX) && int.TryParse(p[1], out WinY)
+                    && int.TryParse(p[2], out WinW) && int.TryParse(p[3], out WinH)) HasWindowRect = true;
+            }
+
+            Application.runInBackground = true;
+            try { AudioListener.volume = 0f; } catch (Exception e) { L.LogWarning("early mute failed: " + e.Message); }
+            var harmony = new Harmony(Guid);
+            PatchScreen(harmony);
+            var sandbox = Environment.GetEnvironmentVariable("CB_DEV_SAVEDIR");
+            bool sandboxed = !string.IsNullOrEmpty(sandbox);
+            if (sandboxed ? !RedirectSaves(harmony, sandbox) : Environment.GetEnvironmentVariable("CB_DEV_NOSAVE") != "0") BlockSaves(harmony);
+            BlockSteamStats(harmony);
+
+            ClassInjector.RegisterTypeInIl2Cpp<DevDriver>();
+            var go = new GameObject("CbDevHarness");
+            UnityEngine.Object.DontDestroyOnLoad(go);
+            go.hideFlags = HideFlags.HideAndDontSave;
+            go.AddComponent<DevDriver>();
+            L.LogInfo($"dev harness active, window {(HasWindowRect ? $"{WinX},{WinY} {WinW}x{WinH}" : "unplaced")}");
+        }
+
+        static void PatchScreen(Harmony h)
+        {
+            var prefix = new HarmonyMethod(typeof(Plugin).GetMethod(nameof(ForceWindowed), BindingFlags.Static | BindingFlags.NonPublic));
+            foreach (var m in typeof(Screen).GetMethods(BindingFlags.Public | BindingFlags.Static))
+            {
+                if (m.Name != "SetResolution" && m.Name != "set_fullScreen" && m.Name != "set_fullScreenMode") continue;
+                try { h.Patch(m, prefix: prefix); }
+                catch (Exception e) { L.LogWarning($"screen patch {m} failed: {e.Message}"); }
+            }
+        }
+
+        // Test runs must not touch the player's save unless CB_DEV_NOSAVE=0.
+        static void BlockSaves(Harmony h)
+        {
+            var save = Type.GetType("PersistentData, Assembly-CSharp")?.GetMethod("Save", BindingFlags.Public | BindingFlags.Static);
+            if (save == null) { L.LogWarning("PersistentData.Save not found, saves are NOT blocked"); return; }
+            h.Patch(save, prefix: new HarmonyMethod(typeof(Plugin).GetMethod(nameof(SkipSave), BindingFlags.Static | BindingFlags.NonPublic)));
+            L.LogInfo("save writes blocked");
+        }
+
+        static bool SkipSave() => false;
+
+        static string _saveDir;
+
+        // Every save read and write asks PlatformFileUtility.PersistentDataPath for its folder (10 call sites, 0xA43590).
+        static bool RedirectSaves(Harmony h, string dir)
+        {
+            try
+            {
+                var getter = Type.GetType("PlatformFileUtility, Assembly-CSharp")?.GetProperty("PersistentDataPath", BindingFlags.Public | BindingFlags.Static)?.GetGetMethod();
+                if (getter == null) throw new MissingMethodException("PlatformFileUtility.PersistentDataPath");
+                _saveDir = System.IO.Path.GetFullPath(dir);
+                System.IO.Directory.CreateDirectory(_saveDir);
+                h.Patch(getter, postfix: new HarmonyMethod(typeof(Plugin).GetMethod(nameof(UseSaveDir), BindingFlags.Static | BindingFlags.NonPublic)));
+                string now = (string)getter.Invoke(null, null);
+                if (!string.Equals(now, _saveDir, StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("the game still reports " + now);
+                L.LogInfo("save folder redirected to " + _saveDir);
+                return true;
+            }
+            catch (Exception e)
+            {
+                L.LogError("save folder redirect failed, saves stay blocked: " + e.Message);
+                return false;
+            }
+        }
+
+        static void UseSaveDir(ref string __result) => __result = _saveDir;
+
+        // Test runs must never reach the player's Steam achievements or stats.
+        static void BlockSteamStats(Harmony h)
+        {
+            const BindingFlags any = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance | BindingFlags.DeclaredOnly;
+            var skip = new HarmonyMethod(typeof(Plugin).GetMethod(nameof(SkipSave), BindingFlags.Static | BindingFlags.NonPublic));
+            var skipTrue = new HarmonyMethod(typeof(Plugin).GetMethod(nameof(SkipTrue), BindingFlags.Static | BindingFlags.NonPublic));
+            int n = 0;
+            foreach (var name in new[] { "Platforms.Steam", "Platforms.Standalone" })
+                foreach (var m in Type.GetType(name + ", Assembly-CSharp")?.GetMethods(any) ?? Array.Empty<MethodInfo>())
+                    if (m.Name == "UpdateAchievement") n += Try(h, m, skip);
+            var writers = new[] { "SetAchievement", "ClearAchievement", "SetStat", "StoreStats", "IndicateAchievementProgress", "ResetAllStats" };
+            foreach (var m in Type.GetType("Steamworks.SteamUserStats, com.rlabrecque.steamworks.net")?.GetMethods(any) ?? Array.Empty<MethodInfo>())
+                if (Array.IndexOf(writers, m.Name) >= 0 && m.ReturnType == typeof(bool)) n += Try(h, m, skipTrue);
+            if (n < 8) L.LogError($"only {n} Steam stats writer(s) blocked; achievements may NOT be safe");
+            else L.LogInfo($"Steam achievements and stats blocked ({n} methods)");
+        }
+
+        static int Try(Harmony h, MethodBase m, HarmonyMethod prefix)
+        {
+            try { h.Patch(m, prefix: prefix); return 1; }
+            catch (Exception e) { L.LogError($"patch {m.DeclaringType?.Name}.{m.Name} failed: {e.Message}"); return 0; }
+        }
+
+        static bool SkipTrue(ref bool __result) { __result = true; return false; }
+
+        static void ForceWindowed(MethodBase __originalMethod, object[] __args)
+        {
+            var ps = __originalMethod.GetParameters();
+            for (int i = 0; i < ps.Length; i++)
+            {
+                var t = ps[i].ParameterType;
+                if (t == typeof(bool)) __args[i] = false;
+                else if (t == typeof(FullScreenMode)) __args[i] = FullScreenMode.Windowed;
+                else if (t == typeof(int) && i == 0) __args[i] = WinW;
+                else if (t == typeof(int) && i == 1) __args[i] = WinH;
+            }
+        }
+    }
+}

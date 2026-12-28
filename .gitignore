@@ -1,0 +1,16 @@
+# build output
+bin/
+obj/
+tools/RvaDump/out/
+dist/
+
+# generated from the game binary (rebuild with the commands in CLAUDE.md)
+decomp/
+gh/proj/
+gh/out/
+gh/GameAssembly.dll
+gh/*_log.txt
+tools/xref_cache.npz
+
+# dev test instance state (run file, save backups, screenshots, texture dumps)
+tools/dev/state/
