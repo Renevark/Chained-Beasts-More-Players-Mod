@@ -1,0 +1,195 @@
+== 740E40 GameServerLobby/UIState::System.Void .ctor()  [GameServerLobby.c:10]
+  740E95  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461506b]  >>  call 0x53da80
+  740EBD  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x4615043]  >>  call 0x53da80
+  740EE5  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461f403]  >>  call 0x53da80
+  740F0D  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461f3db]  >>  call 0x53da80
+  740F32  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461f3b6]  >>  call 0x53da80
+  740F57  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461f391]  >>  call 0x53da80
+  740F7C  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461f36c]  >>  call 0x53da80
+  740FA1  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461f347]  >>  call 0x53da80
+  740FC6  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461f322]  >>  call 0x53da80
+  740FEB  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461f2fd]  >>  call 0x53da80
+  741009  ba 04 00 00 00        mov edx, 4                   ->new[]  | call 0x53d9f0  >>  mov rcx, qword ptr [rip + 0x461f2d3]
+  741035  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461f2b3]  >>  call 0x53da80
+  74105A  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461f28e]  >>  call 0x53da80
+  74107F  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461f269]  >>  call 0x53da80
+  7410A7  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461f241]  >>  call 0x53da80
+  7410D2  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x4614e2e]  >>  call 0x53da80
+  7410FD  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x4614e03]  >>  call 0x53da80
+  741128  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x4614dd8]  >>  call 0x53da80
+  741153  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x4614dad]  >>  call 0x53da80
+  74117E  ba 0c 00 00 00        mov edx, 0xc                 ->new[]  | mov rcx, qword ptr [rip + 0x461f16a]  >>  call 0x53da80
+  7411A5  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461f143]  >>  call 0x53da80
+  7411D0  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461f118]  >>  call 0x53da80
+  7411F8  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461f0f0]  >>  call 0x53da80
+  741220  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461f0c8]  >>  call 0x53da80
+  741247  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461f0a1]  >>  call 0x53da80
+  74126E  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461f07a]  >>  call 0x53da80
+  741295  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461f053]  >>  call 0x53da80
+  7412BC  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461f02c]  >>  call 0x53da80
+  7412E3  ba 0c 00 00 00        mov edx, 0xc                 ->new[]  | mov rcx, qword ptr [rip + 0x461f005]  >>  call 0x53da80
+  741313  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x4614bed]  >>  call 0x53da80
+  741333  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x4614bcd]  >>  call 0x53da80
+  741353  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461ef95]  >>  call 0x53da80
+  741373  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461ef75]  >>  call 0x53da80
+  741393  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461ef55]  >>  call 0x53da80
+  7413B3  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461ef35]  >>  call 0x53da80
+  7413D3  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461ef15]  >>  call 0x53da80
+  7413F3  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461eef5]  >>  call 0x53da80
+  741413  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461eed5]  >>  call 0x53da80
+  741433  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461eeb5]  >>  call 0x53da80
+  741453  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461ee95]  >>  call 0x53da80
+  741473  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461ee75]  >>  call 0x53da80
+  741493  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461ee55]  >>  call 0x53da80
+  7414B3  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461ee35]  >>  call 0x53da80
+  7414D3  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461ee15]  >>  call 0x53da80
+  7414F6  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x4614a0a]  >>  call 0x53da80
+  741519  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x46149e7]  >>  call 0x53da80
+  74153C  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x46149c4]  >>  call 0x53da80
+  74155F  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x46149a1]  >>  call 0x53da80
+  741582  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461ed66]  >>  call 0x53da80
+  7415A5  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461ed43]  >>  call 0x53da80
+  7415C8  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461ed20]  >>  call 0x53da80
+  7415EB  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461ecfd]  >>  call 0x53da80
+  741612  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461ecd6]  >>  call 0x53da80
+  741639  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461ecaf]  >>  call 0x53da80
+  741660  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461ec88]  >>  call 0x53da80
+  741687  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x461ec61]  >>  call 0x53da80
+  7416F1  ba 0c 00 00 00        mov edx, 0xc                 ->new[]  | mov rcx, qword ptr [rip + 0x461ebf7]  >>  call 0x53da80
+  74175D  ba 0c 00 00 00        mov edx, 0xc                 ->new[]  | mov rcx, qword ptr [rip + 0x461eb8b]  >>  call 0x53da80
+  7418CC  c7 44 8a 20 03 00 00 00 mov dword ptr [rdx + rcx*4 + 0x20], 3  | jae 0x741b3f  >>  mov rdx, qword ptr [rsi]
+  741B1B  83 f8 04              cmp eax, 4                    | mov dword ptr [rdx + rcx*4 + 0x20], 0xffffffff  >>  jl 0x741880
+== 10F3290 GameServerLobby/UIState::System.Void NetworkSerialize(Unity.Netcode.BufferSerializer`1<T> serializer)  [GameServerLobby.c:433]
+  10F392C  83 fb 04              cmp ebx, 4                    | inc ebx  >>  jl 0x10f33c0
+== 7404A0 GameServerLobby/UIState::TattooType GetRestoreEquippedTattoo(System.Int32 slotIndex, System.Int32 slot)  [GameServerLobby.c:677]
+  7404A4  83 fa 03              cmp edx, 3                    | sub rsp, 0x28  >>  ja 0x7404d2
+== 740CB0 GameServerLobby/UIState::System.Void SetRestoreEquippedTattoo(System.Int32 slotIndex, System.Int32 slot, TattooType tattooType)  [GameServerLobby.c:708]
+  740CEB  83 fb 03              cmp ebx, 3                    | mov byte ptr [rip + 0x4937d2e], 1  >>  ja 0x740d14
+== 740040 GameServerLobby/UIState::TattooType GetEquippedTattoo(System.Int32 playerIndex, System.Int32 slot)  [GameServerLobby.c:756]
+  740044  83 fa 03              cmp edx, 3                    | sub rsp, 0x28  >>  ja 0x740072
+== 740BD0 GameServerLobby/UIState::System.Void SetEquippedTattoo(System.Int32 playerIndex, System.Int32 slot, TattooType tattooType)  [GameServerLobby.c:786]
+  740C0B  83 fb 03              cmp ebx, 3                    | mov byte ptr [rip + 0x4937e0f], 1  >>  ja 0x740c34
+== 740530 GameServerLobby/UIState::System.Boolean IsTattooEquipped(System.Int32 playerIndex, TattooType tattooType)  [GameServerLobby.c:834]
+  740545  41 83 f9 03           cmp r9d, 3                    | xor eax, eax  >>  ja 0x740573
+  740575  83 f8 03              cmp eax, 3                    | inc eax  >>  jl 0x740545
+== 73FF50 GameServerLobby/UIState::System.Int32 GetCursedTattooCount(System.Int32 playerIndex)  [GameServerLobby.c:1291]
+  73FF98  83 fe 03              cmp esi, 3                    | mov ebx, edi  >>  ja 0x74000a
+  74000C  83 fb 03              cmp ebx, 3                    | inc ebx  >>  jl 0x73ff98
+== 740090 GameServerLobby/UIState::System.Int32 GetFewestConnectedCursedTattoos()  [GameServerLobby.c:1355]
+  7400DE  83 fb 04              cmp ebx, 4                    | inc ebx  >>  jl 0x7400b0
+== 73FE50 GameServerLobby/UIState::System.Boolean AllConnectedPlayersHaveCursedTattoo()  [GameServerLobby.c:1401]
+  73FE9E  83 fb 04              cmp ebx, 4                    | inc ebx  >>  jl 0x73fe70
+== 740430 GameServerLobby/UIState::System.Int32 GetMostConnectedCursedTattoos()  [GameServerLobby.c:1449]
+  740474  83 fb 04              cmp ebx, 4                    | inc ebx  >>  jl 0x740446
+== 73FEE0 GameServerLobby/UIState::System.Boolean AnyConnectedPlayerHasCursedTattoo()  [GameServerLobby.c:1491]
+  73FF1B  83 fb 04              cmp ebx, 4                    | inc ebx  >>  jl 0x73fef0
+== 740A90 GameServerLobby/UIState::System.Void ResetTattoos(System.Int32 playerIndex)  [GameServerLobby.c:1529]
+  740A9D  83 fe 03              cmp esi, 3                    | mov rbp, rcx  >>  ja 0x740bb7
+  740BA4  83 fb 03              cmp ebx, 3                    | inc ebx  >>  jl 0x740b12
+== 740D90 GameServerLobby/UIState::System.Void SetState(System.Int32 playerIndex, GameServerLobby+eState state)  [GameServerLobby.c:1604]
+  740DC4  83 fb 03              cmp ebx, 3                    | mov byte ptr [rip + 0x4937c5d], 1  >>  ja 0x740deb
+== 7404F0 GameServerLobby/UIState::GameServerLobby+eState GetState(System.Int32 playerIndex)  [GameServerLobby.c:1645]
+  7404F4  83 fa 03              cmp edx, 3                    | sub rsp, 0x28  >>  ja 0x740513
+  740513  b8 03 00 00 00        mov eax, 3                    | ret   >>  add rsp, 0x28
+== 7405A0 GameServerLobby/UIState::System.Void ResetPlayer(System.Int32 playerIndex)  [GameServerLobby.c:1674]
+  7405C9  83 fb 03              cmp ebx, 3                    | mov byte ptr [rip + 0x4938459], 1  >>  ja 0x740a3e
+  740632  c7 44 98 20 03 00 00 00 mov dword ptr [rax + rbx*4 + 0x20], 3  | jae 0x740a76  >>  mov rax, qword ptr [rbp + 0x30]
+  7408DE  41 83 fe 03           cmp r14d, 3                   | inc r14d  >>  jl 0x740840
+  740A1A  83 fe 03              cmp esi, 3                    | inc esi  >>  jl 0x740980
+== 738350 GameServerLobby/PlayerSlot::System.Void .ctor(GameServerLobby controller, System.Int32 slotIndex)  [GameServerLobby.c:2125]
+  7383D7  ba 03 00 00 00        mov edx, 3                   ->new[]  | mov rcx, qword ptr [rip + 0x4623c11]  >>  call 0x53da80
+  7383F8  c7 87 80 00 00 00 03 00 00 00 mov dword ptr [rdi + 0x80], 3  | mov dword ptr [rdi + 0x6c], 0xffffffff  >>  cmp byte ptr [rip + 0x493ff89], 0
+== 735CB0 GameServerLobby/PlayerSlot::System.Void FlashNewlyEquippedTattoos(GameServerLobby+UIState uiState)  [GameServerLobby.c:2535]
+  735D4D  83 f8 03              cmp eax, 3                    | jne 0x735d73  >>  ja 0x735d73
+  735DDC  83 fa 03              cmp edx, 3                    | mov edx, dword ptr [rsi + 0x6c]  >>  ja 0x735e10
+== 736A40 GameServerLobby/PlayerSlot::System.Void Refresh(GameServerLobby+UIState uiState, System.Int32 playerIndex)  [GameServerLobby.c:3186]
+  736C09  bf 03 00 00 00        mov edi, 3                    | mov r13d, r15d  >>  mov dword ptr [rsp + 0x78], r15d
+  7373BE  83 e7 03              and edi, 3                    | sbb edi, edi  >>  mov dword ptr [rsp + 0x74], edi
+== 738210 GameServerLobby/PlayerSlot::System.Void .cctor()  [GameServerLobby.c:4154]
+  738243  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x4635405]  >>  call 0x53da80
+  7382F0  83 7a 18 03           cmp dword ptr [rdx + 0x18], 3  | mov dword ptr [rdx + 0x40], eax  >>  movss dword ptr [rsp + 0x20], xmm0
+== 73AD20 GameServerLobby/<GameStartingCoroutine>d__67::System.Boolean MoveNext()  [GameServerLobby.c:4285]
+  73B2A6  c7 47 10 03 00 00 00  mov dword ptr [rdi + 0x10], 3  | call 0x53d9f0  >>  jmp 0x73b1a3
+== 6FB6C0 GameServerLobby::System.Boolean get_IsOpenToJoin()  [GameServerLobby.c:4591]
+  6FB732  83 fb 04              cmp ebx, 4                    | inc ebx  >>  jl 0x6fb710
+== 6F2D00 GameServerLobby::System.Void OnNetworkSpawn()  [GameServerLobby.c:4635]
+  6F3168  83 fb 04              cmp ebx, 4                    | inc ebx  >>  jl 0x6f30e0
+  6F3B16  83 fb 03              cmp ebx, 3                    | inc ebx  >>  jl 0x6f3ad0
+== 6F4A40 GameServerLobby::System.Void Update()  [GameServerLobby.c:5492]
+  6F4CAA  83 f8 04              cmp eax, 4                    | call 0x2010  >>  jg 0x6f4cd5
+== 6E2E90 GameServerLobby::System.Void CommitClientPreferences()  [GameServerLobby.c:5684]
+  6E332C  83 f9 04              cmp ecx, 4                    | inc ecx  >>  jl 0x6e31a0
+== 6E29C0 GameServerLobby::System.Void BroadcastStateUpdateRpc(GameServerLobby+UIState uiState)  [GameServerLobby.c:5896]
+  6E2DE0  83 f8 04              cmp eax, 4                    | inc eax  >>  jl 0x6e2db4
+== 6F4610 GameServerLobby::System.Void StoreLocalPlayerPreferences()  [GameServerLobby.c:6081]
+  6F47EE  41 83 fe 03           cmp r14d, 3                   | mov r14, qword ptr [rdi + 0x20]  >>  ja 0x6f4740
+== 6F4240 GameServerLobby::System.Void SendStateRpc(GameServerLobby+UIState uiState, Unity.Netcode.RpcParams rpcParams = null)  [GameServerLobby.c:6363]
+  6F458F  83 f8 04              cmp eax, 4                    | inc eax  >>  jl 0x6f4557
+== 6F19E0 GameServerLobby::System.Void OnClientConnected(ClientIdentifier clientID)  [GameServerLobby.c:6746]
+  6F205F  83 fb 04              cmp ebx, 4                    | inc ebx  >>  jl 0x6f2020
+== 6F2180 GameServerLobby::System.Void OnClientDisconnected(ClientIdentifier clientID)  [GameServerLobby.c:7036]
+  6F239D  83 fb 04              cmp ebx, 4                    | inc ebx  >>  jl 0x6f2300
+== 6EF5E0 GameServerLobby::System.Void HandleSubmit(ClientIdentifier clientID)  [GameServerLobby.c:7526]
+  6EFBC2  41 83 ff 0c           cmp r15d, 0xc                 | ret   >>  je 0x6efbd8
+== 6E38F0 GameServerLobby::System.Int32 GetInviteSlotIndex()  [GameServerLobby.c:7762]
+  6E3954  83 f9 04              cmp ecx, 4                    | inc ecx  >>  jl 0x6e3935
+== 6E3780 GameServerLobby::System.Int32 GetDisplayNameClientIndex(System.Int32 playerIndex)  [GameServerLobby.c:7809]
+  6E37AA  83 f9 03              cmp ecx, 3                    | movsxd rcx, dword ptr [rcx + r8*4 + 0x20]  >>  ja 0x6e37c4
+== 6E3360 GameServerLobby::System.Void EnsureDisplayNameClientIndex(System.Int32 playerIndex)  [GameServerLobby.c:7849]
+  6E3390  83 f9 03              cmp ecx, 3                    | movsxd rcx, dword ptr [r10 + rcx]  >>  ja 0x6e33ac
+== 6F1670 GameServerLobby::System.Void NavigateDisplayNameClient(System.Int32 playerIndex, System.Int32 direction)  [GameServerLobby.c:7893]
+  6F16EF  83 f9 03              cmp ecx, 3                    | movsxd rcx, dword ptr [r15 + rcx]  >>  ja 0x6f1711
+  6F1734  83 fb 04              cmp ebx, 4                    | js 0x6f17cd  >>  jae 0x6f17cd
+== 6EBEC0 GameServerLobby::System.Void HandleNavigationRpc(ClientIdentifier clientID, System.Int32 navigationIdx)  [GameServerLobby.c:8036]
+  6EC602  ba 03 00 00 00        mov edx, 3                    | lea rcx, [r14*4 + 0x20]  >>  mov eax, dword ptr [rcx + r8]
+  6EC69B  83 ff 04              cmp edi, 4                    | inc edi  >>  jl 0x6ec694
+  6EC81B  83 ff 04              cmp edi, 4                    | inc edi  >>  jl 0x6ec7f0
+  6ECA37  83 ff 04              cmp edi, 4                    | inc edi  >>  jl 0x6eca30
+  6ECBE0  41 83 ff 0c           cmp r15d, 0xc                 | jmp 0x6ed088  >>  je 0x6ec6a0
+  6ECC20  bb 03 00 00 00        mov ebx, 3                    | jmp rax  >>  jmp 0x6ed097
+  6ECC7A  bb 04 00 00 00        mov ebx, 4                    | jne 0x6ecc81  >>  jmp 0x6ecca5
+  6ECDCD  bb 0c 00 00 00        mov ebx, 0xc                  | jmp 0x6ed097  >>  jmp 0x6ed097
+  6ECDE1  41 83 ff 0c           cmp r15d, 0xc                 | je 0x6ec6a0  >>  je 0x6ed092
+  6ECEC3  bb 04 00 00 00        mov ebx, 4                    | jmp 0x6ed097  >>  jmp 0x6ed097
+== 6E4200 GameServerLobby::System.Void HandleCancelRpc(ClientIdentifier clientID)  [GameServerLobby.c:8868]
+  6E4568  bb 03 00 00 00        mov ebx, 3                    | jne 0x6e456f  >>  jmp 0x6e4595
+  6E464C  bb 04 00 00 00        mov ebx, 4                    | jmp 0x6e499f  >>  jmp 0x6e499f
+  6E4660  bb 03 00 00 00        mov ebx, 3                    | jmp 0x6e499f  >>  jmp 0x6e499a
+== 6EE200 GameServerLobby::System.Void HandleSubmitRpc(ClientIdentifier clientID)  [GameServerLobby.c:9185]
+  6EE568  bb 03 00 00 00        mov ebx, 3                    | jne 0x6ee572  >>  jmp 0x6ef26d
+  6EE9F7  83 f9 04              cmp ecx, 4                    | inc ecx  >>  jl 0x6ee9d1
+  6EEA17  bb 04 00 00 00        mov ebx, 4                    | mov dword ptr [rax + rsi*4 + 0x20], r9d  >>  jmp 0x6ef26d
+  6EEA6A  bb 04 00 00 00        mov ebx, 4                    | movsxd rax, ecx  >>  mov dword ptr [rdx + rax*4 + 0x20], r11d
+  6EEC37  83 fa 04              cmp edx, 4                    | inc edx  >>  jl 0x6eebc6
+  6EED4C  83 fa 04              cmp edx, 4                    | inc edx  >>  jl 0x6eed00
+  6EED82  83 fb 04              cmp ebx, 4                    | mov dword ptr [r8 + r10*4 + 0x20], edx  >>  jl 0x6eecf0
+  6EED8E  41 83 fb 04           cmp r11d, 4                   | inc r11d  >>  jl 0x6eec80
+  6EF2E5  83 fb 04              cmp ebx, 4                    | inc ebx  >>  jl 0x6ef2a0
+== 6E5D80 GameServerLobby::System.Void HandleGameStart()  [GameServerLobby.c:9895]
+  6E6768  83 ff 03              cmp edi, 3                    | mov edi, r15d  >>  jge 0x6e67a5
+  6E6F50  83 fb 04              cmp ebx, 4                    | inc ebx  >>  jl 0x6e6e80
+== 6E2290 GameServerLobby::System.Void AssignPlayerColor(System.Int32 playerIndex, System.Int32 colorIndexPreference)  [GameServerLobby.c:11015]
+  6E237B  83 fb 04              cmp ebx, 4                    | inc ebx  >>  jl 0x6e2313
+  6E23BA  83 ff 04              cmp edi, 4                    | inc edi  >>  jge 0x6e2480
+== 6E55B0 GameServerLobby::System.Void HandleColorSelected(System.Int32 playerIndex, System.Int32 colorIndex)  [GameServerLobby.c:11126]
+  6E55F7  83 f8 04              cmp eax, 4                    | inc eax  >>  jl 0x6e55c0
+== 6E81C0 GameServerLobby::System.Void HandleNavigationColourSelectedRpc(ClientIdentifier clientID, System.Int32 colourIndex)  [GameServerLobby.c:12480]
+  6E8452  83 fe 03              cmp esi, 3                    | mov dword ptr [rbx + 0x20], r14d  >>  ja 0x6e84e7
+== 6E9110 GameServerLobby::System.Void HandleNavigationDisplayNameHoverRpc(ClientIdentifier clientID, System.Int32 clientIndex)  [GameServerLobby.c:14130]
+  6E93DB  83 fe 03              cmp esi, 3                    | je 0x6e9555  >>  ja 0x6e9555
+== 6EDD50 GameServerLobby::System.Void HandleRestoreCheckpointActivated()  [GameServerLobby.c:14637]
+  6EDDF4  83 f8 03              cmp eax, 3                    | js 0x6eddff  >>  jle 0x6ede02
+  6EDFEF  83 f9 04              cmp ecx, 4                    | mov dword ptr [rax + r9*4 + 0x20], r14d  >>  jl 0x6edf30
+== 6EE020 GameServerLobby::System.Void HandleRestoreCheckpointCancelled()  [GameServerLobby.c:14752]
+  6EE13B  b8 03 00 00 00        mov eax, 3                    | movsxd r8, ecx  >>  cmove eax, r9d
+  6EE1D9  83 f9 04              cmp ecx, 4                    | mov dword ptr [rax + r8*4 + 0x20], 0xffffffff  >>  jl 0x6ee110
+== 6E38D0 GameServerLobby::System.Int32 GetFocusableTattooSlotCount(ClientIdentifier clientID, GameServerLobby+eState playerState)  [GameServerLobby.c:16078]
+  6E38D6  b8 03 00 00 00        mov eax, 3                    | je 0x6e38dc  >>  ret 
+== 6F0AA0 GameServerLobby::System.Void HandleTattooSlotFocusedRpc(ClientIdentifier clientID, System.Int32 slot)  [GameServerLobby.c:16917]
+  6F0D66  b8 03 00 00 00        mov eax, 3                    | je 0x6f0d6d  >>  jmp 0x6f0d7c
+== 6F0E30 GameServerLobby::System.Void HandleTattooSlotSelectedRpc(ClientIdentifier clientID, System.Int32 slot)  [GameServerLobby.c:17068]
+  6F10FE  b8 03 00 00 00        mov eax, 3                    | je 0x6f1105  >>  jmp 0x6f1114
+== 6FB110 GameServerLobby::System.Void .ctor()  [GameServerLobby.c:17613]
+  6FB234  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x46650b4]  >>  call 0x53da80
+  6FB287  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, qword ptr [rip + 0x46789d9]  >>  call 0x53da80
+  6FB4EE  ba 04 00 00 00        mov edx, 4                   ->call EAC660  | mov r8, qword ptr [rip + 0x46764da]  >>  lea ecx, [rdx - 5]

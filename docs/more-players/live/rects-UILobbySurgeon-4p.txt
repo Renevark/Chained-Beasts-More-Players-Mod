@@ -1,0 +1,239 @@
+screen 1920x1080  root UIManager/Menus/UILobbySurgeon(Clone)
+UILobbySurgeon(Clone)  x 0..100%  y 0..100%  rect 2560x1440
+  InputBlock  x 0..100%  y 0..100%  rect 2560x1440
+  FadeGroup  x 0..100%  y 0..100%  rect 2560x1440
+    UIDialoguePortrait  x 1.3..38.8%  y 76.2..92.8%  rect 1280x320
+      Portrait  x 1.3..13.1%  y 74.9..99.4%  rect 400x470
+      Image  x 2.3..12%  y 77.6..81%  rect 330x65
+      Heading  x -0.3..14.7%  y 76.7..82.4%  rect 510x110
+    NightIndicator  x 83.9..99%  y 88.4..99.4%  rect 386x158
+      Text (off)  x 83.9..99%  y 88.4..99.4%  rect 386x158
+        Image  x 79.6..83.6%  y 90.2..97.6%  rect 104x107
+      UIDayProgress  x 68.2..99%  y 83.2..88.6%  rect 1000x100
+        Icon (off)  x 72.2..75.9%  y 83.2..89.9%  rect 121x122
+        Layout  x 85.4..99%  y 83.2..88.6%  rect 443x100  HorizontalLayoutGroup
+      TextGroup  x 83.2..98.8%  y 90.2..97.6%  rect 399x107  HorizontalLayoutGroup
+        Backing  x 82.7..100.5%  y 91.8..95.6%  rect 457x55
+        Image  x 83.2..87.3%  y 90.2..97.6%  rect 104x107
+        Text (1)  x 87.6..98.8%  y 90.9..96.9%  rect 285x87
+    MoneyPanel  x 86.1..100%  y 79.5..79.5%  rect 355x0
+      TransactionPanel  x 86.1..105.7%  y 77.4..81.6%  rect 502x60
+      CoinIcon  x 86.8..90%  y 77.1..82.3%  rect 82x75
+      Money  x 90.2..94.1%  y 77.4..81.4%  rect 100x58
+      MoneyDelta  x 96..99%  y 73.7..77.7%  rect 75x58
+        SignSymbol  x 96..96%  y 75.7..75.7%  rect 0x0
+      Arrow  x 94.5..95.7%  y 78.5..80.5%  rect 32x28
+      Cost  x 95.9..99.8%  y 77.4..81.4%  rect 100x58
+  Players  x 0..100%  y 47.9..47.9%  rect 2560x0  HorizontalLayoutGroup
+    UILobbySurgeonPlayerPage(Clone)  x 5.1..24.6%  y 21.2..74.7%  rect 500x770
+      BackFrame (off)  x 7.6..22.1%  y 47.7..73.9%  rect 369x377
+      OffsetContent  x 5.1..24.6%  y 46.9..75.3%  rect 500x410  VerticalLayoutGroup
+        ScrollBack  x 6.9..22.8%  y 47.3..71.1%  rect 408x342
+        ScrollBackPattern  x 10.3..19.1%  y 55..62.4%  rect 226x106
+        Description  x 9..20.7%  y 55.1..62.7%  rect 299x110
+        Header  x 8.6..21.1%  y 65.5..69.1%  rect 320x52
+        TooltipPrompt  x 8.4..8.4%  y 53.5..53.5%  rect 0x0
+        ScrollTop  x 4.8..24.9%  y 69..75.3%  rect 513x91
+        ScrollBottom  x 4.8..24.9%  y 46.9..53.2%  rect 513x91
+        SelectedOutline (off)  x 4..25.7%  y 40.7..77.7%  rect 555x534
+      UIPlayerInfoTooltip (off)  x 5.3..24.4%  y 77.1..94.4%  rect 490x250
+        Backing (1) (off)  x 16.1..34.3%  y 88..94.8%  rect 466x97
+        Backing (2) (off)  x 34.7..52.8%  y 87.9..94.7%  rect 466x97
+        Backing (3) (off)  x -2.9..15.3%  y 87.9..94.7%  rect 466x97
+        TooltipPanelBackground (1) (off)  x 24.8..43.9%  y 75.9..93.3%  rect 490x250
+        TooltipPanelBackgroundExtra (1) (off)  x 24.8..43.9%  y 75.9..93.3%  rect 490x250
+        Backing  x 5.9..24.1%  y 78.1..93.5%  rect 466x221
+        Pattern  x 6.8..22.9%  y 79.2..86%  rect 410x98
+        Frame  x 5.3..24.4%  y 77.1..94.4%  rect 490x250
+        TooltipPanelBackground (off)  x 5.3..24.4%  y 77.1..94.4%  rect 490x250
+        TooltipPanelBackgroundExtra (off)  x 5.3..24.4%  y 77.1..94.4%  rect 490x250
+        Frame (off)  x 5.3..24.4%  y 77.1..94.4%  rect 490x250
+        Description  x 7.2..22.5%  y 79.5..85.4%  rect 390x85
+        Icon (off)  x 13.5..16.2%  y 93.8..98.5%  rect 68x68
+        HeaderGroup  x 6.5..23.2%  y 86..91.9%  rect 426x84  VerticalLayoutGroup
+        StatusTooltips (off)  x 4.1..25.5%  y 95.7..130.4%  rect 548x500  VerticalLayoutGroup
+        Arrow (off)  x 7.9..9.7%  y 71..82.4%  rect 164x47
+      Actions  x 6.3..23.3%  y 24.7..46%  rect 435x308  VerticalLayoutGroup
+        Backing  x 6.3..23.3%  y 24.7..46%  rect 435x308
+        UILobbySurgeonPlayerAction(Clone)  x 6.3..23.3%  y 24.7..29.2%  rect 435x65
+        UILobbySurgeonPlayerAction(Clone)  x 6.3..23.3%  y 30.3..34.8%  rect 435x65
+        UILobbySurgeonPlayerAction(Clone)  x 6.3..23.3%  y 35.9..40.4%  rect 435x65
+        UILobbySurgeonPlayerAction(Clone)  x 6.3..23.3%  y 41.5..46%  rect 435x65
+    UILobbySurgeonPlayerPage(Clone)  x 28.5..48%  y 21.2..74.7%  rect 500x770
+      BackFrame (off)  x 31.1..45.5%  y 47.7..73.9%  rect 369x377
+      OffsetContent  x 28.5..48%  y 46.9..75.3%  rect 500x410  VerticalLayoutGroup
+        ScrollBack  x 30.3..46.3%  y 47.3..71.1%  rect 408x342
+        ScrollBackPattern  x 33.7..42.5%  y 55..62.4%  rect 226x106
+        Description  x 34.6..42%  y 55.1..62.7%  rect 190x110
+        Header  x 32..44.5%  y 65.5..69.1%  rect 320x52
+        TooltipPrompt  x 31.8..31.8%  y 53.5..53.5%  rect 0x0
+        ScrollTop  x 28.3..48.3%  y 69..75.3%  rect 513x91
+        ScrollBottom  x 28.3..48.3%  y 46.9..53.2%  rect 513x91
+        SelectedOutline (off)  x 27.4..49.1%  y 40.7..77.7%  rect 555x534
+      UIPlayerInfoTooltip (off)  x 28.7..47.9%  y 77.1..94.4%  rect 490x250
+        Backing (1) (off)  x 39.5..57.7%  y 88..94.8%  rect 466x97
+        Backing (2) (off)  x 58.1..76.3%  y 87.9..94.7%  rect 466x97
+        Backing (3) (off)  x 20.5..38.7%  y 87.9..94.7%  rect 466x97
+        TooltipPanelBackground (1) (off)  x 48.2..67.4%  y 75.9..93.3%  rect 490x250
+        TooltipPanelBackgroundExtra (1) (off)  x 48.2..67.4%  y 75.9..93.3%  rect 490x250
+        Backing  x 29.4..47.6%  y 78.1..93.5%  rect 466x221
+        Pattern  x 30.3..46.3%  y 79.2..86%  rect 410x98
+        Frame  x 28.7..47.9%  y 77.1..94.4%  rect 490x250
+        TooltipPanelBackground (off)  x 28.7..47.9%  y 77.1..94.4%  rect 490x250
+        TooltipPanelBackgroundExtra (off)  x 28.7..47.9%  y 77.1..94.4%  rect 490x250
+        Frame (off)  x 28.7..47.9%  y 77.1..94.4%  rect 490x250
+        Description  x 30.7..45.9%  y 79.5..85.4%  rect 390x85
+        Icon (off)  x 37..39.6%  y 93.8..98.5%  rect 68x68
+        HeaderGroup  x 30..46.6%  y 86..91.9%  rect 426x84  VerticalLayoutGroup
+        StatusTooltips (off)  x 27.6..49%  y 95.7..130.4%  rect 548x500  VerticalLayoutGroup
+        Arrow (off)  x 31.3..33.2%  y 71..82.4%  rect 164x47
+      Actions  x 29.8..46.8%  y 24.7..46%  rect 435x308  VerticalLayoutGroup
+        Backing  x 29.8..46.8%  y 24.7..46%  rect 435x308
+        UILobbySurgeonPlayerAction(Clone)  x 29.8..46.8%  y 24.7..29.2%  rect 435x65
+        UILobbySurgeonPlayerAction(Clone)  x 29.8..46.8%  y 30.3..34.8%  rect 435x65
+        UILobbySurgeonPlayerAction(Clone)  x 29.8..46.8%  y 35.9..40.4%  rect 435x65
+        UILobbySurgeonPlayerAction(Clone)  x 29.8..46.8%  y 41.5..46%  rect 435x65
+    UILobbySurgeonPlayerPage(Clone)  x 52..71.5%  y 21.2..74.7%  rect 500x770
+      BackFrame (off)  x 54.5..68.9%  y 47.7..73.9%  rect 369x377
+      OffsetContent  x 52..71.5%  y 46.9..75.3%  rect 500x410  VerticalLayoutGroup
+        ScrollBack  x 53.8..69.7%  y 47.3..71.1%  rect 408x342
+        ScrollBackPattern  x 57.2..66%  y 55..62.4%  rect 226x106
+        Description  x 56.6..66.8%  y 55.1..62.7%  rect 260x110
+        Header  x 55.5..68%  y 65.5..69.1%  rect 320x52
+        TooltipPrompt (off)  x 55.3..55.3%  y 53.5..53.5%  rect 0x0
+        ScrollTop  x 51.7..71.7%  y 69..75.3%  rect 513x91
+        ScrollBottom  x 51.7..71.7%  y 46.9..53.2%  rect 513x91
+        SelectedOutline (off)  x 50.9..72.6%  y 40.7..77.7%  rect 555x534
+      UIPlayerInfoTooltip (off)  x 52.1..71.3%  y 77.1..94.4%  rect 490x250
+        Backing (1) (off)  x 62.9..81.1%  y 88..94.8%  rect 466x97
+        Backing (2) (off)  x 81.5..99.7%  y 87.9..94.7%  rect 466x97
+        Backing (3) (off)  x 44..62.2%  y 87.9..94.7%  rect 466x97
+        TooltipPanelBackground (1) (off)  x 71.7..90.8%  y 75.9..93.3%  rect 490x250
+        TooltipPanelBackgroundExtra (1) (off)  x 71.7..90.8%  y 75.9..93.3%  rect 490x250
+        Backing  x 52.8..71%  y 78.1..93.5%  rect 466x221
+        Pattern  x 53.7..69.7%  y 79.2..86%  rect 410x98
+        Frame  x 52.1..71.3%  y 77.1..94.4%  rect 490x250
+        TooltipPanelBackground (off)  x 52.1..71.3%  y 77.1..94.4%  rect 490x250
+        TooltipPanelBackgroundExtra (off)  x 52.1..71.3%  y 77.1..94.4%  rect 490x250
+        Frame (off)  x 52.1..71.3%  y 77.1..94.4%  rect 490x250
+        Description  x 54.1..69.3%  y 79.5..85.4%  rect 390x85
+        Icon (off)  x 60.4..63%  y 93.8..98.5%  rect 68x68
+        HeaderGroup  x 53.4..70%  y 86..91.9%  rect 426x84  VerticalLayoutGroup
+        StatusTooltips (off)  x 51..72.4%  y 95.7..130.4%  rect 548x500  VerticalLayoutGroup
+        Arrow (off)  x 54.8..56.6%  y 71..82.4%  rect 164x47
+      Actions  x 53.2..70.2%  y 24.7..46%  rect 435x308  VerticalLayoutGroup
+        Backing  x 53.2..70.2%  y 24.7..46%  rect 435x308
+        UILobbySurgeonPlayerAction(Clone)  x 53.2..70.2%  y 24.7..29.2%  rect 435x65
+        UILobbySurgeonPlayerAction(Clone)  x 53.2..70.2%  y 30.3..34.8%  rect 435x65
+        UILobbySurgeonPlayerAction(Clone)  x 53.2..70.2%  y 35.9..40.4%  rect 435x65
+        UILobbySurgeonPlayerAction(Clone)  x 53.2..70.2%  y 41.5..46%  rect 435x65
+    UILobbySurgeonPlayerPage(Clone)  x 75.4..94.9%  y 21.2..74.7%  rect 500x770
+      BackFrame (off)  x 77.9..92.4%  y 47.7..73.9%  rect 369x377
+      OffsetContent  x 75.4..94.9%  y 46.9..75.3%  rect 500x410  VerticalLayoutGroup
+        ScrollBack  x 77.2..93.1%  y 47.3..71.1%  rect 408x342
+        ScrollBackPattern  x 80.6..89.4%  y 55..62.4%  rect 226x106
+        Description  x 79.6..90.7%  y 55.1..62.7%  rect 282x110
+        Header  x 78.9..91.4%  y 65.5..69.1%  rect 320x52
+        TooltipPrompt  x 78.7..78.7%  y 53.5..53.5%  rect 0x0
+        ScrollTop  x 75.1..95.2%  y 69..75.3%  rect 513x91
+        ScrollBottom  x 75.1..95.2%  y 46.9..53.2%  rect 513x91
+        SelectedOutline (off)  x 74.3..96%  y 40.7..77.7%  rect 555x534
+      UIPlayerInfoTooltip (off)  x 75.6..94.7%  y 77.1..94.4%  rect 490x250
+        Backing (1) (off)  x 86.4..104.6%  y 88..94.8%  rect 466x97
+        Backing (2) (off)  x 105..123.2%  y 87.9..94.7%  rect 466x97
+        Backing (3) (off)  x 67.4..85.6%  y 87.9..94.7%  rect 466x97
+        TooltipPanelBackground (1) (off)  x 95.1..114.3%  y 75.9..93.3%  rect 490x250
+        TooltipPanelBackgroundExtra (1) (off)  x 95.1..114.3%  y 75.9..93.3%  rect 490x250
+        Backing  x 76.2..94.4%  y 78.1..93.5%  rect 466x221
+        Pattern  x 77.1..93.2%  y 79.2..86%  rect 410x98
+        Frame  x 75.6..94.7%  y 77.1..94.4%  rect 490x250
+        TooltipPanelBackground (off)  x 75.6..94.7%  y 77.1..94.4%  rect 490x250
+        TooltipPanelBackgroundExtra (off)  x 75.6..94.7%  y 77.1..94.4%  rect 490x250
+        Frame (off)  x 75.6..94.7%  y 77.1..94.4%  rect 490x250
+        Description  x 77.5..92.8%  y 79.5..85.4%  rect 390x85
+        Icon (off)  x 83.8..86.5%  y 93.8..98.5%  rect 68x68
+        HeaderGroup  x 76.8..93.5%  y 86..91.9%  rect 426x84  VerticalLayoutGroup
+        StatusTooltips (off)  x 74.5..95.9%  y 95.7..130.4%  rect 548x500  VerticalLayoutGroup
+        Arrow (off)  x 78.2..80.1%  y 71..82.4%  rect 164x47
+      Actions  x 76.7..93.7%  y 24.7..46%  rect 435x308  VerticalLayoutGroup
+        Backing  x 76.7..93.7%  y 24.7..46%  rect 435x308
+        UILobbySurgeonPlayerAction(Clone)  x 76.7..93.7%  y 24.7..29.2%  rect 435x65
+        UILobbySurgeonPlayerAction(Clone)  x 76.7..93.7%  y 30.3..34.8%  rect 435x65
+        UILobbySurgeonPlayerAction(Clone)  x 76.7..93.7%  y 35.9..40.4%  rect 435x65
+        UILobbySurgeonPlayerAction(Clone)  x 76.7..93.7%  y 41.5..46%  rect 435x65
+  PlayerIndicators  x 0..100%  y 0..100%  rect 2560x1440
+    P4  x 93..93.4%  y 43.1..43.8%  rect 10x10
+      Ready (off)  x 92.2..96.7%  y 37.5..46%  rect 116x123
+      Unready  x 91.9..96.2%  y 37..45.7%  rect 109x126
+        Backing  x 90.7..97.4%  y 35.9..46.9%  rect 145x94
+      LabelBacking  x 94.3..96.5%  y 35.9..39.9%  rect 56x58
+        Label  x 94.5..96.4%  y 36.5..39.5%  rect 50x42
+    P3  x 69.6..69.9%  y 43.1..43.8%  rect 10x10
+      Ready (off)  x 68.8..73.3%  y 37.5..46%  rect 116x123
+      Unready  x 68.5..72.8%  y 37..45.7%  rect 109x126
+        Backing  x 67.3..74%  y 35.9..46.9%  rect 145x94
+      LabelBacking  x 70.9..73.1%  y 35.9..39.9%  rect 56x58
+        Label  x 71..73%  y 36.5..39.5%  rect 50x42
+    P2  x 46.1..46.5%  y 43.1..43.8%  rect 10x10
+      Ready (off)  x 45.4..49.9%  y 37.5..46%  rect 116x123
+      Unready  x 45.1..49.3%  y 37..45.7%  rect 109x126
+        Backing  x 43.8..50.6%  y 35.9..46.9%  rect 145x94
+      LabelBacking  x 47.4..49.6%  y 35.9..39.9%  rect 56x58
+        Label  x 47.6..49.6%  y 36.5..39.5%  rect 50x42
+    P1  x 22.7..23.1%  y 43.1..43.8%  rect 10x10
+      Ready (off)  x 21.9..26.4%  y 37.5..46%  rect 116x123
+      Unready  x 21.6..25.9%  y 37..45.7%  rect 109x126
+        Backing  x 20.4..27.1%  y 35.9..46.9%  rect 145x94
+      LabelBacking  x 24..26.2%  y 35.9..39.9%  rect 56x58
+        Label  x 24.2..26.1%  y 36.5..39.5%  rect 50x42
+  UIPlayerInfoBar  x 0..100%  y 0..13.9%  rect 2560x200
+    Footer (off)  x 0..100%  y 0..16.7%  rect 2560x240
+      BackingPatchL  x -2.3..-2%  y 0..16.7%  rect -8x240
+      BackingPatchR  x 102..102.3%  y 0..16.7%  rect -8x240
+      Backing  x -1.1..101.1%  y -0.1..16.5%  rect 2618x240
+      DecorL  x -4.6..5.3%  y 11.3..19.2%  rect 252x113
+      DecorC  x 47.3..52.7%  y 11.3..16.2%  rect 138x71
+      DecorR  x 94.8..103.9%  y 10.3..19.2%  rect 234x127
+    Layout  x 0..100%  y 0..13.9%  rect 2560x200  HorizontalLayoutGroup
+      UIPlayerInfoPage(Clone)  x 3.1..26.6%  y 2.4..9.3%  rect 600x100
+        Image (off)  x -14.5..44.1%  y -28.9..75.3%  rect 1500x1500
+        Avatar (off)  x 3.1..9%  y 0.6..11%  rect 150x150
+        Container  x 5.1..24.6%  y 2..9.7%  rect 455x100  HorizontalLayoutGroup
+        Health  x 4.2..25.5%  y 13.2..18.3%  rect 545x74
+        PlayerName  x 6.9..22.8%  y 9.7..13.6%  rect 405x57
+        TwitchToggle (off)  x 12.7..16.6%  y 15.2..22.2%  rect 100x100
+        UIPlayerInfoTooltip (off)  x 4.3..25.7%  y 13..43%  rect 548x432
+      UIPlayerInfoPage(Clone)  x 26.6..50%  y 2.4..9.3%  rect 600x100
+        Image (off)  x 9..67.6%  y -28.9..75.3%  rect 1500x1500
+        Avatar (off)  x 26.6..32.4%  y 0.6..11%  rect 150x150
+        Container  x 28.5..48.1%  y 2..9.7%  rect 455x100  HorizontalLayoutGroup
+        Health  x 27.6..48.9%  y 13.2..18.3%  rect 545x74
+        PlayerName  x 30.4..46.2%  y 9.7..13.6%  rect 405x57
+        TwitchToggle (off)  x 36.1..40%  y 15.2..22.2%  rect 100x100
+        UIPlayerInfoTooltip (off)  x 27.8..49.2%  y 13..43%  rect 548x432
+      UIPlayerInfoPage(Clone)  x 50..73.4%  y 2.4..9.3%  rect 600x100
+        Image (off)  x 32.4..91%  y -28.9..75.3%  rect 1500x1500
+        Avatar (off)  x 50..55.9%  y 0.6..11%  rect 150x150
+        Container  x 51.9..71.5%  y 2..9.7%  rect 455x100  HorizontalLayoutGroup
+        Health  x 51.1..72.4%  y 13.2..18.3%  rect 545x74
+        PlayerName  x 53.8..69.6%  y 9.7..13.6%  rect 405x57
+        TwitchToggle (off)  x 59.5..63.4%  y 15.2..22.2%  rect 100x100
+        UIPlayerInfoTooltip (off)  x 51.2..72.6%  y 13..43%  rect 548x432
+      UIPlayerInfoPage(Clone)  x 73.4..96.9%  y 2.4..9.3%  rect 600x100
+        Image (off)  x 55.9..114.5%  y -28.9..75.3%  rect 1500x1500
+        Avatar (off)  x 73.4..79.3%  y 0.6..11%  rect 150x150
+        Container  x 75.4..94.9%  y 2..9.7%  rect 455x100  HorizontalLayoutGroup
+        Health  x 74.5..95.8%  y 13.2..18.3%  rect 545x74
+        PlayerName  x 77.2..93.1%  y 9.7..13.6%  rect 405x57
+        TwitchToggle (off)  x 83..86.9%  y 15.2..22.2%  rect 100x100
+        UIPlayerInfoTooltip (off)  x 74.6..96.1%  y 13..43%  rect 548x432
+  CutToBlackOverlay  x 0..100%  y 0..100%  rect 2560x1440
+    3DView  x -6.3..106.3%  y -0..100%  rect 2880x1440
+      3DRoot
+        SurgeonBloodSprayPFX
+        SurgeonBloodSprayPFX
+        SurgeonBloodSprayPFX
+        BackingPlane
+        GroundCollider
+        UI3DCamera
+

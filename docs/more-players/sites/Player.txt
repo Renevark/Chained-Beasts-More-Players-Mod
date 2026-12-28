@@ -1,0 +1,88 @@
+== 7B3D40 Player/<ExecutionSequence>d__532::System.Boolean MoveNext()  [Player.c:756]
+  7B456B  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, rax ; call 0x6bdf30  >>  mov rcx, qword ptr [rip + 0x45aeff9] ; call 0x53da80
+  7B47D3  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | test rax, rax ; je 0x7b5c99  >>  jbe 0x7b5ca9 ; lea rcx, [rbx + 0x38]
+  7B49EA  c7 46 10 03 00 00 00  mov dword ptr [rsi + 0x10], 3  | mov rdx, rdi ; call 0x53d9f0  >>  mov al, 1 ; jmp 0x7b44a2
+  7B50E4  c7 46 10 04 00 00 00  mov dword ptr [rsi + 0x10], 4  | xor edx, edx ; call 0x53d9f0  >>  mov al, 1 ; jmp 0x7b44a2
+  7B5455  41 83 ff 04           cmp r15d, 4                   | jne 0x7b545d ; movzx r14d, r14b  >>  cmove r14d, r12d ; mov r13, qword ptr [rsi + 0x28]
+  7B5852  41 b8 04 00 00 00     mov r8d, 4                   ->call 67C950  | mov qword ptr [rsp + 0x20], rax ; lea r9, [rsp + 0x50]  >>  mov rdx, rdi ; mov rcx, rbx
+== 791E10 Player::System.Void UpdateStuckInObstacleRescue()  [Player.c:5453]
+  791F72  ba 04 00 00 00        mov edx, 4                   ->new[]  | jne 0x7922b0 ; mov rcx, qword ptr [rip + 0x45e39e6]  >>  call 0x53da80 ; mov rdx, qword ptr [rip + 0x4605a2d]
+== 76A990 Player::System.Void FixedUpdate()  [Player.c:5617]
+  76B518  83 f8 03              cmp eax, 3                    | mov rcx, rax ; call 0x6c59d0  >>  movzx ebx, bl ; cmove ebx, r12d
+== 7922D0 Player::System.Void Update()  [Player.c:7062]
+  79259A  b8 03 00 00 00        mov eax, 3                    | mov rax, qword ptr [rip + 0x4640f3d] ; mov rcx, qword ptr [rax + 0xb8]  >>  sub eax, ebx ; lea eax, [rax + rax*4]
+  7926D2  83 f8 03              cmp eax, 3                    | mov rdx, qword ptr [rdx + 0x260] ; call rax  >>  je 0x792751 ; mov r8, qword ptr [rdi]
+  7927F0  83 f8 03              cmp eax, 3                    | mov rdx, qword ptr [rdx + 0x260] ; call rax  >>  jge 0x792944 ; mov rcx, qword ptr [rip + 0x4629848]
+  7928D3  83 f8 03              cmp eax, 3                    | mov rdx, qword ptr [rdx + 0x260] ; call rax  >>  jne 0x792860 ; mov r15b, 1
+  792986  83 f8 03              cmp eax, 3                    | mov rdx, qword ptr [rdx + 0x260] ; call rax  >>  jne 0x7929d5 ; mov rcx, qword ptr [rdi + 0x540]
+  7930DC  ba 03 00 00 00        mov edx, 3                    | mov rax, qword ptr [r8 + 0x488] ; mov r8, qword ptr [r8 + 0x490]  >>  mov rcx, rdi ; call rax
+  79310C  ba 03 00 00 00        mov edx, 3                    | mov rax, qword ptr [r8 + 0x488] ; mov r8, qword ptr [r8 + 0x490]  >>  mov rcx, rdi ; call rax
+== 7901D0 Player::System.Void UpdateInjuryTripWhenMoving()  [Player.c:8635]
+  790201  ba 03 00 00 00        mov edx, 3                    | mov dword ptr [rbx + 0x6e4], eax ; mov r8, qword ptr [rbx]  >>  mov rcx, rbx ; mov rax, qword ptr [r8 + 0x488]
+  790221  ba 03 00 00 00        mov edx, 3                    | jl 0x790298 ; mov r8, qword ptr [rbx]  >>  movss xmm6, dword ptr [rbx + 0x6e4] ; mov rcx, rbx
+== 773550 Player::UnityEngine.Vector3 GetModifiedPlayerInput(UnityEngine.Vector2 rawInput, System.Boolean dontAllowZero = False)  [Player.c:9247]
+  773656  b9 03 00 00 00        mov ecx, 3                    | call 0x53e6a0 ; mov byte ptr [rip + 0x4904d3e], 1  >>  mov eax, 0x55555556 ; sub ecx, esi
+== 773C80 Player::UnityEngine.Vector3 GetModifiedPlayerVelocity(UnityEngine.Vector3 vel)  [Player.c:9562]
+  773F78  b8 04 00 00 00        mov eax, 4                    | call 0x79b090 ; movsd xmm3, qword ptr [rdi]  >>  movss xmm2, dword ptr [rdi + 4] ; sub eax, ebx
+  7740DC  ba 04 00 00 00        mov edx, 4                    | mov dword ptr [rdi + 8], eax ; mov r8, qword ptr [rsi]  >>  mov rcx, rsi ; mov rax, qword ptr [r8 + 0x4a8]
+== 7843C0 Player::System.Void ReceivePickup(PickupType pickupType, System.Int32 durability, System.Int32 specialDurability, System.Int32 modelIndex, UnityEngine.Vector3 worldPos, System.UInt64 originNetworkObjectID, System.Int32 hallucinationIndex, System.Boolean onFire)  [Player.c:10799]
+  7846A7  83 80 cc 00 00 00 04  add dword ptr [rax + 0xcc], 4  | test rax, rax ; je 0x784fab  >>  xor r8d, r8d ; mov rdx, qword ptr [rdi + 0x858]
+== 77D660 Player::System.Void OnEffectApplied(NetworkAttackEffects+eType effect)  [Player.c:11746]
+  77D8DB  83 ff 03              cmp edi, 3                    | call 0x16d8520 ; jmp 0x77dba2  >>  jne 0x77d93f ; xor edx, edx
+  77D93F  83 ff 04              cmp edi, 4                    | call 0x391a2f0 ; jmp 0x77dba2  >>  jne 0x77da9e ; mov rcx, qword ptr [rbx + 0x1d8]
+== 77DCD0 Player::System.Void OnEffectRemoved(NetworkAttackEffects+eType effect)  [Player.c:12371]
+  77DD44  83 ff 03              cmp edi, 3                    | call 0x768990 ; jmp 0x77de99  >>  jne 0x77ddad ; xor edx, edx
+  77DDAD  83 ff 04              cmp edi, 4                    | call 0x3918ba0 ; jmp 0x77de99  >>  jne 0x77de99 ; xor edx, edx
+== 763210 Player::System.Boolean CheckOnActionInjuryBlockages(System.Boolean wasThrow)  [Player.c:13811]
+  7633E3  83 f8 03              cmp eax, 3                    | mov r8, qword ptr [r8 + 0x490] ; call r9  >>  je 0x763424 ; mov rcx, qword ptr [rip + 0x45d8b01]
+== 789AE0 Player::System.Void StartDash()  [Player.c:14509]
+  78A09D  83 f8 03              cmp eax, 3                    | mov r8, qword ptr [r8 + 0x490] ; call rax  >>  sete dil ; mov byte ptr [rbx + 0x670], dil
+== 780EC0 Player::System.Void OnThrow(UnityEngine.InputSystem.InputAction+CallbackContext context)  [Player.c:16322]
+  7811B8  41 b8 04 00 00 00     mov r8d, 4                   ->call 53BB70  | cmp cx, dx ; jb 0x7811a0  >>  mov rdx, r9 ; mov rcx, rdi
+  78141A  83 c0 04              add eax, 4                    | add rax, rax ; mov eax, dword ptr [r8 + rax*8 + 8]  >>  cdqe  ; shl rax, 4
+== 77E5D0 Player::System.Void OnInteract(UnityEngine.InputSystem.InputAction+CallbackContext context)  [Player.c:16562]
+  77E6F4  83 f8 03              cmp eax, 3                    | mov rcx, rax ; call 0x8e01f0  >>  jne 0x77e919 ; xor r8d, r8d
+  77E8BB  83 ff 04              cmp edi, 4                    | jne 0x77ef5a ; xor ebp, ebp  >>  jne 0x77e936 ; mov rcx, qword ptr [rsp + 0x40]
+  77E947  83 ff 03              cmp edi, 3                    | test edi, edi ; je 0x77ea5d  >>  je 0x77e9a0 ; mov rcx, qword ptr [rbx + 0x298]
+== 7793C0 Player::System.Void OnBattleEventActor(BattleEventData eventData)  [Player.c:17397]
+  77A079  83 f8 03              cmp eax, 3                    | mov rdx, qword ptr [rdx + 0x260] ; call rax  >>  jne 0x77a0ed ; mov r8, qword ptr [rdi]
+  77A43E  ba 03 00 00 00        mov edx, 3                    | mov rax, qword ptr [r8 + 0x498] ; mov r8, qword ptr [r8 + 0x4a0]  >>  mov rcx, rdi ; call rax
+  77ADB3  ba 04 00 00 00        mov edx, 4                    | mov rax, qword ptr [r8 + 0x498] ; mov r8, qword ptr [r8 + 0x4a0]  >>  mov rcx, rdi ; call rax
+== 76E580 Player::Pickup GetClosestPickup()  [Player.c:18247]
+  76E952  83 f8 03              cmp eax, 3                    | addss xmm6, xmm6 ; add eax, 0xfffffe0c  >>  ja 0x76e97b ; mov r8, qword ptr [rsi]
+== 772B80 Player::System.ValueTuple`2<UnityEngine.Transform, InteractionMarker+eInteractionType> GetHighlightTarget()  [Player.c:19659]
+  772C6E  83 f8 03              cmp eax, 3                    | mov rcx, rax ; call 0x8e01f0  >>  jne 0x772f75 ; mov rax, qword ptr [rip + 0x45bff2a]
+  772F37  83 f8 03              cmp eax, 3                    | mov rcx, rax ; call 0x8e01f0  >>  jne 0x772fd2 ; mov rax, qword ptr [rsi + 0xa0]
+== 77D310 Player::System.Void OnDirectionalHitTaken(BlockOutcome blockOutcome, System.Int32 finalDamage, System.Int32 blockedDamage, Unity.Netcode.NetworkObject damageSource, NetworkAgent damageSourceAsAgent, UnityEngine.Vector3 attackOrigin, UnityEngine.Vector3 attackDirection, UnityEngine.Vector3 swingDirection, System.Boolean isMelee, DamageType damageType, System.Boolean instaSmashShield)  [Player.c:21592]
+  77D417  41 83 fc 03           cmp r12d, 3                   | test r15d, r15d ; jg 0x77d421  >>  jne 0x77d4a2 ; mov rcx, qword ptr [rip + 0x463ef28]
+== 765C90 Player::WIPDamageEvent DamageEventNullifiers(WIPDamageEvent de)  [Player.c:21968]
+  765E49  83 f8 04              cmp eax, 4                    | mov rdx, qword ptr [rdx + 0x260] ; call rax  >>  jmp 0x765e70 ; mov rcx, qword ptr [rdi + 0xb0]
+== 77B510 Player::System.Void OnBlock(UnityEngine.Vector3 attackOrigin, System.Int32 damageBlocked, Unity.Netcode.NetworkObject damageSource, System.Boolean isMelee, System.Boolean instaSmashShield, DamageType damageType)  [Player.c:22412]
+  77B84E  41 b9 04 00 00 00     mov r9d, 4                    | je 0x77bd55 ; mov qword ptr [rsp + 0x50], r12  >>  mov byte ptr [rsp + 0x48], bpl ; xor r8d, r8d
+  77BC3E  ba 0c 00 00 00        mov edx, 0xc                 ->call 6984F0  | mov r8, rdi ; mov qword ptr [rsp + 0x20], r12  >>  mov rcx, rax ; mov rbx, rax
+== 776D50 Player::System.Single ModifyAttackDamage(System.Single startingDamage, PickupType weaponPickupType, NetworkAgent+eAttackType sourceAttackType, NetworkHealthObject target, System.Boolean isCrit, System.Boolean isBackstab, System.Boolean isSpecialAttack)  [Player.c:25907]
+  776F5F  ba 0c 00 00 00        mov edx, 0xc                  | mov rax, qword ptr [r8 + 0x498] ; mov r8, qword ptr [r8 + 0x4a0]  >>  mov rcx, rdi ; call rax
+  77701E  83 b8 00 01 00 00 03  cmp dword ptr [rax + 0x100], 3  | test rax, rax ; je 0x77830d  >>  jne 0x777057 ; mov r8, qword ptr [rdi]
+  77805C  83 f8 03              cmp eax, 3                    | mov rdx, qword ptr [rdx + 0x260] ; call rax  >>  jne 0x778069 ; mulss xmm7, dword ptr [rip + 0x3567c6f]
+  778103  ba 03 00 00 00        mov edx, 3                    | mov rax, qword ptr [r8 + 0x4a8] ; mov r8, qword ptr [r8 + 0x4b0]  >>  mov rcx, rdi ; call rax
+== 767140 Player::System.Boolean DoesThisAttackCrit(PickupType pickupType, NetworkHealthObject target, System.Nullable`1<UnityEngine.Vector2> backstabDirection = null)  [Player.c:26431]
+  7673D3  83 f8 03              cmp eax, 3                    | mov rdx, qword ptr [rdx + 0x260] ; call rax  >>  jne 0x767406 ; mov r8, qword ptr [rdi]
+== 75D270 Player::System.Void AddToHitStack(BattleEventData eventData)  [Player.c:27159]
+  75D3A9  83 f8 0c              cmp eax, 0xc                  | cmp eax, 8 ; je 0x75d9c0  >>  je 0x75d9c0 ; cmp eax, 0x11
+  75D7F9  41 83 7e 18 03        cmp dword ptr [r14 + 0x18], 3  | test r14, r14 ; je 0x75d9e0  >>  jl 0x75d816 ; xor r9d, r9d
+  75D97D  83 bf f0 06 00 00 03  cmp dword ptr [rdi + 0x6f0], 3  | mov rdi, qword ptr [rsp + 0xc0] ; inc dword ptr [rdi + 0x6f0]  >>  jl 0x75d9c0 ; mov dword ptr [rdi + 0x6f0], r15d
+== 78AA60 Player::System.Void SyncChainRpc(Chain+Snapshot snapshot)  [Player.c:30112]
+  78AB7A  c7 44 24 20 03 00 00 00 mov dword ptr [rsp + 0x20], 3 ->call 3039400  | movdqa xmmword ptr [rbp - 0x39], xmm7 ; movaps xmmword ptr [rbp - 0x29], xmm6  >>  call 0x3039400 ; cmp qword ptr [rbp + 0x6f], rsi
+  78ACA6  c7 44 24 28 03 00 00 00 mov dword ptr [rsp + 0x28], 3  | mov dword ptr [rsp + 0x30], esi ; lea r9, [rbp - 0x29]  >>  lea rdx, [rbp - 0x41] ; mov r8d, 0xe8aca27
+== 783820 Player::System.Void ProcessChainBattleEventInMissionManagerRPC(System.UInt64 hitObjectID, System.Int32 damage, System.Boolean killingBlow, System.Boolean missionKillCredit, System.Boolean isDuplicateEvent, BattleEventType eventType)  [Player.c:30870]
+  783C41  83 7d 77 03           cmp dword ptr [rbp + 0x77], 3  | mov rdx, r12 ; call 0x23f0  >>  jne 0x783c68 ; mov rax, qword ptr [r14]
+== 763C70 Player::System.Void CompleteExecution(Enemy targetAgent, ExecutionDef executionDef, PickupType executionPickup = -1)  [Player.c:33442]
+  763FD8  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | lea rcx, [rsp + 0x120] ; call 0x2333110  >>  jbe 0x7645c6 ; lea rcx, [rbx + 0x38]
+  763FF1  83 7b 18 04           cmp dword ptr [rbx + 0x18], 4  | mov qword ptr [rcx], rax ; call 0x53d9f0  >>  mov rdx, qword ptr [rip + 0x460d564] ; jbe 0x7645c6
+== 782640 Player::System.Void PlayExecutionSoundRpc(System.Int32 executionTypeIndex, System.Int32 executionSoundIndex, System.UInt64 targetAgentID)  [Player.c:34005]
+  782A5A  41 b9 03 00 00 00     mov r9d, 3                    | lea rdx, [rbp - 0x31] ; movsd qword ptr [rbp - 0x51], xmm0  >>  movsd xmm0, qword ptr [rbp - 0x11] ; mov rcx, rbx
+== 769180 Player::System.Void EvaluateFormationAchievements(System.Collections.Generic.List`1<Enemy> hitEnemies, System.Boolean damagedEveryEnemy, BattleEventType eventType, System.Boolean checkTripFormation)  [Player.c:36725]
+  769A3D  83 bc 24 78 01 00 00 03 cmp dword ptr [rsp + 0x178], 3  | je 0x769c6d ; mov r13d, dword ptr [rsp + 0x70]  >>  jne 0x769c36 ; mov rax, qword ptr [rsp + 0x160]
+== 797FF0 Player::System.Void .ctor()  [Player.c:37382]
+  7987D3  c7 86 40 09 00 00 0c 00 00 00 mov dword ptr [rsi + 0x940], 0xc ->call 53E900  | movsd qword ptr [rsi + 0x92c], xmm0 ; mov dword ptr [rsi + 0x934], eax  >>  mov dword ptr [rsi + 0x948], 0xbf800000 ; mov rcx, qword ptr [rip + 0x460717a]
+  798851  ba 04 00 00 00        mov edx, 4                   ->new[]  | call 0x53d9f0 ; mov dword ptr [rsi + 0x980], 0xffffffff  >>  mov rcx, qword ptr [rip + 0x45cf123] ; call 0x53da80

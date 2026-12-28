@@ -1,0 +1,11 @@
+== 7A4240 PickupManager::UnityEngine.Quaternion GetHallucinationSpawnRotation(PickupType pickupType)  [PickupManager.c:973]
+  7A42A0  83 fb 04              cmp ebx, 4                    | movss dword ptr [rsp + 0x24], xmm0 ; call 0x383d7c0  >>  mov rbx, qword ptr [rsp + 0xd0] ; movups xmm0, xmmword ptr [rax]
+== 7A2430 PickupManager::System.Void AddPickupRpc(System.UInt64 NetworkObjectId)  [PickupManager.c:1989]
+  7A25A6  c7 44 24 20 03 00 00 00 mov dword ptr [rsp + 0x20], 3 ->call 3039400  | movaps xmmword ptr [rbp - 0x29], xmm8 ; movsd qword ptr [rbp - 0x19], xmm6  >>  call 0x3039400 ; xor r8d, r8d
+  7A25D6  c7 44 24 28 03 00 00 00 mov dword ptr [rsp + 0x28], 3  | mov dword ptr [rsp + 0x30], edi ; lea r9, [rbp - 0x29]  >>  lea rdx, [rbp + 0x7f] ; mov r8d, 0x7e7e1f43
+== 7A5350 PickupManager::System.Void RemovePickupRpc(System.UInt64 NetworkObjectId)  [PickupManager.c:2213]
+  7A5482  c7 44 24 20 03 00 00 00 mov dword ptr [rsp + 0x20], 3 ->call 3039400  | movaps xmmword ptr [rsp + 0x50], xmm8 ; movsd qword ptr [rsp + 0x60], xmm6  >>  call 0x3039400 ; xor r8d, r8d
+  7A54B8  c7 44 24 28 03 00 00 00 mov dword ptr [rsp + 0x28], 3  | mov dword ptr [rsp + 0x30], ebx ; lea r9, [rsp + 0x50]  >>  lea rdx, [rsp + 0xf8] ; mov r8d, 0x477a5fe6
+== 7A98C0 PickupManager::System.Void .ctor()  [PickupManager.c:3637]
+  7A99E6  c7 87 c8 00 00 00 0c 00 00 00 mov dword ptr [rdi + 0xc8], 0xc ->new[]  | mov qword ptr [rcx], rbx ; call 0x53d9f0  >>  mov edx, 0xc ; mov rcx, qword ptr [rip + 0x45ba5c4]
+  7A99F0  ba 0c 00 00 00        mov edx, 0xc                 ->new[]  | call 0x53d9f0 ; mov dword ptr [rdi + 0xc8], 0xc  >>  mov rcx, qword ptr [rip + 0x45ba5c4] ; call 0x53da80

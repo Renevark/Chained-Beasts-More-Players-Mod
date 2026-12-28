@@ -1,0 +1,36 @@
+UIGameLevelLobby(UIGameLevelLobby(Clone))
+  characterDetailsPrefab = UIGameLevelLobbyCharacterDetails(UIGameLevelLobbyCharacterDetails)
+  npcLhs = RectTransform(LHS)
+  npcRhs = RectTransform(RHS)
+  npcLayer = RectTransform(NPCOverheads)
+  dayText = Localize(DayText)
+  missionRoot = GameObject(Mission)
+  missionText_0 = Localize(Mission1)
+  missionText_1 = Localize(Mission2)
+  healthBarPrefab = UIAgentHealthBar(UIAgentHealthBar)
+  playerHealthBarPrefabs = [4] UIAgentHealthBar(UIHealthBar_P1) UIAgentHealthBar(UIHealthBar_P2) UIAgentHealthBar(UIHealthBar_P3) UIAgentHealthBar(UIHealthBar_P4)
+  playerClientHealthBarPrefabs = [4] UIAgentHealthBar(UIHealthBar_Client_P1) UIAgentHealthBar(UIHealthBar_Client_P2) UIAgentHealthBar(UIHealthBar_Client_P3) UIAgentHealthBar(UIHealthBar_Client_P4)
+  playerDeadMarker = UIAgentHealthBar(UIHealthBar_Dead)
+  healthBarLayer = RectTransform(HealthBarLayer)
+  pickupTooltips = [4] UIGameLevelLobbyWeaponTooltip(UIGameLevelLobbyWeaponTooltipBL) UIGameLevelLobbyWeaponTooltip(UIGameLevelLobbyWeaponTooltipBR) UIGameLevelLobbyWeaponTooltip(UIGameLevelLobbyWeaponTooltipTL) UIGameLevelLobbyWeaponTooltip(UIGameLevelLobbyWeaponTooltipTR)
+  equipmentTooltips = [4] UIGameLevelLobbyEquipmentTooltip(UIGameLevelLobbyEquipmentTooltip (0)) UIGameLevelLobbyEquipmentTooltip(UIGameLevelLobbyEquipmentTooltip (1)) UIGameLevelLobbyEquipmentTooltip(UIGameLevelLobbyEquipmentTooltip (2)) UIGameLevelLobbyEquipmentTooltip(UIGameLevelLobbyEquipmentTooltip (3))
+  gateLabel = RectTransform(GateLabel)
+  gateLabelText = Localize(GateLabelText)
+  communityTooltipDiscord = RectTransform(CommunityDiscord)
+  communityTooltipWishlist = RectTransform(CommunityWishlist)
+  communityTooltipOffer = RectTransform(CommunityOffer)
+  playerInfoBar = UIPlayerInfoBar(UIPlayerInfoBar)
+  decorativeElements = GameObject(Decor)
+  dayIndicator = GameObject(DayIndicator)
+  uiDayProgress = UIDayProgress(UIDayProgress)
+  mainCamera = Camera(Main Camera)
+  lastMission = null
+  lastMissionPlayerID = -1
+  characterDetails = [0]
+  healthBars = [4]<ArgumentException>
+  playerInteractionTargets = [0]
+  fadeGroup = CanvasGroup(UIGameLevelLobby(Clone))
+  _Layer_k__BackingField = 0
+  Layer = 0
+  InFocus = True
+

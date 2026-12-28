@@ -1,0 +1,15 @@
+command failed: System.ArgumentException: type not found: UIGameLevelLobbyRpc
+   at CbDev.DevDriver.GameType(String name)
+   at CbDev.DevDriver.Dump(String arg)
+   at CbDev.DevDriver.Run(String line)
+   at CbDev.DevDriver.Poll()
+At C:\Tools\Modding\Chained Beasts\tools\dev\cb.ps1:89 char:29
++     if ($status -ne 'ok') { throw "command failed: $body" }
++                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (command failed:...evDriver.Poll():String) [], RuntimeException
+    + FullyQualifiedErrorId : command failed: System.ArgumentException: type not found: UIGameLevelLobbyRpc
+   at CbDev.DevDriver.GameType(String name)
+   at CbDev.DevDriver.Dump(String arg)
+   at CbDev.DevDriver.Run(String line)
+   at CbDev.DevDriver.Poll()
+ 

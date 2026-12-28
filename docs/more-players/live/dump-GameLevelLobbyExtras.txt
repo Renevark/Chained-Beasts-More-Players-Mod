@@ -1,0 +1,32 @@
+GameLevelLobbyExtras(LobbyExtras)
+  spawnPositions = [4] Transform(Player0) Transform(Player1) Transform(Player2) Transform(Player3)
+  runOnSpawn = 0
+  trapdoorGodrayPFXs = [4] ParticleSystem(TrapdoorGodrayPFX) ParticleSystem(TrapdoorGodrayPFX (1)) ParticleSystem(TrapdoorGodrayPFX (2)) ParticleSystem(TrapdoorGodrayPFX (3))
+  disableDuringNight = [0]
+  triggerToHallway = GameLobbyReadyTrigger(TriggerToHallway)
+  triggerToBattle = GameLobbyReadyTrigger(TriggerToBattle)
+  weaponRackPositionsSword = [4] GameObject(AttachSword) GameObject(AttachSword) GameObject(AttachSword) GameObject(AttachSword)
+  weaponRackPositionsSpear = [4] GameObject(AttachSpear) GameObject(AttachSpear) GameObject(AttachSpear) GameObject(AttachSpear)
+  weaponRackPositionsFlail = [4] GameObject(AttachFlail) GameObject(AttachFlail) GameObject(AttachFlail) GameObject(AttachFlail)
+  weaponRackPositionsMace = [4] GameObject(AttachMace) GameObject(AttachMace) GameObject(AttachMace) GameObject(AttachMace)
+  weaponRackPositionsAxe = [4] GameObject(AttachAxe) GameObject(AttachAxe) GameObject(AttachAxe) GameObject(AttachAxe)
+  weaponRackPositionsBow = [4] GameObject(AttachBow) GameObject(AttachBow) GameObject(AttachBow) GameObject(AttachBow)
+  weaponRackPositionsGreatSword = [4] GameObject(AttachGreatSword) GameObject(AttachGreatSword) GameObject(AttachGreatSword) GameObject(AttachGreatSword)
+  weaponRackPositionsCrossbow = [4] GameObject(AttachCrossbow) GameObject(AttachCrossbow) GameObject(AttachCrossbow) GameObject(AttachCrossbow)
+  weaponRackNetworkObjects = [4] NetworkObject(WeaponRack) NetworkObject(WeaponRack) NetworkObject(WeaponRack) NetworkObject(WeaponRack)
+  equipmentRackPositions = [6] Transform(spawnPoint) Transform(spawnPoint (1)) Transform(spawnPoint (2)) Transform(spawnPoint (3)) Transform(spawnPoint (4)) Transform(spawnPoint (5))
+  shieldSpawnPositions = [2] Transform(ShieldSpawn (0)) Transform(ShieldSpawn (1))
+  defaultCameraPos = Transform(ReadyRoomCameraTarget)
+  isPlayerCameraTarget = False
+  isPlayerVariableCameraTarget = False
+  playerVariableCameraTarget = VariableCameraTarget
+  variableCameraTargets = [0]
+  variableCameras = [0]
+  cameraWeightLerp = 0
+  playerBoundsSize = (0.00, 0.00)
+  playerBounds = [4] null null null null
+  cameraTarget = CinemachineTargetGroup(CameraTarget_Players)
+  playerTransforms = [4] Transform(Player(Clone)) Transform(Player(Clone)) Transform(Player(Clone)) Transform(Player(Clone))
+  HallwayPosition = (0.00, 2.50, 7.95)
+  RunDataManager = RunDataManager(NetworkSession)
+

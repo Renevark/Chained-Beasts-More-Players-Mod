@@ -1,0 +1,130 @@
+# Player-count literals in GameAssembly.dll, classified against the decompile.
+# N <rva>            literal 4 (player count)      -> Capacity
+# M <rva>            literal 3 (highest slot)      -> Capacity - 1
+# T <rva>            literal 12 (4 players x 3)    -> Capacity * 3
+# ALLNEW <fn> <n4> <n12>   every array allocation of 4 / 12 in one function (counts are asserted)
+# CJ <rva>           `cmp reg, <reg holding 3>; ja rel8` -> compare with Capacity - 1 in a code cave
+# X <rva>            conditional jump to a throw for counts above four -> removed
+# Literals that are not player counts (colours, tattoo slots, state values) are listed in docs/more-players/sites.
+
+[transport: local join]
+N A3540C    SteamTransportController.AddLocalClient
+N A50609    UnitySteamTransportController.AddLocalClient
+N A539DE    UnityTransportController.AddLocalClient
+
+[NetworkSession]
+N 759DAB    .ctor restoreStates
+N 759E08    .ctor readyForNextScene
+N 750D33    OnNetworkSpawn clear loop
+N! 74FEF9   NotifyRestoreStateRpc Math.Min
+N 79DDE5    ClientList..ctor slots
+N 79DE0F    ClientList..ctor clientData
+N 79DEE5    ClientList..ctor fill loop
+N 79DCBE    ClientList.Write
+N 11006A0   ClientList.NetworkSerialize (instance 1)
+N 1100860   ClientList.NetworkSerialize (instance 2)
+N 1100A21   ClientList.NetworkSerialize (instance 3)
+
+[NetworkSceneRoot]
+N A34E01    .ctor clientStates
+N! A34533   NotifyStateRpc Math.Min
+
+[GameServerLobby.UIState]
+ALLNEW 740E40 54 4
+N 741B1B    .ctor init loop
+N 10F392C   NetworkSerialize (instance 1)
+N 10F451C   NetworkSerialize (instance 2)
+N 10F4EDC   NetworkSerialize (instance 3)
+M 7404A4    GetRestoreEquippedTattoo
+M 740CEB    SetRestoreEquippedTattoo
+M 740044    GetEquippedTattoo
+M 740C0B    SetEquippedTattoo
+M 740545    IsTattooEquipped
+M 73FF98    GetCursedTattooCount
+M 740A9D    ResetTattoos
+M 740DC4    SetState
+M 7404F4    GetState
+M 7405C9    ResetPlayer
+N 7400DE    GetFewestConnectedCursedTattoos
+N 73FE9E    AllConnectedPlayersHaveCursedTattoo
+N 740474    GetMostConnectedCursedTattoos
+N 73FF1B    AnyConnectedPlayerHasCursedTattoo
+
+[GameServerLobby.PlayerSlot]
+M 735D4D    FlashNewlyEquippedTattoos
+M 735DDC    FlashNewlyEquippedTattoos
+CJ 736C64   Refresh (inlined GetState)
+CJ 737343   Refresh (inlined GetRestoreEquippedTattoo)
+CJ 737395   Refresh (inlined GetState)
+
+[GameServerLobby]
+N 6FB234    .ctor navInviteReturnState
+N 6FB287    .ctor playerSlots
+N 6FB732    get_IsOpenToJoin
+N 6F3168    OnNetworkSpawn slot loop
+N 6F4CAA    Update start check
+N 6E332C    CommitClientPreferences
+N 6E2DE0    BroadcastStateUpdateRpc
+M 6F47EE    StoreLocalPlayerPreferences
+N 6F458F    SendStateRpc
+N 6F205F    OnClientConnected
+N 6F239D    OnClientDisconnected
+N 6E3954    GetInviteSlotIndex
+M 6E37AA    GetDisplayNameClientIndex
+M 6E3390    EnsureDisplayNameClientIndex
+M 6F16EF    NavigateDisplayNameClient
+N 6F1734    NavigateDisplayNameClient
+N 6EC69B    HandleNavigationRpc
+N 6EC81B    HandleNavigationRpc
+N 6ECA37    HandleNavigationRpc
+N 6EE9F7    HandleSubmitRpc colour swap
+N 6EEC37    HandleSubmitRpc
+N 6EED4C    HandleSubmitRpc
+N 6EED82    HandleSubmitRpc
+N 6EED8E    HandleSubmitRpc
+N 6EF2E5    HandleSubmitRpc
+N 6E6F50    HandleGameStart
+N 6E55F7    HandleColorSelected
+M 6E93DB    HandleNavigationDisplayNameHoverRpc
+N 6EDFEF    HandleRestoreCheckpointActivated
+N 6EE1D9    HandleRestoreCheckpointCancelled
+
+[lobby UI]
+N 96560C    UIGameServerLobby.Initialise cursors
+N 967792    UIGameServerLobby.Refresh
+N 967977    UIGameServerLobby.Refresh
+M 966D82    UIGameServerLobby.RefreshCursors
+N 96716F    UIGameServerLobby.RefreshCursors
+N 9648AB    UIGameServerLobbyPage..ctor focusedClientIndexes
+N 95F3E9    UIGameServerLobbyPage.Initialise restoreCursorTargets
+N 96285E    UIGameServerLobbyPage.Refresh
+N 9629C5    UIGameServerLobbyPage.Refresh
+N 95FC72    UIGameServerLobbyPage.IsInviteFocusedLocally
+N 9604E8    UIGameServerLobbyPage.RefreshRestoreState
+N 95B912    UIGameServerLobbyColour.Refresh
+
+[PersistentData.SessionData]
+# choices kept for the app session, not saved
+N 8B1EFC
+N 8B1F1C
+N 8B1F3C
+N 8B1F5C
+N 8B1F7C
+N 8B1F9C
+
+[hub]
+# healer card focus array, clever monkey reveal, injury reveal name label
+N 97EB5D
+N 6DEAFC
+M A0CD1B
+
+[fights]
+# enemy hallucination timers and counts, contagious carrier timers
+N 6C7C4F
+N 6C7C72
+N 798851
+
+[potions]
+# GeneratePotions: the last case of each player-count switch is "exactly four, else throw"
+X AF0E1F    GeneratePotions count switch
+X AF0E7F    GeneratePotions count switch, ease-in

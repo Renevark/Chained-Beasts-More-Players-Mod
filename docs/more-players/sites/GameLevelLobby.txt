@@ -1,0 +1,8 @@
+== 6DE900 GameLevelLobby/<RevealCleverMonkey>d__12::System.Boolean MoveNext()  [GameLevelLobby.c:91]
+  6DEAFC  ba 04 00 00 00        mov edx, 4                   ->new[]  | xor r15b, r15b ; mov byte ptr [rsp + 0xb0], r15b  >>  mov rcx, qword ptr [rip + 0x46817e0] ; call 0x53da80
+  6DEE3E  c7 47 10 04 00 00 00  mov dword ptr [rdi + 0x10], 4  | mov rdx, rax ; call 0x53d9f0  >>  mov al, 1 ; add rsp, 0x60
+  6DEEC7  c7 47 10 03 00 00 00  mov dword ptr [rdi + 0x10], 3  | mov rdx, rax ; call 0x53d9f0  >>  mov al, 1 ; add rsp, 0x60
+== 6DF060 GameLevelLobby/<RevealLocalPlayerMasks>d__10::System.Boolean MoveNext()  [GameLevelLobby.c:371]
+  6DF575  c7 40 10 03 00 00 00  mov dword ptr [rax + 0x10], 3  | call 0x53d9f0 ; mov rax, qword ptr [rsp + 0x90]  >>  mov al, 1 ; mov byte ptr [rsp + 0xa0], al
+== 6CCA80 GameLevelLobby::System.Void OnNetworkSpawn()  [GameLevelLobby.c:646]
+  6CD4D2  ba 03 00 00 00        mov edx, 3                   ->call 85C700  | mov qword ptr [rsp + 0x20], r14 ; mov r9, rdi  >>  lea r8d, [rdx + 6] ; mov rcx, rbx

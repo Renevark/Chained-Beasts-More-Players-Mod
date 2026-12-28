@@ -1,0 +1,35 @@
+== 8823D0 PersistentData/Data::System.Void OnDataChanged()  [PersistentData.c:1145]
+  88264C  ba 04 00 00 00        mov edx, 4                   ->call 12EE140  | mov rcx, qword ptr [rax + 0xc0] ; mov r8, qword ptr [rcx + 0x70]  >>  mov rcx, rbx ; call 0x12ee140
+  88266A  c7 44 91 20 04 00 00 00 mov dword ptr [rcx + rdx*4 + 0x20], 4  | cmp edx, dword ptr [rcx + 0x18] ; jae 0x882a6a  >>  mov r8, qword ptr [rip + 0x454dda7] ; mov rdx, rbx
+== 879B70 PersistentData/Data::System.Void AddAchievementProgress(AchievementType type, AscensionLevel ascension = 0, BeastType beast = -1, NetworkAttackEffects+eType effect = 0, EnemyClass enemyClass = -1, EnemyTier enemyTier = -1, EnemyType enemyType = -1, WeaponClass weaponClass = -3, PickupType pickupType = -1, BattleEventType eventType = -1, System.Int32 progress = 1, System.Int32 value = 0, NetworkHealthObject agent = null, NetworkHealthObject target = null, DamageType damageType = 0)  [PersistentData.c:3026]
+  879D58  41 b8 04 00 00 00     mov r8d, 4                   ->call 53BB70  | cmp cx, dx ; jb 0x879d40  >>  mov rdx, r9 ; mov rcx, rsi
+  879EAC  83 c0 04              add eax, 4                    | add rax, rax ; mov eax, dword ptr [r8 + rax*8 + 8]  >>  movsxd rcx, eax ; shl rcx, 4
+== 879660 PersistentData/Data::System.Void AddAchievementProgress(AchievementDef def, System.Int32 progress = 1)  [PersistentData.c:3583]
+  87982D  ba 04 00 00 00        mov edx, 4                   ->new[]  | cmp eax, dword ptr [rsi + 0x34] ; jge 0x8799e6  >>  mov rcx, qword ptr [rip + 0x44e9d37] ; call 0x53da80
+  879958  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | test rax, rax ; je 0x879b3b  >>  jbe 0x879b4a ; lea rcx, [rbx + 0x38]
+== 87A590 PersistentData/Data::System.Void AddMetaUnlock(MetaUnlock unlock)  [PersistentData.c:4193]
+  87A66B  83 fb 03              cmp ebx, 3                    | jae 0x87a796 ; mov qword ptr [r8 + rdx*8 + 0x20], rbx  >>  jne 0x87a785 ; cmp byte ptr [rip + 0x47feb64], 0
+== 879FF0 PersistentData/Data::System.Void AddBeastExperience(BeastType beastType, System.Single experience, System.Boolean queueUnlocks = True)  [PersistentData.c:4578]
+  87A2B0  83 ff 03              cmp edi, 3                    | xor ebx, ebx ; nop word ptr [rax + rax]  >>  jge 0x87a361 ; mov rcx, qword ptr [rbp + 0x60]
+  87A358  83 fb 03              cmp ebx, 3                    | inc ebx ; movaps xmm6, xmm0  >>  jl 0x87a2b0 ; mov rcx, qword ptr [rip + 0x4555168]
+== 87B670 PersistentData/Data::System.Int32[] GetBeastCodexProgress()  [PersistentData.c:6317]
+  87B877  83 ff 03              cmp edi, 3                    | mov r14, rax ; mov edi, r12d  >>  jge 0x87b7e0 ; test r14, r14
+== 8B1EA0 PersistentData/SessionData::System.Void .ctor()  [PersistentData.c:8836]
+  8B1EFC  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov byte ptr [rip + 0x47c733d], 1 ; mov rcx, qword ptr [rip + 0x44a4004]  >>  call 0x53da80 ; lea rcx, [rbx + 0x10]
+  8B1F1C  ba 04 00 00 00        mov edx, 4                   ->new[]  | call 0x53d9f0 ; mov rcx, qword ptr [rip + 0x44a38ac]  >>  call 0x53da80 ; lea rcx, [rbx + 0x18]
+  8B1F3C  ba 04 00 00 00        mov edx, 4                   ->new[]  | call 0x53d9f0 ; mov rcx, qword ptr [rip + 0x44ae3ac]  >>  call 0x53da80 ; lea rcx, [rbx + 0x20]
+  8B1F5C  ba 04 00 00 00        mov edx, 4                   ->new[]  | call 0x53d9f0 ; mov rcx, qword ptr [rip + 0x44aa29c]  >>  call 0x53da80 ; lea rcx, [rbx + 0x28]
+  8B1F7C  ba 04 00 00 00        mov edx, 4                   ->new[]  | call 0x53d9f0 ; mov rcx, qword ptr [rip + 0x44a639c]  >>  call 0x53da80 ; lea rcx, [rbx + 0x30]
+  8B1F9C  ba 04 00 00 00        mov edx, 4                   ->new[]  | call 0x53d9f0 ; mov rcx, qword ptr [rip + 0x44ae34c]  >>  call 0x53da80 ; lea rcx, [rbx + 0x38]
+== 8B3AD0 PersistentData/<MigrateDemoToBeta>d__40::System.Void MoveNext()  [PersistentData.c:9167]
+  8B3D6E  c7 44 24 20 04 00 00 00 mov dword ptr [rsp + 0x20], 4 ->call 7AF0  | je 0x8b42b8 ; mov ecx, 9  >>  mov r9, qword ptr [rbx + 0x20] ; mov rdx, qword ptr [rip + 0x44bfa37]
+  8B3E6E  c7 44 24 20 04 00 00 00 mov dword ptr [rsp + 0x20], 4 ->call 7AF0  | je 0x8b42a9 ; mov ecx, 0xb  >>  mov r9, qword ptr [rbx + 0x20] ; mov rdx, qword ptr [rip + 0x44bf937]
+  8B4035  41 b9 04 00 00 00     mov r9d, 4                    | mov rax, qword ptr [rax + 8] ; mov qword ptr [rsp + 0x20], rax  >>  mov r8, r15 ; mov rdx, r14
+  8B40D1  c7 03 03 00 00 00     mov dword ptr [rbx], 3        | add rax, rcx ; jmp 0x8b4029  >>  lea rcx, [rbx + 0x40] ; mov rax, qword ptr [rsp + 0xc8]
+== 887A70 PersistentData::System.Void MoveCheckpointsToCurrentLayout()  [PersistentData.c:9600]
+  887AAA  ba 03 00 00 00        mov edx, 3                   ->new[]  | mov byte ptr [rip + 0x47f171c], 1 ; mov rcx, qword ptr [rip + 0x44ee0ae]  >>  call 0x53da80 ; mov rcx, qword ptr [rip + 0x4547a15]
+== 888850 PersistentData::System.Void UnlockAllBeasts()  [PersistentData.c:10354]
+  888B94  83 ff 03              cmp edi, 3                    | call 0x879ff0 ; inc edi  >>  jl 0x888b30 ; inc r14d
+== 887CA0 PersistentData::System.Void OnVersionChange(System.String oldVersion, System.String newVersion)  [PersistentData.c:10567]
+  887EAC  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | test rax, rax ; je 0x888182  >>  jbe 0x8881b2 ; lea rcx, [rbx + 0x38]
+  887EFB  83 7b 18 04           cmp dword ptr [rbx + 0x18], 4  | test rax, rax ; je 0x888192  >>  jbe 0x8881b2 ; lea rcx, [rbx + 0x40]

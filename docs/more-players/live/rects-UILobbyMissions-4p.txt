@@ -1,0 +1,112 @@
+screen 1920x1080  root UIManager/Menus/UILobbyMissions(Clone)
+UILobbyMissions(Clone)  x 0..100%  y 0..100%  rect 2560x1440
+  UIMoneyPanel  x 91.6..100%  y 79.5..79.5%  rect 215x0
+    TransactionPanel  x 91.6..111.2%  y 77.4..81.6%  rect 502x60
+    CoinIcon  x 92.2..95.4%  y 77.1..82.3%  rect 82x75
+    Money  x 95.6..99.5%  y 77.4..81.4%  rect 100x58
+    MoneyDelta  x 96..99%  y 73.7..77.7%  rect 75x58
+      SignSymbol  x 96..96%  y 75.7..75.7%  rect 0x0
+    Arrow  x 100.5..100.5%  y 79.5..79.5%  rect 32x28
+    Cost  x 103.3..103.3%  y 79.4..79.4%  rect 100x58
+  InputBlock  x 0..100%  y 0..100%  rect 2560x1440
+  Backing (off)  x 0..100%  y 0..100%  rect 2560x1440
+  UIDialoguePortrait  x 39.2..39.2%  y 67.7..67.7%  rect 0x0
+    Portrait  x 14.2..29.8%  y 54.8..87.5%  rect 400x470
+    Dialogue  x 26.9..67.9%  y 50.5..84.2%  rect 1050x485
+      Backing  x 26.9..67.9%  y 50.5..84.2%  rect 1050x485
+      Text  x 34..65.4%  y 52.6..80%  rect 802x395
+        New Game Object  x 34..65.4%  y 52.6..80%  rect 802x395
+    Image  x 15.6..28.4%  y 58.5..63%  rect 330x65
+    Heading  x 12.1..32%  y 57.2..64.9%  rect 510x110
+  Tasks  x 0..100%  y 0..100%  rect 2560x1440
+    Header (off)  x 40.2..59.8%  y 57.1..63.8%  rect 500x96
+    Layout  x 0..100%  y 19.2..53.9%  rect 2560x500  HorizontalLayoutGroup
+    HRule (off)  x 34.4..65.6%  y 56.6..56.9%  rect 800x4
+    Accept  x 31.6..47.5%  y 35.8..42.4%  rect 408x96
+      Focus (off)  x 31.6..47.5%  y 35.5..42.2%  rect 408x96
+      TipBacking  x 33.7..45.4%  y 37.1..45.4%  rect 300x120
+        Tip  x 35.3..43.7%  y 41.9..45.4%  rect 214x50
+      Backing  x 31.6..47.5%  y 35.8..42.4%  rect 408x96
+      Flash  x 31.6..47.5%  y 35.8..42.4%  rect 408x96
+      Label  x 31.6..47.5%  y 35.8..42.4%  rect 408x96
+      IndicatorAnchors  x 31.6..47.5%  y 33.5..35.8%  rect 408x32  HorizontalLayoutGroup
+        P4x (off)  x 31.4..31.7%  y 33.3..33.8%  rect 8x8
+        P3x (off)  x 31.4..31.7%  y 33.3..33.8%  rect 8x8
+        P2x (off)  x 31.4..31.7%  y 33.3..33.8%  rect 8x8
+        P1x (off)  x 31.4..31.7%  y 33.3..33.8%  rect 8x8
+    Reject  x 52.5..68.4%  y 35.8..42.4%  rect 408x96
+      Focus  x 52.5..68.4%  y 35.5..42.2%  rect 408x96
+      Backing  x 52.5..68.4%  y 35.8..42.4%  rect 408x96
+      Label  x 52.5..68.4%  y 35.8..42.4%  rect 408x96
+      IndicatorAnchors  x 52.5..68.4%  y 33.5..35.8%  rect 408x32  HorizontalLayoutGroup
+        P4  x 64.5..64.8%  y 34.4..34.9%  rect 8x8
+        P3  x 61.7..62%  y 34.4..34.9%  rect 8x8
+        P2  x 58.9..59.2%  y 34.4..34.9%  rect 8x8
+        P1  x 56.1..56.4%  y 34.4..34.9%  rect 8x8
+  PlayerIndicators  x 0..100%  y 0..100%  rect 2560x1440
+    P4  x 64.5..64.9%  y 34.3..35%  rect 10x10
+      Ready (off)  x 63.7..68.3%  y 28.8..37.3%  rect 116x123
+      Unready  x 63.4..67.7%  y 28.2..37%  rect 109x126
+        Backing  x 62.2..68.9%  y 27.1..38.1%  rect 145x94
+      LabelBacking  x 65.8..68%  y 27.1..31.1%  rect 56x58
+        Label  x 66..67.9%  y 27.8..30.7%  rect 50x42
+    P3  x 61.7..62.1%  y 34.3..35%  rect 10x10
+      Ready (off)  x 60.9..65.4%  y 28.8..37.3%  rect 116x123
+      Unready  x 60.6..64.9%  y 28.2..37%  rect 109x126
+        Backing  x 59.4..66.1%  y 27.1..38.1%  rect 145x94
+      LabelBacking  x 63..65.2%  y 27.1..31.1%  rect 56x58
+        Label  x 63.2..65.1%  y 27.8..30.7%  rect 50x42
+    P2  x 58.9..59.3%  y 34.3..35%  rect 10x10
+      Ready (off)  x 58.1..62.6%  y 28.8..37.3%  rect 116x123
+      Unready  x 57.8..62.1%  y 28.2..37%  rect 109x126
+        Backing  x 56.6..63.3%  y 27.1..38.1%  rect 145x94
+      LabelBacking  x 60.2..62.4%  y 27.1..31.1%  rect 56x58
+        Label  x 60.4..62.3%  y 27.8..30.7%  rect 50x42
+    P1  x 56.1..56.4%  y 34.3..35%  rect 10x10
+      Ready (off)  x 55.3..59.8%  y 28.8..37.3%  rect 116x123
+      Unready  x 55..59.3%  y 28.2..37%  rect 109x126
+        Backing  x 53.8..60.5%  y 27.1..38.1%  rect 145x94
+      LabelBacking  x 57.4..59.6%  y 27.1..31.1%  rect 56x58
+        Label  x 57.5..59.5%  y 27.8..30.7%  rect 50x42
+  UIPlayerInfoBar  x 0..100%  y 0..13.9%  rect 2560x200
+    Footer  x 0..100%  y 0..16.7%  rect 2560x240
+      BackingPatchL  x -2.3..-2%  y 0..16.7%  rect -8x240
+      BackingPatchR  x 102..102.3%  y 0..16.7%  rect -8x240
+      Backing  x -1.1..101.1%  y -0.1..16.5%  rect 2618x240
+      DecorL  x -4.6..5.3%  y 11.3..19.2%  rect 252x113
+      DecorC  x 47.3..52.7%  y 11.3..16.2%  rect 138x71
+      DecorR  x 94.8..103.9%  y 10.3..19.2%  rect 234x127
+    Layout  x 0..100%  y 0..13.9%  rect 2560x200  HorizontalLayoutGroup
+      UIPlayerInfoPage(Clone)  x 0.8..24.2%  y 2.4..9.3%  rect 600x100
+        Image (off)  x -16.8..41.8%  y -28.9..75.3%  rect 1500x1500
+        Avatar (off)  x 0.8..6.6%  y 0.6..11%  rect 150x150
+        Container  x 0.5..24.5%  y 2..9.7%  rect 557x100  HorizontalLayoutGroup
+        Health  x 1.9..23.1%  y 13.2..18.3%  rect 545x74
+        PlayerName  x 4.6..20.4%  y 9.7..13.6%  rect 405x57
+        TwitchToggle (off)  x 10.3..14.2%  y 15.2..22.2%  rect 100x100
+        UIPlayerInfoTooltip (off)  x 2..23.4%  y 13..43%  rect 548x432
+      UIPlayerInfoPage(Clone)  x 25.8..49.2%  y 2.4..9.3%  rect 600x100
+        Image (off)  x 8.2..66.8%  y -28.9..75.3%  rect 1500x1500
+        Avatar (off)  x 25.8..31.6%  y 0.6..11%  rect 150x150
+        Container  x 25.5..49.5%  y 2..9.7%  rect 557x100  HorizontalLayoutGroup
+        Health  x 26.9..48.1%  y 13.2..18.3%  rect 545x74
+        PlayerName  x 29.6..45.4%  y 9.7..13.6%  rect 405x57
+        TwitchToggle (off)  x 35.3..39.2%  y 15.2..22.2%  rect 100x100
+        UIPlayerInfoTooltip (off)  x 27..48.4%  y 13..43%  rect 548x432
+      UIPlayerInfoPage(Clone)  x 50.8..74.2%  y 2.4..9.3%  rect 600x100
+        Image (off)  x 33.2..91.8%  y -28.9..75.3%  rect 1500x1500
+        Avatar (off)  x 50.8..56.6%  y 0.6..11%  rect 150x150
+        Container  x 50.5..74.5%  y 2..9.7%  rect 557x100  HorizontalLayoutGroup
+        Health  x 51.9..73.1%  y 13.2..18.3%  rect 545x74
+        PlayerName  x 54.6..70.4%  y 9.7..13.6%  rect 405x57
+        TwitchToggle (off)  x 60.3..64.2%  y 15.2..22.2%  rect 100x100
+        UIPlayerInfoTooltip (off)  x 52..73.4%  y 13..43%  rect 548x432
+      UIPlayerInfoPage(Clone)  x 75.8..99.2%  y 2.4..9.3%  rect 600x100
+        Image (off)  x 58.2..116.8%  y -28.9..75.3%  rect 1500x1500
+        Avatar (off)  x 75.8..81.6%  y 0.6..11%  rect 150x150
+        Container  x 75.5..99.5%  y 2..9.7%  rect 557x100  HorizontalLayoutGroup
+        Health  x 76.9..98.1%  y 13.2..18.3%  rect 545x74
+        PlayerName  x 79.6..95.4%  y 9.7..13.6%  rect 405x57
+        TwitchToggle (off)  x 85.3..89.2%  y 15.2..22.2%  rect 100x100
+        UIPlayerInfoTooltip (off)  x 77..98.4%  y 13..43%  rect 548x432
+

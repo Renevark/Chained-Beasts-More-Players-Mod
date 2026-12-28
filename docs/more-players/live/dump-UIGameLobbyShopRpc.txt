@@ -1,0 +1,36 @@
+UIGameLobbyShopRpc(LobbyShop)
+  virtualCamera = CinemachineVirtualCamera(VirtualCamera)
+  cameraFollow = GameObject(CameraFollow)
+  cameraLookAt = GameObject(CameraLookAt)
+  lighting = GameObject(Lighting)
+  playerSpacingWidth = 5.4
+  itemSpacingWidth = 15
+  fadeInDuration = 0.75
+  cameraFollowFadeInOffset = (0.00, 0.00, 0.00)
+  cameraLookAtFadeInOffset = (-10.00, 0.00, 0.00)
+  fadeOutDuration = 0.5
+  cameraFollowFadeOutOffset = (0.00, 0.00, 0.00)
+  cameraLookAtFadeOutOffset = (10.00, 0.00, 0.00)
+  cameraFollowPotionDrinkingLocalPos = (-3.00, 15.00, -54.00)
+  cameraLookAtPotionDrinkingLocalPos = (-2.00, 2.50, -2.90)
+  selectionPagePositions = [8] Transform(PROP_Healer_PotionPlacement 1) Transform(PROP_Healer_PotionPlacement 3) Transform(PROP_Healer_PotionPlacement 5) Transform(PROP_Healer_PotionPlacement 7) Transform(PROP_Healer_PotionPlacement 2) Transform(PROP_Healer_PotionPlacement 4) Transform(PROP_Healer_PotionPlacement 6) Transform(PROP_Healer_PotionPlacement 8)
+  cameraLookAtDefaultWorldPos = (397.50, 5.00, -2.90)
+  cameraFollowDefaultWorldPos = (397.00, 15.20, -56.00)
+  playerModelPrefab = AgentModel(EN2_PlayerModel)
+  playerRoot = Transform(PlayerRoot)
+  potionRoot = Transform(PotionRoot)
+  itemPlacementOffset = 0.75
+  waitingForTransitionOut = False
+  gameLobby = GameLobby(Root)
+  ui = UILobbyShop(UILobbyShop(Clone))
+  clientNavigation = [4]<ArgumentException>
+  uiState = UIState
+  delayedCloseCoroutine = null
+  executeRoutineCompleteClients = HashSet`1
+  executeRoutineTimeoutCoroutine = null
+  playerModels = [4] AgentModel(EN2_PlayerModel(Clone)) AgentModel(EN2_PlayerModel(Clone)) AgentModel(EN2_PlayerModel(Clone)) AgentModel(EN2_PlayerModel(Clone))
+  executed = False
+  tutorialDialogueActive = False
+  CameraPosition = (397.00, 15.20, -56.00)
+  isOpen = NetworkVariable`1
+

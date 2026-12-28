@@ -1,0 +1,38 @@
+== 7D33F0 PlayerData/Checkpoint::System.Void Validate()  [PlayerData.c:1]
+  7D35A4  83 78 18 03           cmp dword ptr [rax + 0x18], 3  | test rax, rax ; je 0x7d35aa  >>  je 0x7d3620 ; mov rcx, qword ptr [rip + 0x4600b4f]
+== 10FD600 PlayerData/Checkpoint::System.Void NetworkSerialize(Unity.Netcode.BufferSerializer`1<T> serializer)  [PlayerData.c:756]
+  10FD995  ba 03 00 00 00        mov edx, 3                   ->new[]  | call 0x53d9f0 ; mov rcx, qword ptr [rip + 0x3c6d8a3]  >>  call 0x53da80 ; lea rcx, [rdi + 0x98]
+  10FDBD6  41 83 fe 03           cmp r14d, 3                   | call 0xd8b1d0 ; inc r14d  >>  jl 0x10fdba2 ; mov r15, qword ptr [rsp + 0x60]
+== 7AF1D0 PlayerData::System.Int32 GetUnlockedTattooSlotCount(System.Int32 metaProgressionLevel, System.Int32 highestDifficultyCompleted)  [PlayerData.c:1030]
+  7AF283  83 fb 03              cmp ebx, 3                    | inc edi ; inc ebx  >>  jl 0x7af216 ; mov rsi, qword ptr [rsp + 0x30]
+== 7AE330 PlayerData::TattooType[] CreateEmptyTattoos()  [PlayerData.c:1204]
+  7AE357  ba 03 00 00 00        mov edx, 3                   ->new[]  | mov byte ptr [rip + 0x48ca986], 1 ; mov rcx, qword ptr [rip + 0x45bcee1]  >>  call 0x53da80 ; mov r8, rax
+== 7B2800 PlayerData::System.Void .ctor(ClientIdentifier clientID)  [PlayerData.c:2842]
+  7B297D  ba 03 00 00 00        mov edx, 3                   ->new[]  | call 0x53e6a0 ; mov byte ptr [rip + 0x48c6359], 1  >>  mov rcx, qword ptr [rip + 0x45b88af] ; call 0x53da80
+== 7AD010 PlayerData::System.Void AddInjury(InjuryType injuryType, System.Int32 numberOfLevels)  [PlayerData.c:3177]
+  7AD386  b9 04 00 00 00        mov ecx, 4                   ->call 20A0  | je 0x7ad633 ; mov r9, qword ptr [rax + 0xd0]  >>  mov rdx, qword ptr [rip + 0x45b219e] ; mov r8, rbx
+== 7B3670 PlayerData::System.Int32 get_TrainerRerollTattooChargesRemaining()  [PlayerData.c:3722]
+  7B36C4  ba 0c 00 00 00        mov edx, 0xc                 ->call CFEA00  | mov byte ptr [rip + 0x48c562b], 1 ; mov r8, qword ptr [rip + 0x45fb2ec]  >>  mov rcx, qword ptr [rdi + 0x40] ; call 0xcfea00
+== 7B3750 PlayerData::System.Int32 get_TrainerUpgradeRefreshCount()  [PlayerData.c:3761]
+  7B37F3  ba 0c 00 00 00        mov edx, 0xc                 ->call CFEA00  | mov byte ptr [rip + 0x48c54fc], 1 ; mov r8, qword ptr [rip + 0x45fb1bd]  >>  mov rcx, qword ptr [rbx + 0x40] ; call 0xcfea00
+== 7AD640 PlayerData::System.Void AddSkill(SkillType skillType, System.Int32 numberOfLevels)  [PlayerData.c:4033]
+  7AD96D  b9 04 00 00 00        mov ecx, 4                   ->call 20A0  | je 0x7adaef ; mov r9, qword ptr [rax + 0xd0]  >>  mov rdx, qword ptr [rip + 0x45b1bb7] ; mov r8, rsi
+== 7AFCE0 PlayerData::System.Void ModifyAwardStat(AwardType awardType, System.Int32 value)  [PlayerData.c:4455]
+  7AFDAD  ba 04 00 00 00        mov edx, 4                    | xor r14d, r14d ; test ebx, ebx  >>  cmovns r14d, ebx ; call 0x53da80
+  7AFF0B  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | test rax, rax ; je 0x7affbe  >>  jbe 0x7affce ; lea rcx, [rbx + 0x38]
+== 7B1C10 PlayerData::System.Void SetAwardStat(AwardType awardType, System.Int32 value)  [PlayerData.c:4733]
+  7B1CCF  ba 04 00 00 00        mov edx, 4                   ->new[]  | call 0x1d37930 ; mov rcx, qword ptr [rip + 0x45b18a1]  >>  mov qword ptr [rsp + 0x60], rbx ; mov qword ptr [rsp + 0x68], rsi
+  7B1E33  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | test rax, rax ; je 0x7b1ece  >>  jbe 0x7b1ede ; lea rcx, [rbx + 0x38]
+== 7B13C0 PlayerData::System.Void RestoreCheckpoint(PlayerData+Checkpoint checkpoint)  [PlayerData.c:5129]
+  7B1BC9  41 83 fe 03           cmp r14d, 3                   | mov eax, dword ptr [rcx + rdx] ; mov dword ptr [rcx + r8], eax  >>  jl 0x7b1b93 ; mov r13, qword ptr [rsp + 0x50]
+== 7B0060 PlayerData::System.Int32 OnCheckpointSynced(PlayerData+Checkpoint checkpoint, System.Boolean checkpointRestored)  [PlayerData.c:5414]
+  7B026F  ba 04 00 00 00        mov edx, 4                   ->new[]  | je 0x7b03de ; mov rcx, qword ptr [rip + 0x45b3301]  >>  call 0x53da80 ; mov rcx, qword ptr [rip + 0x48e6cf8]
+  7B03A9  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | test rax, rax ; je 0x7b0db6  >>  jbe 0x7b0dd6 ; lea rcx, [rbx + 0x38]
+  7B0797  ba 04 00 00 00        mov edx, 4                   ->new[]  | je 0x7b092c ; mov rcx, qword ptr [rip + 0x45b2dd9]  >>  call 0x53da80 ; mov rcx, qword ptr [rip + 0x48e67d0]
+  7B08D4  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | test rax, rax ; je 0x7b0e02  >>  jbe 0x7b0e12 ; lea rcx, [rbx + 0x38]
+  7B0D58  83 fe 03              cmp esi, 3                    | inc r12d ; inc esi  >>  jl 0x7b0c51 ; mov rdi, qword ptr [rsp + 0x40]
+== 7B26F0 PlayerData::System.Void .cctor()  [PlayerData.c:6363]
+  7B272F  ba 03 00 00 00        mov edx, 3                   ->new[]  | mov byte ptr [rip + 0x48c65d2], 1 ; mov rcx, qword ptr [rip + 0x45adbb9]  >>  call 0x53da80 ; mov rdx, rax
+  7B274F  c7 40 24 04 00 00 00  mov dword ptr [rax + 0x24], 4  | cmp dword ptr [rax + 0x18], 1 ; jbe 0x7b27f4  >>  cmp dword ptr [rax + 0x18], 2 ; jbe 0x7b27f4
+  7B2792  ba 03 00 00 00        mov edx, 3                   ->new[]  | call 0x53d9f0 ; mov rcx, qword ptr [rip + 0x45a25e6]  >>  call 0x53da80 ; mov r8, rax
+  7B27B7  c7 40 28 04 00 00 00  mov dword ptr [rax + 0x28], 4  | cmp dword ptr [rax + 0x18], 2 ; jbe 0x7b27f4  >>  mov rcx, qword ptr [rip + 0x462193b] ; mov rdx, qword ptr [rcx + 0xb8]

@@ -1,0 +1,63 @@
+== 9F9ED0 UIReveal/<PoseMetaTattooCharacter>d__193::System.Boolean MoveNext()  [UIReveal.c:352]
+  9F9FB8  ba 03 00 00 00        mov edx, 3                    | call 0xa097f0 ; mov rcx, qword ptr [rip + 0x4371280]  >>  movsxd rsi, eax ; call 0x53da80
+== 9FA400 UIReveal/<RevealAlternateAct>d__176::System.Boolean MoveNext()  [UIReveal.c:557]
+  9FA52C  c7 46 10 04 00 00 00  mov dword ptr [rsi + 0x10], 4  | mov qword ptr [rcx], rax ; call 0x53d9f0  >>  mov rbp, qword ptr [rsp + 0x60] ; mov al, 1
+  9FA5B5  c7 46 10 03 00 00 00  mov dword ptr [rsi + 0x10], 3  | mov qword ptr [rcx], rbx ; call 0x53d9f0  >>  jmp 0x9fa533 ; mov dword ptr [rsi + 0x10], 0xffffffff
+== 9FA950 UIReveal/<RevealBeast>d__172::System.Boolean MoveNext()  [UIReveal.c:769]
+  9FAA9C  c7 47 10 04 00 00 00  mov dword ptr [rdi + 0x10], 4  | mov qword ptr [rcx], rax ; call 0x53d9f0  >>  mov al, 1 ; mov r14, qword ptr [rsp + 0xb8]
+  9FAB27  c7 47 10 03 00 00 00  mov dword ptr [rdi + 0x10], 3  | mov qword ptr [rcx], rax ; call 0x53d9f0  >>  jmp 0x9faaa3 ; mov dword ptr [rdi + 0x10], 0xffffffff
+== 9FB140 UIReveal/<RevealCleverMonkey>d__214::System.Boolean MoveNext()  [UIReveal.c:1051]
+  9FB30F  c7 47 10 03 00 00 00  mov dword ptr [rdi + 0x10], 3  | xor edx, edx ; call 0x53d9f0  >>  jmp 0x9fbc3b ; mov dword ptr [rdi + 0x10], 0xffffffff
+  9FBBF3  c7 47 10 04 00 00 00  mov dword ptr [rdi + 0x10], 4  | mov rdx, rbx ; call 0x53d9f0  >>  jmp 0x9fbc3b ; mov dword ptr [rdi + 0x10], 0xffffffff
+== 9FBCE0 UIReveal/<RevealCoroutine>d__163::System.Boolean MoveNext()  [UIReveal.c:1433]
+  9FC6E5  c7 47 10 04 00 00 00  mov dword ptr [rdi + 0x10], 4  | call 0x53d9f0 ; mov al, 1  >>  jmp 0x9fd303 ; mov rcx, qword ptr [rsi + 0xc0]
+  9FC92D  c7 47 10 03 00 00 00  mov dword ptr [rdi + 0x10], 3  | call 0x53d9f0 ; mov al, 1  >>  jmp 0x9fd303 ; mov dword ptr [rdi + 0x10], 0xffffffff
+  9FCCC2  ba 03 00 00 00        mov edx, 3                   ->new[]  | call 0x26a6db0 ; mov rcx, qword ptr [rip + 0x436ba26]  >>  mov r12, qword ptr [rdi + 0x70] ; call 0x53da80
+== 9FD420 UIReveal/<RevealCosmetic>d__173::System.Boolean MoveNext()  [UIReveal.c:2119]
+  9FD58C  c7 46 10 04 00 00 00  mov dword ptr [rsi + 0x10], 4  | mov qword ptr [rcx], rax ; call 0x53d9f0  >>  mov al, 1 ; mov r15, qword ptr [rsp + 0x50]
+  9FD616  c7 46 10 03 00 00 00  mov dword ptr [rsi + 0x10], 3  | mov qword ptr [rcx], rax ; call 0x53d9f0  >>  jmp 0x9fd593 ; mov dword ptr [rsi + 0x10], 0xffffffff
+== 9FDF40 UIReveal/<RevealDifficultyContent>d__170::System.Boolean MoveNext()  [UIReveal.c:2624]
+  9FE05B  c7 46 10 03 00 00 00  mov dword ptr [rsi + 0x10], 3  | mov qword ptr [rcx], rax ; call 0x53d9f0  >>  mov al, 1 ; mov r14, qword ptr [rsp + 0x50]
+  9FE1AC  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | mov ecx, r14d ; call 0x8bcbe0  >>  jbe 0x9fe47d ; lea rcx, [rbx + 0x38]
+  9FE1C5  83 7b 18 04           cmp dword ptr [rbx + 0x18], 4  | mov qword ptr [rcx], rax ; call 0x53d9f0  >>  mov rdx, qword ptr [rip + 0x43d97f0] ; jbe 0x9fe47d
+== 9FE620 UIReveal/<RevealExperience>d__177::System.Boolean MoveNext()  [UIReveal.c:2840]
+  9FE739  ba 04 00 00 00        mov edx, 4                   ->new[]  | jmp rcx ; mov dword ptr [rbx + 0x10], 0xffffffff  >>  mov rcx, qword ptr [rip + 0x4364e2b] ; call 0x53da80
+  9FE8A1  83 7e 18 03           cmp dword ptr [rsi + 0x18], 3  | test rax, rax ; je 0x9ff196  >>  jbe 0x9ff1a6 ; lea rcx, [rsi + 0x38]
+  9FF020  c7 43 10 03 00 00 00  mov dword ptr [rbx + 0x10], 3  | call 0x53d9f0 ; mov al, 1  >>  jmp 0x9fefb7 ; mov dword ptr [rbx + 0x10], 0xffffffff
+  9FF07E  c7 43 10 04 00 00 00  mov dword ptr [rbx + 0x10], 4  | call 0x53d9f0 ; mov al, 1  >>  jmp 0x9fefb7 ; mov dword ptr [rbx + 0x10], 0xffffffff
+== A00060 UIReveal/<RevealMetaProgression>d__181::System.Boolean MoveNext()  [UIReveal.c:3879]
+  A00168  c7 47 10 04 00 00 00  mov dword ptr [rdi + 0x10], 4  | mov qword ptr [rcx], rax ; call 0x53d9f0  >>  mov al, 1 ; mov rbp, qword ptr [rsp + 0x48]
+  A001C4  c7 47 10 03 00 00 00  mov dword ptr [rdi + 0x10], 3  | mov qword ptr [rcx], rax ; call 0x53d9f0  >>  jmp 0xa0016f ; mov dword ptr [rdi + 0x10], 0xffffffff
+== A00670 UIReveal/<RevealPotion>d__208::System.Boolean MoveNext()  [UIReveal.c:4144]
+  A00D3F  83 78 20 03           cmp dword ptr [rax + 0x20], 3  | jmp 0xa00d5c ; xor ebx, ebx  >>  jne 0xa00d5c ; mov rbx, qword ptr [rdi + 0x478]
+== A016F0 UIReveal/<RevealShop>d__207::System.Boolean MoveNext()  [UIReveal.c:4821]
+  A01880  ba 04 00 00 00        mov edx, 4                    | mov rdx, rax ; call 0x53d9f0  >>  mov dword ptr [rdi + 0x10], edx ; mov al, 1
+  A01A37  ba 03 00 00 00        mov edx, 3                    | mov rdx, rax ; call 0x53d9f0  >>  jmp 0xa01885 ; mov dword ptr [rdi + 0x10], 0xffffffff
+  A01DAD  ba 04 00 00 00        mov edx, 4                    | test al, al ; cmovne rcx, rdx  >>  jmp 0xa01e4f ; test rdx, rdx
+  A01DFD  ba 03 00 00 00        mov edx, 3                    | test al, al ; cmovne rcx, rdx  >>  jmp 0xa01e4f ; test rdx, rdx
+== A02290 UIReveal/<RevealSurgery>d__215::System.Boolean MoveNext()  [UIReveal.c:5248]
+  A02A85  ba 04 00 00 00        mov edx, 4                   ->new[]  | call qword ptr [r9 + 0x2a8] ; mov rcx, qword ptr [rip + 0x435d863]  >>  call 0x53da80 ; mov rdx, qword ptr [rip + 0x4396c9a]
+  A02B33  ba 04 00 00 00        mov edx, 4                   ->call 12EF940  | je 0xa02e09 ; mov r8, qword ptr [rip + 0x43c40f5]  >>  call 0x12ef940 ; test al, al
+  A02BE1  83 f8 03              cmp eax, 3                    | je 0xa02c5b ; lea eax, [rdx - 0x8c]  >>  jbe 0xa02c52 ; lea eax, [rdx - 0x7b]
+== A11B10 UIReveal/<RevealTattoo>d__174::System.Boolean MoveNext()  [UIReveal.c:5592]
+  A11C67  c7 43 10 04 00 00 00  mov dword ptr [rbx + 0x10], 4  | mov qword ptr [rcx], rax ; call 0x53d9f0  >>  mov al, 1 ; mov rsi, qword ptr [rsp + 0xe8]
+  A11CCA  c7 43 10 03 00 00 00  mov dword ptr [rbx + 0x10], 3  | mov qword ptr [rcx], rax ; call 0x53d9f0  >>  jmp 0xa11c6e ; mov dword ptr [rbx + 0x10], 0xffffffff
+== A11580 UIReveal/<RevealTattooSlot>d__175::System.Boolean MoveNext()  [UIReveal.c:5774]
+  A116D7  c7 43 10 04 00 00 00  mov dword ptr [rbx + 0x10], 4  | mov qword ptr [rcx], rax ; call 0x53d9f0  >>  mov al, 1 ; mov rsi, qword ptr [rsp + 0xe8]
+  A11725  c7 43 10 03 00 00 00  mov dword ptr [rbx + 0x10], 3  | mov qword ptr [rcx], rax ; call 0x53d9f0  >>  jmp 0xa116de ; mov dword ptr [rbx + 0x10], 0xffffffff
+== A12030 UIReveal/<RevealUnlockedItem>d__179::System.Boolean MoveNext()  [UIReveal.c:5971]
+  A1214F  c7 47 10 03 00 00 00  mov dword ptr [rdi + 0x10], 3  | mov qword ptr [rcx], rax ; call 0x53d9f0  >>  mov al, 1 ; movaps xmm8, xmmword ptr [rsp + 0xd0]
+== A13260 UIReveal/<RevealVictory>d__171::System.Boolean MoveNext()  [UIReveal.c:6560]
+  A13474  41 c7 45 10 03 00 00 00 mov dword ptr [r13 + 0x10], 3  | mov qword ptr [rcx], rax ; call 0x53d9f0  >>  mov al, 1 ; movaps xmm15, xmmword ptr [rsp + 0x100]
+  A13EDF  41 b9 03 00 00 00     mov r9d, 3                    | mov rax, qword ptr [rip + 0x4381205] ; lea rdx, [rbp - 0x70]  >>  mov qword ptr [rsp + 0x20], r14 ; mov rcx, qword ptr [rax + 0xb8]
+== A0A4D0 UIReveal::System.Void PlayRevealWipe(UnityEngine.RectTransform revealRT, System.Boolean leftToRight, System.Single duration)  [UIReveal.c:8436]
+  A0A67C  ba 04 00 00 00        mov edx, 4                   ->new[]  | jne 0xa0a8cc ; mov rcx, qword ptr [rip + 0x4362fcc]  >>  call 0x53da80 ; mov rdi, rax
+== A084F0 UIReveal::System.Void CentreMetaRewardModel()  [UIReveal.c:9308]
+  A088BC  ba 04 00 00 00        mov edx, 4                   ->new[]  | call 0xa675e0 ; mov rcx, qword ptr [rip + 0x4364d8c]  >>  mov rdi, rax ; call 0x53da80
+== A0AE00 UIReveal::System.Void PulseMetaTattoo(TattooSlot slot)  [UIReveal.c:9968]
+  A0AFC9  ba 04 00 00 00        mov edx, 4                   ->call 105B1B0  | call 0x105b0a0 ; mov r8, qword ptr [rip + 0x4391c2f]  >>  mov rcx, rax ; call 0x105b1b0
+== A0C4C0 UIReveal::System.Void SetBacking(UIReveal+RevealType rt)  [UIReveal.c:11430]
+  A0C60A  83 ff 03              cmp edi, 3                    | test rcx, rcx ; je 0xa0c732  >>  sete dl ; xor r8d, r8d
+  A0C646  83 ff 04              cmp edi, 4                    | test rcx, rcx ; je 0xa0c732  >>  sete dl ; xor r8d, r8d
+== A0CC20 UIReveal::System.Void SetPlayerName(System.Int32 playerIndex = -1)  [UIReveal.c:11655]
+  A0CD1B  41 83 fe 03           cmp r14d, 3                   | mov rcx, rax ; call 0x3852fe0  >>  ja 0xa0d08f ; mov rcx, qword ptr [rip + 0x43d1c94]

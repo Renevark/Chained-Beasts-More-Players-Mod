@@ -1,0 +1,7 @@
+UIGameLobbyMissionsRpc(LobbyMissions)
+  gameLobby = GameLobby(Root)
+  ui = UILobbyMissions(UILobbyMissions(Clone))
+  clientNavigation = [4]<ArgumentException>
+  uiState = UIState
+  isOpen = NetworkVariable`1
+

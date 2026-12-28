@@ -1,0 +1,12 @@
+ArenaCamera(ArenaCamera)
+  cinemachineCamera = CinemachineVirtualCamera(VirtualCamera_Arena)
+  cinemachineCameraOffset = CinemachineCameraOffset(VirtualCamera_Arena)
+  targetGroup = CinemachineTargetGroup(CameraTarget_Players)
+  cinemachineImpulseListener = CinemachineImpulseListener(VirtualCamera_Arena)
+  zoomMin = 50
+  zoomMax = 75
+  framingTransposer = CinemachineFramingTransposer(cm)
+  zoomAmountFrame = 27404
+  zoomAmount = 0
+  ZoomAmount = 0
+

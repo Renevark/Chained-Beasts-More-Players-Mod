@@ -1,0 +1,612 @@
+== ChainedIn2sWithOthersLoose
+ArenaChainTogether(ChainedIn2sWithOthersLoose)
+  chainLength = 7
+  playerChainConnections = [1]
+    [0] ChainToOtherPlayerConnection
+      player0SpawnIndex = 0
+      player1SpawnIndex = 1
+      offsetCenter = (0.00, 0.00, 0.00)
+  staticObjectsToSpawn = [0]
+  staticChainConnections = [0]
+  dynamicChainConnections = [0]
+      act = Carthage_0
+      variant = Default
+      act = Germania_1
+      variant = Default
+      act = Rome_2
+      variant = Default
+      act = Rome_2
+      variant = Alternate
+== CutChains
+ArenaChainTogether(CutChains)
+  chainLength = 2.7
+  playerChainConnections = [0]
+  staticObjectsToSpawn = [0]
+  staticChainConnections = [0]
+  dynamicChainConnections = [4]
+    [0] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 0
+      objectPrefab = GameObject(ChainWeightNothing)
+      spawnAtZero = False
+    [1] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 1
+      objectPrefab = GameObject(ChainWeightNothing)
+      spawnAtZero = False
+    [2] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 2
+      objectPrefab = GameObject(ChainWeightNothing)
+      spawnAtZero = False
+    [3] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 3
+      objectPrefab = GameObject(ChainWeightNothing)
+      spawnAtZero = False
+== BallAndChain
+ArenaChainTogether(BallAndChain)
+  chainLength = 5
+  playerChainConnections = [0]
+  staticObjectsToSpawn = [0]
+  staticChainConnections = [0]
+  dynamicChainConnections = [4]
+    [0] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 0
+      objectPrefab = GameObject(ChainWeight)
+      spawnAtZero = False
+    [1] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 1
+      objectPrefab = GameObject(ChainWeight)
+      spawnAtZero = False
+    [2] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 2
+      objectPrefab = GameObject(ChainWeight)
+      spawnAtZero = False
+    [3] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 3
+      objectPrefab = GameObject(ChainWeight)
+      spawnAtZero = False
+      act = Carthage_0
+      variant = Default
+      act = Germania_1
+      variant = Default
+      act = Rome_2
+      variant = Default
+      act = Rome_2
+      variant = Alternate
+== BallPlayerPlayer
+ArenaChainTogether(BallPlayerPlayer)
+  chainLength = 7
+  playerChainConnections = [2]
+    [0] ChainToOtherPlayerConnection
+      player0SpawnIndex = 0
+      player1SpawnIndex = 1
+      offsetCenter = (0.00, 0.00, 0.00)
+    [1] ChainToOtherPlayerConnection
+      player0SpawnIndex = 2
+      player1SpawnIndex = 3
+      offsetCenter = (0.00, 0.00, 0.00)
+  staticObjectsToSpawn = [0]
+  staticChainConnections = [0]
+  dynamicChainConnections = [2]
+    [0] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 0
+      objectPrefab = GameObject(ChainWeight)
+      spawnAtZero = False
+    [1] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 2
+      objectPrefab = GameObject(ChainWeight)
+      spawnAtZero = False
+      act = Carthage_0
+      variant = Default
+      act = Germania_1
+      variant = Default
+      act = Rome_2
+      variant = Default
+      act = Rome_2
+      variant = Alternate
+== ChainedInLoop
+ArenaChainTogether(ChainedInLoop)
+  chainLength = 9
+  playerChainConnections = [0]
+  staticObjectsToSpawn = [0]
+  staticChainConnections = [0]
+  dynamicChainConnections = [0]
+      act = Carthage_0
+      variant = Default
+      act = Germania_1
+      variant = Default
+      act = Rome_2
+      variant = Default
+      act = Rome_2
+      variant = Alternate
+== ChainedToCenterLong
+ArenaChainTogether(ChainedToCenterLong)
+  chainLength = 12
+  playerChainConnections = [0]
+  staticObjectsToSpawn = [1]
+    [0] StaticObjectToSpawn
+      staticObjectPrefab = GameObject(ChainAnchor)
+      spawnPos = (0.00, 0.00, 0.00)
+      SpawnRegardlessOfConnections = False
+      objectInstance = null
+  staticChainConnections = [4]
+    [0] ChainToStaticConnection
+      playerSpawnIndex = 0
+      staticObjectIndex = 0
+      staticObjectConnectionIndex = 0
+    [1] ChainToStaticConnection
+      playerSpawnIndex = 1
+      staticObjectIndex = 0
+      staticObjectConnectionIndex = 0
+    [2] ChainToStaticConnection
+      playerSpawnIndex = 2
+      staticObjectIndex = 0
+      staticObjectConnectionIndex = 0
+    [3] ChainToStaticConnection
+      playerSpawnIndex = 3
+      staticObjectIndex = 0
+      staticObjectConnectionIndex = 0
+  dynamicChainConnections = [0]
+      act = Carthage_0
+      variant = Default
+      act = Germania_1
+      variant = Default
+== ChainedInSnake
+ArenaChainTogether(ChainedInSnake)
+  chainLength = 8
+  playerChainConnections = [3]
+    [0] ChainToOtherPlayerConnection
+      player0SpawnIndex = 0
+      player1SpawnIndex = 1
+      offsetCenter = (0.00, 0.00, 0.00)
+    [1] ChainToOtherPlayerConnection
+      player0SpawnIndex = 1
+      player1SpawnIndex = 2
+      offsetCenter = (0.00, 0.00, 0.00)
+    [2] ChainToOtherPlayerConnection
+      player0SpawnIndex = 2
+      player1SpawnIndex = 3
+      offsetCenter = (0.00, 0.00, 0.00)
+  staticObjectsToSpawn = [0]
+  staticChainConnections = [0]
+  dynamicChainConnections = [0]
+      act = Carthage_0
+      variant = Default
+      act = Germania_1
+      variant = Default
+      act = Rome_2
+      variant = Default
+      act = Rome_2
+      variant = Alternate
+== ChainedIn3s_Ball
+ArenaChainTogether(ChainedIn3s_Ball)
+  chainLength = 6
+  playerChainConnections = [0]
+  staticObjectsToSpawn = [0]
+  staticChainConnections = [0]
+  dynamicChainConnections = [1]
+    [0] ChainToDynamicObjectConnection
+      connectedPlayers = [3] 0 1 2
+      objectPrefab = GameObject(ChainWeight_3Players)
+      spawnAtZero = False
+      act = Germania_1
+      variant = Default
+      act = Rome_2
+      variant = Default
+      act = Rome_2
+      variant = Alternate
+== ChainedInSnake_ChainedToGround
+ArenaChainTogether(ChainedInSnake_ChainedToGround)
+  chainLength = 7
+  playerChainConnections = [3]
+    [0] ChainToOtherPlayerConnection
+      player0SpawnIndex = 0
+      player1SpawnIndex = 1
+      offsetCenter = (0.00, 0.00, 0.00)
+    [1] ChainToOtherPlayerConnection
+      player0SpawnIndex = 1
+      player1SpawnIndex = 2
+      offsetCenter = (0.00, 0.00, 0.00)
+    [2] ChainToOtherPlayerConnection
+      player0SpawnIndex = 2
+      player1SpawnIndex = 3
+      offsetCenter = (0.00, 0.00, 0.00)
+  staticObjectsToSpawn = [1]
+    [0] StaticObjectToSpawn
+      staticObjectPrefab = GameObject(ChainAnchor)
+      spawnPos = (0.00, 0.00, 0.00)
+      SpawnRegardlessOfConnections = False
+      objectInstance = null
+  staticChainConnections = [1]
+    [0] ChainToStaticConnection
+      playerSpawnIndex = 0
+      staticObjectIndex = 0
+      staticObjectConnectionIndex = 0
+  dynamicChainConnections = [0]
+      act = Carthage_0
+      variant = Default
+      act = Germania_1
+      variant = Default
+== ChainedInSnake_ChainedToGroundAtBothEnds
+ArenaChainTogether(ChainedInSnake_ChainedToGroundAtBothEnds)
+  chainLength = 8
+  playerChainConnections = [3]
+    [0] ChainToOtherPlayerConnection
+      player0SpawnIndex = 0
+      player1SpawnIndex = 1
+      offsetCenter = (0.00, 0.00, 0.00)
+    [1] ChainToOtherPlayerConnection
+      player0SpawnIndex = 1
+      player1SpawnIndex = 2
+      offsetCenter = (0.00, 0.00, 0.00)
+    [2] ChainToOtherPlayerConnection
+      player0SpawnIndex = 2
+      player1SpawnIndex = 3
+      offsetCenter = (0.00, 0.00, 0.00)
+  staticObjectsToSpawn = [2]
+    [0] StaticObjectToSpawn
+      staticObjectPrefab = GameObject(ChainAnchor)
+      spawnPos = (-5.00, 0.00, 0.00)
+      SpawnRegardlessOfConnections = False
+      objectInstance = null
+    [1] StaticObjectToSpawn
+      staticObjectPrefab = GameObject(ChainAnchor)
+      spawnPos = (5.00, 0.00, 0.00)
+      SpawnRegardlessOfConnections = False
+      objectInstance = null
+  staticChainConnections = [1]
+    [0] ChainToStaticConnection
+      playerSpawnIndex = 0
+      staticObjectIndex = 0
+      staticObjectConnectionIndex = 0
+  dynamicChainConnections = [0]
+      act = Carthage_0
+      variant = Default
+      act = Germania_1
+      variant = Default
+== ChainedIn2sWithOthersLoose_Ball
+ArenaChainTogether(ChainedIn2sWithOthersLoose_Ball)
+  chainLength = 5
+  playerChainConnections = [0]
+  staticObjectsToSpawn = [0]
+  staticChainConnections = [0]
+  dynamicChainConnections = [3]
+    [0] ChainToDynamicObjectConnection
+      connectedPlayers = [2] 0 1
+      objectPrefab = GameObject(ChainWeight_2Players)
+      spawnAtZero = False
+    [1] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 2
+      objectPrefab = GameObject(ChainWeight)
+      spawnAtZero = False
+    [2] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 3
+      objectPrefab = GameObject(ChainWeight)
+      spawnAtZero = False
+      act = Germania_1
+      variant = Default
+      act = Rome_2
+      variant = Default
+      act = Rome_2
+      variant = Alternate
+== ChainedIn3sWithOthersLoose
+ArenaChainTogether(ChainedIn3sWithOthersLoose)
+  chainLength = 5
+  playerChainConnections = [2]
+    [0] ChainToOtherPlayerConnection
+      player0SpawnIndex = 0
+      player1SpawnIndex = 1
+      offsetCenter = (0.00, 0.00, 0.00)
+    [1] ChainToOtherPlayerConnection
+      player0SpawnIndex = 1
+      player1SpawnIndex = 2
+      offsetCenter = (0.00, 0.00, 0.00)
+  staticObjectsToSpawn = [0]
+  staticChainConnections = [0]
+  dynamicChainConnections = [0]
+      act = Carthage_0
+      variant = Default
+      act = Germania_1
+      variant = Default
+      act = Rome_2
+      variant = Default
+      act = Rome_2
+      variant = Alternate
+== TwoBallsAndChains
+ArenaChainTogether(TwoBallsAndChains)
+  chainLength = 4
+  playerChainConnections = [0]
+  staticObjectsToSpawn = [0]
+  staticChainConnections = [0]
+  dynamicChainConnections = [6]
+    [0] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 0
+      objectPrefab = GameObject(ChainWeightSlightlyLighter)
+      spawnAtZero = False
+    [1] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 0
+      objectPrefab = GameObject(ChainWeightSlightlyLighter)
+      spawnAtZero = False
+    [2] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 1
+      objectPrefab = GameObject(ChainWeight)
+      spawnAtZero = False
+    [3] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 2
+      objectPrefab = GameObject(ChainWeightSlightlyLighter)
+      spawnAtZero = False
+    [4] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 2
+      objectPrefab = GameObject(ChainWeightSlightlyLighter)
+      spawnAtZero = False
+    [5] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 3
+      objectPrefab = GameObject(ChainWeight)
+      spawnAtZero = False
+      act = Carthage_0
+      variant = Default
+      act = Germania_1
+      variant = Default
+      act = Rome_2
+      variant = Default
+      act = Rome_2
+      variant = Alternate
+== BallSnakeBall
+ArenaChainTogether(BallSnakeBall)
+  chainLength = 7
+  playerChainConnections = [3]
+    [0] ChainToOtherPlayerConnection
+      player0SpawnIndex = 0
+      player1SpawnIndex = 1
+      offsetCenter = (0.00, 0.00, 0.00)
+    [1] ChainToOtherPlayerConnection
+      player0SpawnIndex = 1
+      player1SpawnIndex = 2
+      offsetCenter = (0.00, 0.00, 0.00)
+    [2] ChainToOtherPlayerConnection
+      player0SpawnIndex = 2
+      player1SpawnIndex = 3
+      offsetCenter = (0.00, 0.00, 0.00)
+  staticObjectsToSpawn = [0]
+  staticChainConnections = [0]
+  dynamicChainConnections = [1]
+    [0] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 0
+      objectPrefab = GameObject(ChainWeight)
+      spawnAtZero = False
+      act = Carthage_0
+      variant = Default
+      act = Germania_1
+      variant = Default
+      act = Rome_2
+      variant = Default
+      act = Rome_2
+      variant = Alternate
+== ChainedInStar
+ArenaChainTogether(ChainedInStar)
+  chainLength = 5
+  playerChainConnections = [0]
+  staticObjectsToSpawn = [0]
+  staticChainConnections = [0]
+  dynamicChainConnections = [1]
+    [0] ChainToDynamicObjectConnection
+      connectedPlayers = [4] 0 1 2 3
+      objectPrefab = GameObject(ChainLinkingRing)
+      spawnAtZero = False
+      act = Germania_1
+      variant = Default
+      act = Rome_2
+      variant = Default
+      act = Rome_2
+      variant = Alternate
+== ChainedInLoopAroundPillar
+ArenaChainTogether(ChainedInLoopAroundPillar)
+  chainLength = 8
+  playerChainConnections = [0]
+  staticObjectsToSpawn = [1]
+    [0] StaticObjectToSpawn
+      staticObjectPrefab = GameObject(Pillar_Carthage)
+      spawnPos = (0.00, 0.00, 0.00)
+      SpawnRegardlessOfConnections = True
+      objectInstance = null
+  staticChainConnections = [0]
+  dynamicChainConnections = [0]
+      act = Carthage_0
+      variant = Default
+      act = Rome_2
+      variant = Alternate
+== ChainedToCapstanPowered
+ArenaChainTogether(ChainedToCapstanPowered)
+  chainLength = 16.5
+  playerChainConnections = [0]
+  staticObjectsToSpawn = [0]
+  staticChainConnections = [0]
+  dynamicChainConnections = [1]
+    [0] ChainToDynamicObjectConnection
+      connectedPlayers = [4] 0 1 2 3
+      objectPrefab = GameObject(PoweredCapstan)
+      spawnAtZero = True
+      act = Rome_2
+      variant = Alternate
+== ChainedToCenter_HalfFree
+ArenaChainTogether(ChainedToCenter_HalfFree)
+  chainLength = 7
+  playerChainConnections = [0]
+  staticObjectsToSpawn = [1]
+    [0] StaticObjectToSpawn
+      staticObjectPrefab = GameObject(ChainAnchor)
+      spawnPos = (0.00, 0.00, 0.00)
+      SpawnRegardlessOfConnections = False
+      objectInstance = null
+  staticChainConnections = [2]
+    [0] ChainToStaticConnection
+      playerSpawnIndex = 0
+      staticObjectIndex = 0
+      staticObjectConnectionIndex = 0
+    [1] ChainToStaticConnection
+      playerSpawnIndex = 2
+      staticObjectIndex = 0
+      staticObjectConnectionIndex = 0
+  dynamicChainConnections = [0]
+      act = Carthage_0
+      variant = Default
+      act = Germania_1
+      variant = Default
+      act = Rome_2
+      variant = Alternate
+== ChainedIn2s_Ball
+ArenaChainTogether(ChainedIn2s_Ball)
+  chainLength = 5
+  playerChainConnections = [0]
+  staticObjectsToSpawn = [0]
+  staticChainConnections = [0]
+  dynamicChainConnections = [2]
+    [0] ChainToDynamicObjectConnection
+      connectedPlayers = [2] 0 1
+      objectPrefab = GameObject(ChainWeight_2Players)
+      spawnAtZero = False
+    [1] ChainToDynamicObjectConnection
+      connectedPlayers = [2] 2 3
+      objectPrefab = GameObject(ChainWeight_2Players)
+      spawnAtZero = False
+      act = Germania_1
+      variant = Default
+      act = Rome_2
+      variant = Default
+      act = Rome_2
+      variant = Alternate
+== ChainedIn4s_Ball
+ArenaChainTogether(ChainedIn4s_Ball)
+  chainLength = 7
+  playerChainConnections = [0]
+  staticObjectsToSpawn = [0]
+  staticChainConnections = [0]
+  dynamicChainConnections = [1]
+    [0] ChainToDynamicObjectConnection
+      connectedPlayers = [4] 0 1 2 3
+      objectPrefab = GameObject(ChainWeight_4Players)
+      spawnAtZero = False
+      act = Germania_1
+      variant = Default
+      act = Rome_2
+      variant = Default
+      act = Rome_2
+      variant = Alternate
+== ChainedToCenter
+ArenaChainTogether(ChainedToCenter)
+  chainLength = 7
+  playerChainConnections = [0]
+  staticObjectsToSpawn = [1]
+    [0] StaticObjectToSpawn
+      staticObjectPrefab = GameObject(ChainAnchor)
+      spawnPos = (0.00, 0.00, 0.00)
+      SpawnRegardlessOfConnections = False
+      objectInstance = null
+  staticChainConnections = [4]
+    [0] ChainToStaticConnection
+      playerSpawnIndex = 0
+      staticObjectIndex = 0
+      staticObjectConnectionIndex = 0
+    [1] ChainToStaticConnection
+      playerSpawnIndex = 1
+      staticObjectIndex = 0
+      staticObjectConnectionIndex = 0
+    [2] ChainToStaticConnection
+      playerSpawnIndex = 2
+      staticObjectIndex = 0
+      staticObjectConnectionIndex = 0
+    [3] ChainToStaticConnection
+      playerSpawnIndex = 3
+      staticObjectIndex = 0
+      staticObjectConnectionIndex = 0
+  dynamicChainConnections = [0]
+      act = Carthage_0
+      variant = Default
+      act = Germania_1
+      variant = Default
+== ChainedIn2s
+ArenaChainTogether(ChainedIn2s)
+  chainLength = 7
+  playerChainConnections = [2]
+    [0] ChainToOtherPlayerConnection
+      player0SpawnIndex = 0
+      player1SpawnIndex = 1
+      offsetCenter = (0.00, 0.00, 0.00)
+    [1] ChainToOtherPlayerConnection
+      player0SpawnIndex = 2
+      player1SpawnIndex = 3
+      offsetCenter = (0.00, 0.00, 0.00)
+  staticObjectsToSpawn = [0]
+  staticChainConnections = [0]
+  dynamicChainConnections = [0]
+      act = Carthage_0
+      variant = Default
+      act = Germania_1
+      variant = Default
+      act = Rome_2
+      variant = Default
+      act = Rome_2
+      variant = Alternate
+== ChainedIn2sWithoutBallOthersLooseWithBall
+ArenaChainTogether(ChainedIn2sWithoutBallOthersLooseWithBall)
+  chainLength = 8
+  playerChainConnections = [1]
+    [0] ChainToOtherPlayerConnection
+      player0SpawnIndex = 0
+      player1SpawnIndex = 1
+      offsetCenter = (0.00, 0.00, 0.00)
+  staticObjectsToSpawn = [0]
+  staticChainConnections = [0]
+  dynamicChainConnections = [2]
+    [0] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 2
+      objectPrefab = GameObject(ChainWeight)
+      spawnAtZero = False
+    [1] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 3
+      objectPrefab = GameObject(ChainWeight)
+      spawnAtZero = False
+      act = Germania_1
+      variant = Default
+      act = Rome_2
+      variant = Default
+      act = Rome_2
+      variant = Alternate
+== ChainedToCapstan
+ArenaChainTogether(ChainedToCapstan)
+  chainLength = 5.5
+  playerChainConnections = [0]
+  staticObjectsToSpawn = [0]
+  staticChainConnections = [0]
+  dynamicChainConnections = [1]
+    [0] ChainToDynamicObjectConnection
+      connectedPlayers = [4] 0 1 2 3
+      objectPrefab = GameObject(Capstan)
+      spawnAtZero = True
+      act = Carthage_0
+      variant = Default
+      act = Germania_1
+      variant = Default
+== LogAndChain
+ArenaChainTogether(LogAndChain)
+  chainLength = 7
+  playerChainConnections = [0]
+  staticObjectsToSpawn = [0]
+  staticChainConnections = [0]
+  dynamicChainConnections = [4]
+    [0] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 0
+      objectPrefab = GameObject(ChainWeightLog_1p)
+      spawnAtZero = False
+    [1] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 1
+      objectPrefab = GameObject(ChainWeightLog_1p)
+      spawnAtZero = False
+    [2] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 2
+      objectPrefab = GameObject(ChainWeightLog_1p)
+      spawnAtZero = False
+    [3] ChainToDynamicObjectConnection
+      connectedPlayers = [1] 3
+      objectPrefab = GameObject(ChainWeightLog_1p)
+      spawnAtZero = False
+      act = Germania_1
+      variant = Default

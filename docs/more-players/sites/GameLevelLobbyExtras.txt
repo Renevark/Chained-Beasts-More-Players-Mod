@@ -1,0 +1,10 @@
+== 6C9430 GameLevelLobbyExtras::System.Void InitialiseCamera(Cinemachine.CinemachineTargetGroup cameraTarget)  [GameLevelLobbyExtras.c:554]
+  6CA352  83 7f 18 03           cmp dword ptr [rdi + 0x18], 3  | test rax, rax ; je 0x6ca5b3  >>  jbe 0x6ca5c3 ; lea rcx, [rdi + 0x38]
+  6CA37B  83 78 18 03           cmp dword ptr [rax + 0x18], 3  | test rax, rax ; je 0x6ca52f  >>  jbe 0x6ca5c3 ; mov rdi, qword ptr [rax + 0x38]
+  6CA3FE  83 78 18 03           cmp dword ptr [rax + 0x18], 3  | test rax, rax ; je 0x6ca52f  >>  jbe 0x6ca5c3 ; mov rcx, qword ptr [rax + 0x38]
+  6CA45E  83 78 18 03           cmp dword ptr [rax + 0x18], 3  | test rax, rax ; je 0x6ca52f  >>  jbe 0x6ca5c3 ; mov rbx, qword ptr [rax + 0x38]
+== 6CB020 GameLevelLobbyExtras::System.Void UpdatePlayerBounds()  [GameLevelLobbyExtras.c:1157]
+  6CB7E4  83 78 18 03           cmp dword ptr [rax + 0x18], 3  | test rax, rax ; je 0x6cb953  >>  jbe 0x6cb94d ; mov rdx, qword ptr [rax + 0x38]
+  6CB83C  83 78 18 03           cmp dword ptr [rax + 0x18], 3  | test rax, rax ; je 0x6cb953  >>  jbe 0x6cb94d ; cmp byte ptr [rip + 0x49acd14], r15b
+== 6CC1F0 GameLevelLobbyExtras::System.Void .ctor()  [GameLevelLobbyExtras.c:2545]
+  6CC21C  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov byte ptr [rip + 0x49ac615], 1 ; mov rcx, qword ptr [rip + 0x4689dec]  >>  call 0x53da80 ; lea rcx, [rbx + 0xf0]

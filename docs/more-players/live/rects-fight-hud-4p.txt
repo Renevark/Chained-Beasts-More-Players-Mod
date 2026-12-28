@@ -1,0 +1,251 @@
+screen 1920x1080  root UIManager/Views/UIGameHUD(Clone)
+UIGameHUD(Clone)  x 0..100%  y 0..100%  rect 2560x1440
+  HealthBarLayer  x 0..100%  y 0..100%  rect 2560x1440
+    UIAgentHealthBar(Clone) (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      StaggerBacking (off)  x 46.4..53.6%  y 49.5..50.5%  rect 184x14
+      StaminaBacking (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      HealthBacking  x 46.4..53.6%  y 49.5..50.5%  rect 184x14
+      HiddenHealthSkull (off)  x 48.2..51.8%  y 47.5..53.9%  rect 130x130
+      TargetMarkers  x 47.3..52.7%  y 50.4..51.9%  rect 200x32  HorizontalLayoutGroup
+      DownedState (off)  x 47.4..52.6%  y 38.8..54.4%  rect 188x320
+    UIAgentHealthBar(Clone) (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      StaggerBacking (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      StaminaBacking (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      HealthBacking  x 48.3..51.7%  y 49.7..50.3%  rect 184x14
+      HiddenHealthSkull (off)  x 48.2..51.8%  y 47.5..53.9%  rect 130x130
+      TargetMarkers  x 47.3..52.7%  y 50.4..51.9%  rect 200x32  HorizontalLayoutGroup
+      DownedState (off)  x 47.4..52.6%  y 38.8..54.4%  rect 188x320
+    UIAgentHealthBar(Clone) (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      StaggerBacking (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      StaminaBacking (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      HealthBacking  x 48.3..51.7%  y 49.7..50.3%  rect 184x14
+      HiddenHealthSkull (off)  x 48.2..51.8%  y 47.5..53.9%  rect 130x130
+      TargetMarkers  x 47.3..52.7%  y 50.4..51.9%  rect 200x32  HorizontalLayoutGroup
+      DownedState (off)  x 47.4..52.6%  y 38.8..54.4%  rect 188x320
+    UIAgentHealthBar(Clone) (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      StaggerBacking (off)  x 46.9..53.1%  y 49.6..50.4%  rect 184x14
+      StaminaBacking (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      HealthBacking  x 47.9..52.1%  y 49.6..50.4%  rect 184x14
+      HiddenHealthSkull (off)  x 48.2..51.8%  y 47.5..53.9%  rect 130x130
+      TargetMarkers  x 47.3..52.7%  y 50.4..51.9%  rect 200x32  HorizontalLayoutGroup
+      DownedState (off)  x 47.4..52.6%  y 38.8..54.4%  rect 188x320
+    UIAgentHealthBar(Clone) (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      StaggerBacking (off)  x 46.9..53.1%  y 49.6..50.4%  rect 184x14
+      StaminaBacking (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      HealthBacking  x 47.9..52.1%  y 49.6..50.4%  rect 184x14
+      HiddenHealthSkull (off)  x 48.2..51.8%  y 47.5..53.9%  rect 130x130
+      TargetMarkers  x 47.3..52.7%  y 50.4..51.9%  rect 200x32  HorizontalLayoutGroup
+      DownedState (off)  x 47.4..52.6%  y 38.8..54.4%  rect 188x320
+    UIAgentHealthBar(Clone) (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      StaggerBacking (off)  x 46.9..53.1%  y 49.6..50.4%  rect 184x14
+      StaminaBacking (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      HealthBacking  x 47.9..52.1%  y 49.6..50.4%  rect 184x14
+      HiddenHealthSkull (off)  x 48.2..51.8%  y 47.5..53.9%  rect 130x130
+      TargetMarkers  x 47.3..52.7%  y 50.4..51.9%  rect 200x32  HorizontalLayoutGroup
+      DownedState (off)  x 47.4..52.6%  y 38.8..54.4%  rect 188x320
+    UIAgentHealthBar(Clone) (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      StaggerBacking (off)  x 46.9..53.1%  y 49.6..50.4%  rect 184x14
+      StaminaBacking (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      HealthBacking  x 47.9..52.1%  y 49.6..50.4%  rect 184x14
+      HiddenHealthSkull (off)  x 48.2..51.8%  y 47.5..53.9%  rect 130x130
+      TargetMarkers  x 47.3..52.7%  y 50.4..51.9%  rect 200x32  HorizontalLayoutGroup
+      DownedState (off)  x 47.4..52.6%  y 38.8..54.4%  rect 188x320
+    UIAgentHealthBar(Clone) (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      StaggerBacking (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      StaminaBacking (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      HealthBacking  x 48.4..51.6%  y 49.7..50.3%  rect 184x14
+      HiddenHealthSkull (off)  x 48.2..51.8%  y 47.5..53.9%  rect 130x130
+      TargetMarkers  x 47.3..52.7%  y 50.4..51.9%  rect 200x32  HorizontalLayoutGroup
+      DownedState (off)  x 47.4..52.6%  y 38.8..54.4%  rect 188x320
+    UIAgentHealthBar(Clone) (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      StaggerBacking (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      StaminaBacking (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      HealthBacking  x 48.4..51.6%  y 49.7..50.3%  rect 184x14
+      HiddenHealthSkull (off)  x 48.2..51.8%  y 47.5..53.9%  rect 130x130
+      TargetMarkers  x 47.3..52.7%  y 50.4..51.9%  rect 200x32  HorizontalLayoutGroup
+      DownedState (off)  x 47.4..52.6%  y 38.8..54.4%  rect 188x320
+    UIAgentHealthBar(Clone) (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      StaggerBacking (off)  x 46.9..53.1%  y 49.6..50.4%  rect 184x14
+      StaminaBacking (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      HealthBacking  x 48.1..51.9%  y 49.6..50.4%  rect 184x14
+      HiddenHealthSkull (off)  x 48.2..51.8%  y 47.5..53.9%  rect 130x130
+      TargetMarkers  x 47.3..52.7%  y 50.4..51.9%  rect 200x32  HorizontalLayoutGroup
+      DownedState (off)  x 47.4..52.6%  y 38.8..54.4%  rect 188x320
+    UIAgentHealthBar(Clone) (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      StaggerBacking (off)  x 46.9..53.1%  y 49.6..50.4%  rect 184x14
+      StaminaBacking (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      HealthBacking  x 48.1..51.9%  y 49.6..50.4%  rect 184x14
+      HiddenHealthSkull (off)  x 48.2..51.8%  y 47.5..53.9%  rect 130x130
+      TargetMarkers  x 47.3..52.7%  y 50.4..51.9%  rect 200x32  HorizontalLayoutGroup
+      DownedState (off)  x 47.4..52.6%  y 38.8..54.4%  rect 188x320
+    UIAgentHealthBar(Clone) (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      StaggerBacking (off)  x 46.9..53.1%  y 49.6..50.4%  rect 184x14
+      StaminaBacking (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      HealthBacking  x 48.1..51.9%  y 49.6..50.4%  rect 184x14
+      HiddenHealthSkull (off)  x 48.2..51.8%  y 47.5..53.9%  rect 130x130
+      TargetMarkers  x 47.3..52.7%  y 50.4..51.9%  rect 200x32  HorizontalLayoutGroup
+      DownedState (off)  x 47.4..52.6%  y 38.8..54.4%  rect 188x320
+    UIAgentHealthBar(Clone) (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      StaggerBacking (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      StaminaBacking (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      HealthBacking  x 48.1..51.9%  y 49.7..50.3%  rect 184x14
+      HiddenHealthSkull (off)  x 48.2..51.8%  y 47.5..53.9%  rect 130x130
+      TargetMarkers  x 47.3..52.7%  y 50.4..51.9%  rect 200x32  HorizontalLayoutGroup
+      DownedState (off)  x 47.4..52.6%  y 38.8..54.4%  rect 188x320
+    UIAgentHealthBar(Clone) (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      StaggerBacking (off)  x 46.9..53.1%  y 49.6..50.4%  rect 184x14
+      StaminaBacking (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      HealthBacking  x 47.6..52.4%  y 49.6..50.4%  rect 184x14
+      HiddenHealthSkull (off)  x 48.2..51.8%  y 47.5..53.9%  rect 130x130
+      TargetMarkers  x 47.3..52.7%  y 50.4..51.9%  rect 200x32  HorizontalLayoutGroup
+      DownedState (off)  x 47.4..52.6%  y 38.8..54.4%  rect 188x320
+    UIAgentHealthBar(Clone) (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      StaggerBacking (off)  x 46.9..53.1%  y 49.6..50.4%  rect 184x14
+      StaminaBacking (off)  x 47.5..52.5%  y 49.7..50.3%  rect 184x14
+      HealthBacking  x 47.6..52.4%  y 49.6..50.4%  rect 184x14
+      HiddenHealthSkull (off)  x 48.2..51.8%  y 47.5..53.9%  rect 130x130
+      TargetMarkers  x 47.3..52.7%  y 50.4..51.9%  rect 200x32  HorizontalLayoutGroup
+      DownedState (off)  x 47.4..52.6%  y 38.8..54.4%  rect 188x320
+    UIHealthBar_Dead(Clone)  x 44.1..53.3%  y 53.6..56.4%  rect 336x58
+      StaminaBacking (off)  x 46.3..52.3%  y 54..54.8%  rect 220x15
+      StaminaHide (off)  x 46.2..52.3%  y 54.5..54.9%  rect 219x8
+      StaggerBacking (off)  x 46.3..52.2%  y 54.5..54.9%  rect 219x8
+      HealthBacking (off)  x 46.3..52.3%  y 54.5..55.5%  rect 220x21
+      Frame  x 47.2..50.2%  y 54..56.8%  rect 110x58
+      StaminaFlash (off)  x 46.3..52.3%  y 54.1..54.7%  rect 220x14
+      FlashMask  x 44.1..53.3%  y 53.6..56.4%  rect 336x58
+      AttractMarker (off)  x 47.3..50%  y 52.6..57.5%  rect 100x100
+      Label  x 47.2..50.1%  y 53.5..56.6%  rect 104x63
+    UIHealthBar_Dead(Clone)  x 43.5..52.6%  y 57.7..60.5%  rect 336x58
+      StaminaBacking (off)  x 45.6..51.6%  y 58.1..58.9%  rect 220x15
+      StaminaHide (off)  x 45.6..51.7%  y 58.6..59%  rect 219x8
+      StaggerBacking (off)  x 45.7..51.6%  y 58.6..59%  rect 219x8
+      HealthBacking (off)  x 45.7..51.7%  y 58.5..59.5%  rect 220x21
+      Frame  x 46.5..49.6%  y 58.1..60.9%  rect 110x58
+      StaminaFlash (off)  x 45.7..51.7%  y 58.2..58.8%  rect 220x14
+      FlashMask  x 43.5..52.6%  y 57.7..60.5%  rect 336x58
+      AttractMarker (off)  x 46.7..49.4%  y 56.7..61.5%  rect 100x100
+      Label  x 46.6..49.5%  y 57.6..60.7%  rect 104x63
+    UIHealthBar_Dead(Clone)  x 47.3..56.5%  y 52.6..55.4%  rect 336x58
+      StaminaBacking (off)  x 49.5..55.5%  y 53..53.8%  rect 220x15
+      StaminaHide (off)  x 49.5..55.5%  y 53.5..53.9%  rect 219x8
+      StaggerBacking (off)  x 49.5..55.5%  y 53.5..53.9%  rect 219x8
+      HealthBacking (off)  x 49.5..55.5%  y 53.4..54.4%  rect 220x21
+      Frame  x 50.4..53.4%  y 53..55.8%  rect 110x58
+      StaminaFlash (off)  x 49.5..55.5%  y 53.1..53.7%  rect 220x14
+      FlashMask  x 47.3..56.5%  y 52.6..55.4%  rect 336x58
+      AttractMarker (off)  x 50.5..53.3%  y 51.6..56.4%  rect 100x100
+      Label  x 50.5..53.3%  y 52.5..55.5%  rect 104x63
+    UIHealthBar_Dead(Clone)  x 46.3..55.5%  y 63.6..66.4%  rect 336x58
+      StaminaBacking (off)  x 48.5..54.5%  y 64..64.7%  rect 220x15
+      StaminaHide (off)  x 48.5..54.5%  y 64.5..64.9%  rect 219x8
+      StaggerBacking (off)  x 48.5..54.5%  y 64.5..64.9%  rect 219x8
+      HealthBacking (off)  x 48.5..54.5%  y 64.4..65.4%  rect 220x21
+      Frame  x 49.4..52.4%  y 64..66.8%  rect 110x58
+      StaminaFlash (off)  x 48.5..54.5%  y 64..64.7%  rect 220x14
+      FlashMask  x 46.3..55.5%  y 63.6..66.4%  rect 336x58
+      AttractMarker (off)  x 49.5..52.3%  y 62.6..67.4%  rect 100x100
+      Label  x 49.5..52.3%  y 63.5..66.5%  rect 104x63
+  DamagePopupLayer  x 0..100%  y 0..100%  rect 2560x1440
+  Rounds  x -1.9..16.8%  y 86.1..100%  rect 478x200
+    Header  x -1.6..17%  y 87.7..98.4%  rect 478x155
+    RoundLayout  x 1.2..13.7%  y 89.6..96.5%  rect 320x100  HorizontalLayoutGroup
+      R01  x 3..5.1%  y 91.1..95%  rect 55x55
+      R02 (off)  x 4.7..6.8%  y 91.1..95%  rect 55x55
+      R03 (off)  x 8.1..10.3%  y 91.1..95%  rect 55x55
+      RBoss  x 9.8..12%  y 91.1..95%  rect 55x55
+      RBoss2 (off)  x 11.5..13.7%  y 91.1..95%  rect 55x55
+    RoundLabel (off)  x 2..12.9%  y 88..92.5%  rect 278x64
+  MissionTracker (off)  x 76.6..100%  y 86.1..100%  rect 600x200
+    Backing  x 71.4..109%  y 87.5..98.6%  rect 962x160
+    MissionReq0  x 77.6..98.9%  y 91.4..94.8%  rect 546x49
+      base  x 74.7..77.1%  y 90.8..95.3%  rect 61x65
+      check (off)  x 74.7..77.1%  y 90.8..95.3%  rect 61x65
+    MissionReq1 (off)  x 83.5..110.3%  y 88.6..92.4%  rect 685x55
+      base  x 80.6..83%  y 88.3..92.8%  rect 61x65
+      check (off)  x 80.6..83%  y 88.3..92.8%  rect 61x65
+  CrowdMeter (off)  x 50..50%  y 0..0%  rect 0x0
+    CrowdMembersBack  x 39.6..39.6%  y -0.7..-0.7%  rect 0x0  HorizontalLayoutGroup
+      BackMember  x 39.4..41.7%  y -1.6..7.4%  rect 60x130
+      BackMember (1)  x 41.1..43.4%  y -0.7..8.3%  rect 60x130
+      BackMember (2)  x 42.7..45.1%  y -0.7..8.3%  rect 60x130
+      BackMember (3)  x 44.4..46.8%  y -0.7..8.3%  rect 60x130
+      BackMember (4)  x 46.1..48.4%  y -0.7..8.3%  rect 60x130
+      BackMember (5)  x 47.9..50.3%  y -0.7..8.3%  rect 60x130
+      BackMember (6)  x 49.6..51.9%  y -0.7..8.3%  rect 60x130
+      BackMember (7)  x 51.2..53.6%  y -0.7..8.3%  rect 60x130
+      BackMember (8)  x 52.9..55.2%  y -0.7..8.3%  rect 60x130
+      BackMember (9)  x 54.6..56.9%  y -0.7..8.3%  rect 60x130
+      BackMember (10)  x 56.4..58.7%  y -0.7..8.3%  rect 60x130
+      BackMember (11)  x 57.9..60.2%  y -2..7%  rect 60x130
+    CrowdMembers  x 39.4..39.4%  y -1.4..-1.4%  rect 0x0  HorizontalLayoutGroup
+      Member  x 39.1..41.5%  y -3.6..5.4%  rect 62x130
+      Member (1)  x 40.7..43.2%  y -2.3..6.7%  rect 62x130
+      Member (2)  x 42.4..44.8%  y -1.4..7.6%  rect 62x130
+      Member (3)  x 44.1..46.5%  y -1.4..7.6%  rect 62x130
+      Member (4)  x 45.8..48.2%  y -1.4..7.6%  rect 62x130
+      Member (5)  x 47.4..49.9%  y -1.4..7.6%  rect 62x130
+      Member (6)  x 49.1..51.5%  y -1.4..7.6%  rect 62x130
+      Member (7)  x 50.8..53.2%  y -1.4..7.6%  rect 62x130
+      Member (8)  x 52.4..54.9%  y -1.4..7.6%  rect 62x130
+      Member (9)  x 54.2..56.6%  y -1.4..7.6%  rect 62x130
+      Member (10)  x 55.8..58.2%  y -1.4..7.6%  rect 62x130
+      Member (11)  x 57.5..59.9%  y -2.3..6.7%  rect 62x130
+      Member (12)  x 59.1..61.5%  y -3.1..5.9%  rect 62x130
+    ExcitementIconArea  x 50..50%  y 10.4..10.4%  rect 0x0
+      ExcitementIconPrefab  x 48..52%  y 6.9..13.9%  rect 100x100
+    ThrownItems  x 42.2..57.8%  y 5.2..5.2%  rect 400x0
+      Image (off)  x 49..51%  y 3.5..6.9%  rect 50x50
+  CrowdMeter2PLayout  x 11.9..88.1%  y -0..7.9%  rect 1950x114  HorizontalLayoutGroup
+    CrowdMeter2P (off)  x 41.5..58.5%  y -0..7.8%  rect 434x112
+      CrowdMembersBack  x 39.6..39.6%  y -0.7..-0.7%  rect 0x0  HorizontalLayoutGroup
+      CrowdMembers  x 39.4..39.4%  y -1.4..-1.4%  rect 0x0  HorizontalLayoutGroup
+      ExcitementIconArea  x 50..50%  y 10.4..10.4%  rect 0x0
+      ThrownItems  x 42.2..57.8%  y 9.1..9.1%  rect 400x0
+  CrowdMeter3PLayout  x 11.9..88.1%  y 0..12.8%  rect 1950x184  HorizontalLayoutGroup
+    CrowdMeter3P (off)  x 41.6..58.4%  y 0..7.8%  rect 430x112
+      CrowdMembersBack  x 40.6..40.6%  y -0.7..-0.7%  rect 0x0  HorizontalLayoutGroup
+      CrowdMembers  x 40.3..40.3%  y -1.4..-1.4%  rect 0x0  HorizontalLayoutGroup
+      ExcitementIconArea  x 50..50%  y 10.4..10.4%  rect 0x0
+      ThrownItems  x 42.2..57.8%  y 9.1..9.1%  rect 400x0
+  CrowdMeter4PLayout  x 11.9..88.1%  y 0..12.9%  rect 1950x185  HorizontalLayoutGroup
+    CrowdMeter4P (off)  x 43.5..56.5%  y 0..7.2%  rect 335x104
+      CrowdMembersBack  x 40.2..40.2%  y -0.7..-0.7%  rect 0x0  HorizontalLayoutGroup
+      CrowdMembers  x 39.9..39.9%  y -1.4..-1.4%  rect 0x0  HorizontalLayoutGroup
+      ExcitementIconArea  x 50..50%  y 10.4..10.4%  rect 0x0
+      ThrownItems  x 42.2..57.8%  y 8.8..8.8%  rect 400x0
+    CrowdMeter4P(Clone)  x 15.6..28.7%  y 0..7.2%  rect 335x104
+      CrowdMembersBack  x 12.4..12.4%  y -0.7..-0.7%  rect 0x0  HorizontalLayoutGroup
+      CrowdMembers  x 12.1..12.1%  y -1.4..-1.4%  rect 0x0  HorizontalLayoutGroup
+      ExcitementIconArea  x 22.2..22.2%  y 10.4..10.4%  rect 0x0
+      ThrownItems  x 14.4..30%  y 8.8..8.8%  rect 400x0
+    CrowdMeter4P(Clone)  x 34.2..47.3%  y 0..7.2%  rect 335x104
+      CrowdMembersBack  x 30.9..30.9%  y -0.7..-0.7%  rect 0x0  HorizontalLayoutGroup
+      CrowdMembers  x 30.6..30.6%  y -1.4..-1.4%  rect 0x0  HorizontalLayoutGroup
+      ExcitementIconArea  x 40.7..40.7%  y 10.4..10.4%  rect 0x0
+      ThrownItems  x 32.9..48.5%  y 8.8..8.8%  rect 400x0
+    CrowdMeter4P(Clone)  x 52.7..65.8%  y 0..7.2%  rect 335x104
+      CrowdMembersBack  x 49.5..49.5%  y -0.7..-0.7%  rect 0x0  HorizontalLayoutGroup
+      CrowdMembers  x 49.2..49.2%  y -1.4..-1.4%  rect 0x0  HorizontalLayoutGroup
+      ExcitementIconArea  x 59.3..59.3%  y 10.4..10.4%  rect 0x0
+      ThrownItems  x 51.5..67.1%  y 8.8..8.8%  rect 400x0
+    CrowdMeter4P(Clone)  x 71.3..84.4%  y 0..7.2%  rect 335x104
+      CrowdMembersBack  x 68..68%  y -0.7..-0.7%  rect 0x0  HorizontalLayoutGroup
+      CrowdMembers  x 67.7..67.7%  y -1.4..-1.4%  rect 0x0  HorizontalLayoutGroup
+      ExcitementIconArea  x 77.8..77.8%  y 10.4..10.4%  rect 0x0
+      ThrownItems  x 70..85.6%  y 8.8..8.8%  rect 400x0
+  Banner (off)  x 35.4..64.6%  y 59.9..85.9%  rect 747x374
+    Title  x 46.3..60.5%  y 66.5..74.6%  rect 364x118
+    Image  x 39.7..45.8%  y 65.1..76.8%  rect 156x168
+  BossHealthBarContainer  x 0..100%  y 104.9..111.8%  rect 2560x100  HorizontalLayoutGroup
+    BossHealthBar_0 (off)  x -25..25%  y 94.4..104.9%  rect 1280x150
+      StaminaHide (off)  x -22.1..23.8%  y 95.7..102.7%  rect 1162x100
+      StaggerBacking (off)  x -3.4..5.1%  y 98.9..99.5%  rect 219x8
+      HealthBacking  x -13.1..12.9%  y 97.8..99.5%  rect 666x24
+      BossName  x -14.3..14.3%  y 100.1..105.6%  rect 733x80
+    BossHealthBar_1 (off)  x -25..25%  y 94.4..104.9%  rect 1280x150
+      StaminaHide (off)  x -22.1..23.8%  y 95.7..102.7%  rect 1162x100
+      StaggerBacking (off)  x -3.4..5.1%  y 98.9..99.5%  rect 219x8
+      HealthBacking  x -13.1..12.9%  y 97.8..99.5%  rect 666x24
+      BossName  x -14.3..14.3%  y 100.1..105.6%  rect 733x80
+

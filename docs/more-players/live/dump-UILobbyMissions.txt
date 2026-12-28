@@ -1,0 +1,21 @@
+UILobbyMissions(UILobbyMissions(Clone))
+  acceptIndicators = [4] RectTransform(P1x) RectTransform(P2x) RectTransform(P3x) RectTransform(P4x)
+  rejectIndicators = [4] RectTransform(P1) RectTransform(P2) RectTransform(P3) RectTransform(P4)
+  playerIndicators = [4] UIPlayerCursor(P1) UIPlayerCursor(P2) UIPlayerCursor(P3) UIPlayerCursor(P4)
+  uiMoneyPanel = UIMoneyPanel(UIMoneyPanel)
+  uiMoneyPanelCanvasGroup = CanvasGroup(UIMoneyPanel)
+  dialogueText = Localize(Text)
+  clientNavigationAccept = UIClientNavigationButton(Accept)
+  clientNavigationReject = UIClientNavigationButton(Reject)
+  textSpriteAsset = TMP_SpriteAsset(special_glyphs)
+  acceptConditionVisual = GameObject(TipBacking)
+  acceptFlashImage = Image(Flash)
+  dialoguePortraitCanvasGroup = CanvasGroup(UIDialoguePortrait)
+  missionAcceptSound = SoundEvent(UI_MissionAccept_SE)
+  rpc = UIGameLobbyMissionsRpc(LobbyMissions)
+  state = UIState
+  fadeGroup = null
+  _Layer_k__BackingField = 0
+  Layer = 0
+  InFocus = True
+

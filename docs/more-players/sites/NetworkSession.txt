@@ -1,0 +1,30 @@
+== 79C8E0 NetworkSession/ClientData::System.Void .ctor()  [NetworkSession.c:1]
+  79C9D7  ba 03 00 00 00        mov edx, 3                   ->new[]  | mov byte ptr [rip + 0x48dc284], 1 ; mov rcx, qword ptr [rip + 0x45c3911]  >>  mov qword ptr [rsp + 0x40], rbp ; mov qword ptr [rsp + 0x48], r15
+== 10ECA70 NetworkSession/ClientData::System.Void NetworkSerialize(Unity.Netcode.BufferSerializer`1<T> serializer)  [NetworkSession.c:589]
+  10ECF7C  ba 03 00 00 00        mov edx, 3                   ->new[]  | je 0x10ecf95 ; mov rcx, qword ptr [rip + 0x3c7336c]  >>  call 0x53da80 ; lea rcx, [rdi + 0x40]
+  10ED98C  ba 03 00 00 00        mov edx, 3                   ->new[]  | je 0x10ed9a5 ; mov rcx, qword ptr [rip + 0x3c7295c]  >>  call 0x53da80 ; lea rcx, [rdi + 0x40]
+  10EE39D  ba 03 00 00 00        mov edx, 3                   ->new[]  | je 0x10ee3b6 ; mov rcx, qword ptr [rip + 0x3c71f4b]  >>  call 0x53da80 ; lea rcx, [rdi + 0x40]
+== 79DD00 NetworkSession/ClientList::System.Void .ctor()  [NetworkSession.c:1310]
+  79DDE5  ba 04 00 00 00        mov edx, 4                   ->new[]  | call 0x23f0e60 ; mov dword ptr [rsi + 0x10], ebx  >>  mov rcx, qword ptr [rip + 0x45b95af] ; call 0x53da80
+  79DE0F  ba 04 00 00 00        mov edx, 4                   ->new[]  | call 0x53d9f0 ; mov rcx, qword ptr [rip + 0x45d7e49]  >>  call 0x53da80 ; lea r15, [rsi + 0x20]
+  79DEE5  83 fb 04              cmp ebx, 4                    | call 0x53d9f0 ; inc ebx  >>  jl 0x79de30 ; mov r15, qword ptr [rsp + 0x50]
+== 1100510 NetworkSession/ClientList::System.Void NetworkSerialize(Unity.Netcode.BufferSerializer`1<T> serializer)  [NetworkSession.c:1414]
+  11006A0  83 ff 04              cmp edi, 4                    | call 0xd8b630 ; inc edi  >>  jl 0x1100670 ; mov r14, qword ptr [rsp + 0x58]
+  1100860  83 ff 04              cmp edi, 4                    | call 0xd8b5e0 ; inc edi  >>  jl 0x1100830 ; mov r14, qword ptr [rsp + 0x58]
+  1100A21  83 ff 04              cmp edi, 4                    | call qword ptr [r10] ; inc edi  >>  jl 0x11009f2 ; mov r14, qword ptr [rsp + 0x50]
+== 79DBE0 NetworkSession/ClientList::System.Void Write()  [NetworkSession.c:2191]
+  79DCBE  83 fb 04              cmp ebx, 4                    | call 0x53d9f0 ; inc ebx  >>  jl 0x79dc41 ; mov rdi, qword ptr [rsp + 0x40]
+== 750BE0 NetworkSession::System.Void OnNetworkSpawn()  [NetworkSession.c:3054]
+  750D33  83 f8 04              cmp eax, 4                    | mov dword ptr [rcx + rdx*4 + 0x20], r14d ; inc eax  >>  jl 0x750d10 ; mov rcx, qword ptr [rip + 0x466c859]
+== 7566C0 NetworkSession::System.Void TransitionToSceneRpc(System.String newScene, System.Boolean fadeIn, System.Boolean wipeUp, System.Boolean showGameHint)  [NetworkSession.c:6757]
+  756A56  ba 03 00 00 00        mov edx, 3                   ->call A6D330  | movzx r9d, byte ptr [rbp + 0x77] ; mov r8, rsi  >>  mov qword ptr [rsp + 0x20], r15 ; mov rcx, rbx
+== 753780 NetworkSession::System.Void SaveHistoryCodexRpc()  [NetworkSession.c:11419]
+  753AE6  83 f8 03              cmp eax, 3                    | mov rcx, rax ; call 0x6c59d0  >>  sete dil ; jmp 0x753af2
+== 74FC30 NetworkSession::System.Void NotifyRestoreStateRpc(ClientIdentifier clientID, System.Int32 state)  [NetworkSession.c:12288]
+  74FEF9  ba 04 00 00 00        mov edx, 4                    | xor ecx, ecx ; call 0x2010  >>  cmp eax, edx ; cmovl edx, eax
+  74FEFE  3b c2                 cmp eax, edx                  | call 0x2010 ; mov edx, 4  >>  cmovl edx, eax ; mov rax, qword ptr [rbp + 0x6f]
+== 74B610 NetworkSession::System.Void DiscoverPickupRpc(ClientIdentifier clientID, System.Int32 pickupTypeIndex)  [NetworkSession.c:13155]
+  74B9F6  b9 04 00 00 00        mov ecx, 4                   ->call 2130  | je 0x74bb24 ; mov rdx, qword ptr [rip + 0x4615e42]  >>  mov r9d, ebx ; mov r8, rax
+== 759C60 NetworkSession::System.Void .ctor()  [NetworkSession.c:13352]
+  759DAB  ba 04 00 00 00        mov edx, 4                   ->new[]  | call 0x53d9f0 ; mov rcx, qword ptr [rip + 0x460653d]  >>  call 0x53da80 ; lea rcx, [rdi + 0x108]
+  759E08  ba 04 00 00 00        mov edx, 4                   ->new[]  | call 0x53d9f0 ; mov rcx, qword ptr [rip + 0x45fc0f8]  >>  call 0x53da80 ; lea rcx, [rdi + 0x120]

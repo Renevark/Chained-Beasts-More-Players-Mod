@@ -1,0 +1,89 @@
+== 7F2DC0 RunDataManager::System.Int32 ChooseAlternateActs(AscensionLevel difficulty, ActVariant forcedVariant)  [RunDataManager.c:699]
+  7F2FA9  83 fe 03              cmp esi, 3                    | or r15d, edx ; inc esi  >>  jle 0x7f2e61 ; mov rdi, qword ptr [rsp + 0x68]
+== 807320 RunDataManager::System.Void StartNewRunRpc(System.Int32 seed, System.Int32 runStartTime, AscensionLevel difficulty, DifficultyConfig difficultyMultipliers, MetaUnlock[] metaUnlocks, InjuryType[] blockedInjuries, System.Int32 forceStartingDay = 1, System.Int32 alternateActs = 0, System.Int32 cursedTier = 0)  [RunDataManager.c:2313]
+  807DBC  83 fb 03              cmp ebx, 3                    | test al, al ; jne 0x807dc8  >>  jle 0x807dca ; mov ebx, 3
+  807DC1  bb 03 00 00 00        mov ebx, 3                    | cmp ebx, 3 ; jle 0x807dca  >>  jmp 0x807dca ; mov ebx, esi
+== 7F0280 RunDataManager::System.Void ApplyDebugDaySnapshotRpc(System.String snapshotJson)  [RunDataManager.c:3132]
+  7F06EB  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | test rax, rax ; je 0x7f09c6  >>  jbe 0x7f09fe ; lea rcx, [rbx + 0x38]
+  7F073C  83 7b 18 04           cmp dword ptr [rbx + 0x18], 4  | test rax, rax ; je 0x7f09d6  >>  jbe 0x7f09e6 ; lea rcx, [rbx + 0x40]
+== 7F0A10 RunDataManager::System.Void ApplyDebugPlayerSnapshot(PlayerData p, DebugDaySnapshots+PlayerSnapshot snapshot, System.Single startHealth)  [RunDataManager.c:3411]
+  7F0DF5  b9 03 00 00 00        mov ecx, 3                   ->call 2010  | test r8, r8 ; je 0x7f1476  >>  mov rdx, qword ptr [rip + 0x458eff7] ; call 0x2010
+  7F108B  83 fb 03              cmp ebx, 3                    | mov dword ptr [rax + rsi*4 + 0x20], 0xffffffff ; inc ebx  >>  jl 0x7f0fd0 ; test r12, r12
+  7F1378  83 fe 03              cmp esi, 3                    | test al, al ; je 0x7f13c7  >>  jge 0x7f13b6 ; mov r8, qword ptr [rip + 0x45470c4]
+== 808DC0 RunDataManager::System.Void Update()  [RunDataManager.c:3974]
+  80917D  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | lea rcx, [rsp + 0x130] ; call 0x23dbcd0  >>  jbe 0x809cbc ; lea rcx, [rbx + 0x38]
+  80919D  83 7b 18 04           cmp dword ptr [rbx + 0x18], 4  | call 0x53d9f0 ; mov rdx, qword ptr [rip + 0x45575a3]  >>  jbe 0x809cbc ; lea rcx, [rbx + 0x40]
+== 7FABE0 RunDataManager::System.Int32 GetPhaseSeed(RunDataManager+SeedPhase phase, System.Int32 extra = 0)  [RunDataManager.c:4411]
+  7FAC2B  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov byte ptr [rip + 0x487e218], 1 ; mov rcx, qword ptr [rip + 0x45656bd]  >>  call 0x53da80 ; mov rbx, rax
+  7FAC64  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | jbe 0x7faca6 ; mov dword ptr [rbx + 0x28], ebp  >>  jbe 0x7faca6 ; mov dword ptr [rbx + 0x2c], esi
+== 806EF0 RunDataManager::System.Void StartLevel()  [RunDataManager.c:4539]
+  8070D3  ba 04 00 00 00        mov edx, 4                   ->new[]  | jmp 0x8070d3 ; mov dword ptr [rdi + 0xb0], 0x64  >>  mov rcx, qword ptr [rip + 0x455c491] ; call 0x53da80
+  807232  83 7e 18 03           cmp dword ptr [rsi + 0x18], 3  | test rax, rax ; je 0x8072ea  >>  jbe 0x8072f9 ; lea rcx, [rsi + 0x38]
+== 7F5AA0 RunDataManager::System.Void GenerateOptionsForTrainingRoom()  [RunDataManager.c:5264]
+  7F6649  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | test rax, rax ; je 0x7f9948  >>  jbe 0x7f9af3 ; lea rcx, [rbx + 0x38]
+  7F669F  83 7b 18 04           cmp dword ptr [rbx + 0x18], 4  | test rax, rax ; je 0x7f9958  >>  jbe 0x7f9af3 ; lea rcx, [rbx + 0x40]
+  7F6833  b9 04 00 00 00        mov ecx, 4                    | test rbx, rbx ; je 0x7f998e  >>  mov r9d, eax ; mov r8, rbx
+  7F8411  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | jmp 0x7f8411 ; mov rax, r15  >>  jbe 0x7f9aed ; lea rcx, [rbx + 0x38]
+  7F8431  83 7b 18 04           cmp dword ptr [rbx + 0x18], 4  | call 0x53d9f0 ; mov rdx, qword ptr [rip + 0x45ac76f]  >>  jbe 0x7f9aed ; lea rcx, [rbx + 0x40]
+  7F8B41  ba 03 00 00 00        mov edx, 3                   ->new[]  | inc esi ; jmp 0x7f8a50  >>  mov rcx, qword ptr [rip + 0x4566c43] ; call 0x53da80
+  7F8D3F  ba 04 00 00 00        mov edx, 4                   ->call 8C3C50  | movzx r9d, byte ptr [rsp + 0x2e0] ; mov r8d, dword ptr [rsp + 0x6c]  >>  mov rcx, r13 ; call 0x8c3c50
+  7F91DD  83 7e 14 03           cmp dword ptr [rsi + 0x14], 3  | test rsi, rsi ; je 0x7f9a88  >>  jle 0x7f9213 ; mov dword ptr [rsi + 0x14], 3
+  7F91E3  c7 46 14 03 00 00 00  mov dword ptr [rsi + 0x14], 3  | cmp dword ptr [rsi + 0x14], 3 ; jle 0x7f9213  >>  mov qword ptr [rsp + 0x30], r15 ; mov byte ptr [rsp + 0x28], 1
+  7F9869  83 fb 04              cmp ebx, 4                    | mov dword ptr [rcx + rax*4 + 0x20], 0xffffffff ; inc ebx  >>  jl 0x7f9720 ; mov rcx, qword ptr [rip + 0x45d2f5f]
+== 7EF800 RunDataManager::System.Void ApplyAddPlayerInjury(System.Int32 playerIndex, InjuryType injuryType, System.Int32 numberOfLevels, System.Boolean fireChangeEvent = True)  [RunDataManager.c:7758]
+  7EF892  ba 04 00 00 00        mov edx, 4                   ->new[]  | call 0x126c330 ; mov rcx, qword ptr [rip + 0x4573cde]  >>  mov r14, rax ; call 0x53da80
+  7EF9D5  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | test rax, rax ; je 0x7efa8d  >>  jbe 0x7efa9d ; lea rcx, [rbx + 0x38]
+== 7F3410 RunDataManager::System.Void ConsumePotionRpc(ClientIdentifier clientID, System.Int32 potionIndex, System.Int32 overrideInjuryIndex = 2147483647, System.Int32 twitchInjuryIndex = -1)  [RunDataManager.c:8203]
+  7F3819  41 83 fe 03           cmp r14d, 3                   | test r14d, r14d ; js 0x7f3827  >>  jle 0x7f382a ; mov r14d, 3
+  7F381F  41 be 03 00 00 00     mov r14d, 3                   | cmp r14d, 3 ; jle 0x7f382a  >>  jmp 0x7f382a ; mov r14d, ebx
+  7F3A98  83 7f 20 03           cmp dword ptr [rdi + 0x20], 3  | mov rcx, rsi ; call 0x7ad010  >>  jl 0x7f3b58 ; xor r8d, r8d
+  7F3AC0  ba 03 00 00 00        mov edx, 3                   ->new[]  | je 0x7f3b58 ; mov rcx, qword ptr [rip + 0x456c828]  >>  call 0x53da80 ; mov rbx, rax
+== 7FE070 RunDataManager::System.Void ModifyAwardStatRpc(System.Int32 playerIndex, AwardType awardType, System.Int32 value)  [RunDataManager.c:8502]
+  7FE2C7  ba 04 00 00 00        mov edx, 4                   ->new[]  | je 0x7fe46b ; mov rcx, qword ptr [rip + 0x45652a9]  >>  call 0x53da80 ; mov rcx, qword ptr [rip + 0x4898ca0]
+  7FE3FD  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | test rax, rax ; je 0x7fe4e5  >>  jbe 0x7fe4f5 ; lea rcx, [rbx + 0x38]
+== 804A90 RunDataManager::System.Void SetAwardStatRpc(System.Int32 playerIndex, AwardType awardType, System.Int32 value)  [RunDataManager.c:8683]
+  804CE7  ba 04 00 00 00        mov edx, 4                   ->new[]  | je 0x804e8b ; mov rcx, qword ptr [rip + 0x455e889]  >>  call 0x53da80 ; mov rcx, qword ptr [rip + 0x4892280]
+  804E1D  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | test rax, rax ; je 0x804f05  >>  jbe 0x804f15 ; lea rcx, [rbx + 0x38]
+== 7FAFA0 RunDataManager::System.Int32 GetPotionInjurySize(PlayerData playerData, Potion potion)  [RunDataManager.c:8865]
+  7FAFD9  83 fb 03              cmp ebx, 3                    | test ebx, ebx ; js 0x7fafef  >>  jle 0x7faff1 ; mov ebx, 3
+  7FAFDE  bb 03 00 00 00        mov ebx, 3                    | cmp ebx, 3 ; jle 0x7faff1  >>  mov eax, ebx ; mov rbx, qword ptr [rsp + 0x20]
+== 7FA920 RunDataManager::System.Int32 GetLastConsumedDoctorPotionInjurySize(System.Int32 playerIndex, System.Int32 potionIndex, Potion potion)  [RunDataManager.c:9174]
+  7FA986  83 fb 03              cmp ebx, 3                    | test ebx, ebx ; js 0x7fa99d  >>  jle 0x7fa99f ; mov ebx, 3
+  7FA98B  bb 03 00 00 00        mov ebx, 3                    | cmp ebx, 3 ; jle 0x7fa99f  >>  mov eax, ebx ; mov rbx, qword ptr [rsp + 0x30]
+== 7FCE40 RunDataManager::System.Void MakePurchaseRpc(PurchaseType purchaseType, System.Int32 cost)  [RunDataManager.c:9974]
+  7FD89A  83 fa 04              cmp edx, 4                    | mov edx, dword ptr [rsp + 0x1c8] ; mov rdi, qword ptr [rsp + 0x1c0]  >>  jne 0x7fd9fc ; cmp byte ptr [rdi + 0x3a], 0
+== 7F3F90 RunDataManager::System.Int32 CountSpawnedPurchases()  [RunDataManager.c:10533]
+  7F409A  83 78 24 03           cmp dword ptr [rax + 0x24], 3  | test rax, rax ; je 0x7f40f3  >>  jne 0x7f4050 ; inc edi
+== 7FB550 RunDataManager::PickupType GetSpawnedPurchase(System.Int32 index)  [RunDataManager.c:10605]
+  7FB665  83 78 24 03           cmp dword ptr [rax + 0x24], 3  | test rax, rax ; je 0x7fb785  >>  jne 0x7fb613 ; cmp edi, r14d
+  7FB6C6  83 f8 0c              cmp eax, 0xc                  | mov esi, dword ptr [rsp + 0x70] ; lea eax, [rsi - 0xbb8]  >>  ja 0x7fb754 ; cdqe 
+== 803A30 RunDataManager::System.Void ResolveCursedAfterBattle()  [RunDataManager.c:12827]
+  803DEF  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov r13, qword ptr [rsp + 0xd0] ; mov rdi, qword ptr [rsp + 0xe0]  >>  mov rcx, qword ptr [rip + 0x455f775] ; call 0x53da80
+  803F2C  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | test rax, rax ; je 0x804214  >>  jbe 0x804230 ; lea rcx, [rbx + 0x38]
+== 8033E0 RunDataManager::System.Void ResolveBondage()  [RunDataManager.c:13098]
+  803605  ba 03 00 00 00        mov edx, 3                   ->new[]  | cmp dword ptr [rsi + 0x18], 0 ; je 0x8039e9  >>  mov rcx, qword ptr [rip + 0x455ccd7] ; call 0x53da80
+== 801D80 RunDataManager::SkillType PickSkillToForget(PlayerData playerData, System.Int32 day)  [RunDataManager.c:13308]
+  8020A6  ba 04 00 00 00        mov edx, 4                   ->new[]  | mov rcx, rsi ; call 0x12f50c0  >>  mov rcx, qword ptr [rip + 0x455e236] ; call 0x53da80
+  8020F6  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | jbe 0x8021c8 ; mov dword ptr [rbx + 0x28], eax  >>  jbe 0x8021c8 ; mov dword ptr [rbx + 0x2c], 0x1a
+== 801100 RunDataManager::System.Void PerformSurgeryRpc(System.Int32 playerIndex, System.Int32 surgeryIndex, System.Int32 optionIndex)  [RunDataManager.c:15956]
+  801AAC  41 b8 03 00 00 00     mov r8d, 3                   ->call 7B1000  | jmp 0x801aca ; mov edx, 0x44f  >>  call 0x7b1000 ; jmp 0x801aca
+  801ACA  83 ff 0c              cmp edi, 0xc                  | lea r8d, [r9 + 3] ; call 0x7b1000  >>  je 0x801af5 ; cmp edi, 0xd
+  801B66  41 b8 03 00 00 00     mov r8d, 3                   ->call 7B1000  | jmp 0x8019f0 ; mov edx, 0x516  >>  call 0x7b1000 ; jmp 0x8019f0
+== 7FC2B0 RunDataManager::System.Void HandleSkillRemoveInjury3Skull(PlayerData playerData)  [RunDataManager.c:16554]
+  7FC410  83 f8 03              cmp eax, 3                    | mov rdx, qword ptr [rip + 0x45839ed] ; call 0x2130  >>  jne 0x7fc390 ; xor r9d, r9d
+== 7F16E0 RunDataManager::System.Collections.Generic.List`1<AwardType>[] AssignEndRunAwards()  [RunDataManager.c:17827]
+  7F19B7  c7 44 24 3c 03 00 00 00 mov dword ptr [rsp + 0x3c], 3  | mov rcx, r12 ; call 0x1326550  >>  mov rbx, qword ptr [rip + 0x45cee1a] ; mov rcx, qword ptr [rip + 0x48a5643]
+  7F1B88  83 f9 03              cmp ecx, 3                    | mov r14d, eax ; lea ecx, [rax - 0x3e]  >>  jbe 0x7f1d35 ; cmp eax, 0x1a
+  7F1C5C  83 f8 0c              cmp eax, 0xc                  | lea eax, [r14 - 0x28] ; xor ecx, ecx  >>  ja 0x7f1c95 ; mov edx, 0x7fffffff
+  7F1D9D  83 7a 18 03           cmp dword ptr [rdx + 0x18], 3  | je 0x7f29c4 ; movzx ecx, cl  >>  cmovl ecx, r9d ; inc eax
+  7F1E66  83 f8 0c              cmp eax, 0xc                  | lea eax, [rsi - 0x28] ; xor ecx, ecx  >>  mov eax, 0x7fffffff ; cmovbe ecx, eax
+  7F1E97  41 83 78 18 03        cmp dword ptr [r8 + 0x18], 3  | test r8, r8 ; je 0x7f29c4  >>  jge 0x7f1ed0 ; lea r8d, [rsi - 0x28]
+  7F1EAB  41 83 f8 0c           cmp r8d, 0xc                  | cmp eax, r10d ; jae 0x7f2a24  >>  mov r8d, dword ptr [rdi + rdx*4 + 0x20] ; ja 0x7f1ec5
+  7F201A  c7 40 28 0c 00 00 00  mov dword ptr [rax + 0x28], 0xc  | cmp dword ptr [rax + 0x18], 2 ; jbe 0x7f2a24  >>  cmp dword ptr [rax + 0x18], 3 ; jbe 0x7f2a24
+  7F2021  83 78 18 03           cmp dword ptr [rax + 0x18], 3  | jbe 0x7f2a24 ; mov dword ptr [rax + 0x28], 0xc  >>  jbe 0x7f2a24 ; mov dword ptr [rax + 0x2c], 0x10
+  7F2032  83 78 18 04           cmp dword ptr [rax + 0x18], 4  | jbe 0x7f2a24 ; mov dword ptr [rax + 0x2c], 0x10  >>  jbe 0x7f2a24 ; mov dword ptr [rax + 0x30], 0x1a
+== 7ED7F0 RunDataManager::System.Void AddAchievementDefProgressRpc(System.Int32 defIndex, System.Int32 playerIndex)  [RunDataManager.c:19089]
+  7EDAD8  41 b8 04 00 00 00     mov r8d, 4                   ->call 53BB70  | cmp bx, cx ; jb 0x7edac0  >>  mov rdx, r9 ; mov rcx, rdi
+  7EDB76  83 c0 04              add eax, 4                    | add rax, rax ; mov eax, dword ptr [rdx + rax*8 + 8]  >>  cdqe  ; shl rax, 4
+== 80E270 RunDataManager::System.Void .ctor()  [RunDataManager.c:19344]
+  80E71D  ba 04 00 00 00        mov edx, 4                   ->new[]  | call 0x53d9f0 ; mov rcx, qword ptr [rip + 0x45558a3]  >>  call 0x53da80 ; lea rcx, [rdi + 0x188]

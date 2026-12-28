@@ -1,0 +1,29 @@
+UIGameLobbyTrainerRpc(LobbyTrainer)
+  virtualCamera = CinemachineVirtualCamera(VirtualCamera)
+  cameraFollow = GameObject(CameraFollow)
+  cameraLookAt = GameObject(CameraLookAt)
+  lighting = GameObject(Lighting)
+  fadeInDuration = 0.75
+  cameraFollowFadeInOffset = (0.00, 0.00, 0.00)
+  cameraLookAtFadeInOffset = (-10.00, 0.00, 0.00)
+  fadeOutDuration = 0.5
+  cameraFollowFadeOutOffset = (0.00, 0.00, 0.00)
+  cameraLookAtFadeOutOffset = (10.00, 0.00, 0.00)
+  layouts = [4] LobbyTrainerLayout(1P) LobbyTrainerLayout(2P) LobbyTrainerLayout(3P) LobbyTrainerLayout(4P)
+  playerBarbellSetPrefab = PropBarbellSet(PROP_Trainer_Barbell_Set)
+  playerDumbellSetPrefab = PropBarbellSet(PROP_Trainer_Dumbell_Set)
+  playerPrefab = AgentModel(EN2_PlayerModel)
+  gameLobby = GameLobby(Root)
+  uiLobbyTrainer = UILobbyTrainer(UILobbyTrainer(Clone))
+  clientNavigation = [4]<ArgumentException>
+  uiState = UIState
+  nextState = NONE
+  tutorialDialogueActive = False
+  cameraLookAtDefaultWorldPos = (98.16, 5.25, -3.20)
+  cameraFollowDefaultWorldPos = (98.24, 8.02, -60.40)
+  playerVisuals = [4]
+  runDataManager = RunDataManager(NetworkSession)
+  delayedCloseCoroutine = null
+  SegmentCount = 6
+  isOpen = NetworkVariable`1
+

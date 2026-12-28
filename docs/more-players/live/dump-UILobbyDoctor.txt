@@ -1,0 +1,34 @@
+UILobbyDoctor(UILobbyDoctor(Clone))
+  selectionPagePrefab = UILobbyDoctorSelectionPage(UILobbyDoctorSelectionPage)
+  playerLayoutGroup = LayoutGroup(Players)
+  playerCanvasGroup = CanvasGroup(Players)
+  selectionLayoutGroup = RectTransform(Selections)
+  selectionPotionDrinkingYPos = 163
+  healerDialogueCanvasGroup = CanvasGroup(Avatar)
+  healerDialogueText = TMP_Text(Text)
+  healerDialogue = UIDialogue(Text)
+  backgroundElementsRoot = RectTransform(BackgroundElements)
+  dayText = Localize(Text (1))
+  playerInfoBar = UIPlayerInfoBar(UIPlayerInfoBar)
+  nightIndicator = GameObject(NightIndicator)
+  uiDayProgress = UIDayProgress(UIDayProgress)
+  playerCursors = [4] UIPlayerCursor(P1) UIPlayerCursor(P2) UIPlayerCursor(P3) UIPlayerCursor(P4)
+  twitchPollView = null
+  uiLight = GameObject(UI Potion Directional Light)
+  uiGameLobbyDoctorRpc = UIGameLobbyDoctorRpc(LobbyDoctor)
+  state = UIState
+  uiReveal = null
+  twitchPoll = null
+  allChosen = False
+  selectionPages = [6] UILobbyDoctorSelectionPage(UILobbyDoctorSelectionPage(Clone)) UILobbyDoctorSelectionPage(UILobbyDoctorSelectionPage(Clone)) UILobbyDoctorSelectionPage(UILobbyDoctorSelectionPage(Clone)) UILobbyDoctorSelectionPage(UILobbyDoctorSelectionPage(Clone)) UILobbyDoctorSelectionPage(UILobbyDoctorSelectionPage(Clone)) UILobbyDoctorSelectionPage(UILobbyDoctorSelectionPage(Clone))
+  clientSelectionPages = [4]<ArgumentException>
+  initialised = True
+  hasInitialRefreshed = True
+  previousDialogueTrigger = OpenMenu
+  isTutorial = False
+  fadeDuration = 0.75
+  fadeGroup = CanvasGroup(UILobbyDoctor(Clone))
+  _Layer_k__BackingField = 0
+  Layer = 0
+  InFocus = True
+

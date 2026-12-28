@@ -1,0 +1,146 @@
+screen 1920x1080  root UIManager/Menus/UIGameLevelLobby(Clone)
+UIGameLevelLobby(Clone)  x 0..100%  y 0..100%  rect 2560x1440
+  Decor  x 0..100%  y 0..100%  rect 2560x1440
+    FrameTL  x 1..7.8%  y 86.9..98.3%  rect 174x163
+    FrameTR  x 92.2..99%  y 86.9..98.3%  rect 174x163
+    FrameR  x 98.4..99%  y 21.1..78.9%  rect 17x833
+    FrameL  x 1..1.6%  y 21.1..78.9%  rect 17x833
+    FooterL  x -1.2..14%  y 5.6..42.6%  rect 389x533
+    FooterR  x 85.8..101%  y 5.6..42.6%  rect 389x533
+  HealthBarLayer  x 0..100%  y 0..100%  rect 2560x1440
+    UIHealthBar_P1(Clone)  x 37.8..47%  y 42..44.9%  rect 336x58
+      StatusEffects  x 41..43.8%  y 41..45.9%  rect 100x100
+      StaminaBacking  x 40..46%  y 42.5..43.2%  rect 218x15
+      StaminaHide (off)  x 40..46%  y 43..43.4%  rect 219x8
+      StaggerBacking (off)  x 40..46%  y 43..43.3%  rect 219x8
+      HealthBacking  x 40..46%  y 43.3..44.1%  rect 218x18
+      DurabilityBacking  x 40.1..46.5%  y 44.6..45.4%  rect 236x20
+      Frame  x 37.8..47%  y 42..44.9%  rect 336x58
+      StaminaFlash  x 40..46%  y 42.5..43.2%  rect 220x14
+      AttractMarker (off)  x 41..43.8%  y 41..45.9%  rect 100x100
+      Label  x 37.9..40.8%  y 41.9..45%  rect 104x63
+    UIHealthBar_P2(Clone)  x 52..61.2%  y 39.3..42.1%  rect 336x58
+      StatusEffects  x 55.3..58%  y 38.2..43.1%  rect 100x100
+      StaminaBacking  x 54.3..60.2%  y 39.7..40.4%  rect 218x15
+      StaminaHide (off)  x 54.2..60.2%  y 40.2..40.6%  rect 219x8
+      StaggerBacking (off)  x 54.2..60.2%  y 40.2..40.6%  rect 219x8
+      HealthBacking  x 54.3..60.2%  y 40.5..41.3%  rect 218x18
+      DurabilityBacking  x 54.3..60.8%  y 41.8..42.6%  rect 236x20
+      Frame  x 52..61.2%  y 39.3..42.1%  rect 336x58
+      StaminaFlash  x 54.2..60.3%  y 39.7..40.4%  rect 220x14
+      AttractMarker (off)  x 55.3..58%  y 38.2..43.1%  rect 100x100
+      Label  x 52.2..55%  y 39.1..42.2%  rect 104x63
+    UIHealthBar_P3(Clone)  x 38.2..47.4%  y 32.5..35.4%  rect 336x58
+      StatusEffects  x 41.5..44.2%  y 31.5..36.4%  rect 100x100
+      StaminaBacking  x 40.5..46.4%  y 33..33.7%  rect 218x15
+      StaminaHide (off)  x 40.4..46.4%  y 33.5..33.8%  rect 219x8
+      StaggerBacking (off)  x 40.4..46.4%  y 33.5..33.8%  rect 219x8
+      HealthBacking  x 40.5..46.4%  y 33.7..34.6%  rect 218x18
+      DurabilityBacking  x 40.5..47%  y 35.1..35.9%  rect 236x20
+      Frame  x 38.2..47.4%  y 32.5..35.4%  rect 336x58
+      StaminaFlash  x 40.4..46.5%  y 33..33.7%  rect 220x14
+      AttractMarker (off)  x 41.5..44.2%  y 31.5..36.4%  rect 100x100
+      Label  x 38.4..41.2%  y 32.4..35.5%  rect 104x63
+    UIHealthBar_P4(Clone)  x 50.4..59.6%  y 33.6..36.4%  rect 336x58
+      StatusEffects  x 53.6..56.4%  y 32.6..37.4%  rect 100x100
+      StaminaBacking  x 52.6..58.6%  y 34..34.7%  rect 218x15
+      StaminaHide (off)  x 52.6..58.6%  y 34.5..34.9%  rect 219x8
+      StaggerBacking (off)  x 52.6..58.6%  y 34.5..34.9%  rect 219x8
+      HealthBacking  x 52.6..58.6%  y 34.8..35.7%  rect 218x18
+      DurabilityBacking  x 52.7..59.1%  y 36.2..36.9%  rect 236x20
+      Frame  x 50.4..59.6%  y 33.6..36.4%  rect 336x58
+      StaminaFlash  x 52.6..58.6%  y 34..34.7%  rect 220x14
+      AttractMarker (off)  x 53.6..56.4%  y 32.6..37.4%  rect 100x100
+      Label  x 50.5..53.4%  y 33.5..36.5%  rect 104x63
+    UIHealthBar_StatusEffect(Clone) (off)  x 49.4..50.6%  y 53.8..56%  rect 64x64
+      StatusGroup  x 49.2..50.8%  y 53.5..56.3%  rect 80x80
+      CoinPopup (off)  x 48..52%  y 54..55.7%  rect 200x50
+    UIHealthBar_StatusEffect(Clone) (off)  x 49.4..50.6%  y 53.8..56%  rect 64x64
+      StatusGroup  x 49.2..50.8%  y 53.5..56.3%  rect 80x80
+      CoinPopup (off)  x 48..52%  y 54..55.7%  rect 200x50
+    UIHealthBar_StatusEffect(Clone) (off)  x 49.4..50.6%  y 53.8..56%  rect 64x64
+      StatusGroup  x 49.2..50.8%  y 53.5..56.3%  rect 80x80
+      CoinPopup (off)  x 48..52%  y 54..55.7%  rect 200x50
+    UIHealthBar_StatusEffect(Clone) (off)  x 49.4..50.6%  y 53.8..56%  rect 64x64
+      StatusGroup  x 49.2..50.8%  y 53.5..56.3%  rect 80x80
+      CoinPopup (off)  x 48..52%  y 54..55.7%  rect 200x50
+  DecorTR (off)  x 88.5..100%  y 83..100%  rect 295x245
+  DecorTL (off)  x 0..11.5%  y 83..100%  rect 295x245
+  NPCOverheads  x 0..100%  y 0..100%  rect 2560x1440
+  NPCLayer  x 0..100%  y 0..100%  rect 2560x1440
+    LHS  x 0..29.8%  y 13.2..100%  rect 762x1250
+    RHS  x 70.2..100%  y 13.2..100%  rect 762x1250
+  DayIndicator  x 85..100%  y 40.7..95.3%  rect 384x786
+    TextGroup (off)  x 86.6..100%  y 99.4..106.8%  rect 343x107  HorizontalLayoutGroup
+      Backing  x 86.1..101.7%  y 101.1..104.9%  rect 400x55
+      Image  x 86.6..90.7%  y 99.4..106.8%  rect 104x107
+      Text (1)  x 91.1..100%  y 100.1..106.2%  rect 229x87
+    Header  x 87.8..98.8%  y 87.9..95.3%  rect 282x107  HorizontalLayoutGroup
+      Backing  x 87.3..100.5%  y 89.6..93.4%  rect 339x55
+      Icon  x 87.8..92.3%  y 87.5..95.7%  rect 114x118
+      DayText  x 92.6..98.8%  y 88.6..94.7%  rect 158x87
+    MissionAndProgress  x 82.4..100%  y 68.9..86.3%  rect 450x251  VerticalLayoutGroup
+      Mission (off)  x 73.6..91.2%  y 63.7..74.1%  rect 450x150
+      UIDayProgress  x 72.2..100%  y 79.8..86.3%  rect 900x120
+  PickupTooltips  x 0..100%  y 0..100%  rect 2560x1440
+    UIGameLevelLobbyWeaponTooltipBL  x 28.9..30.2%  y 31.5..33.8%  rect 32x32
+      Connector  x 23.7..27.3%  y 31.5..33.8%  rect 92x34
+      WeaponTooltipPanel  x 3.5..25.2%  y 7.5..36.7%  rect 556x420
+      Target  x 27.6..31.5%  y 29.2..36.1%  rect 100x100
+    UIGameLevelLobbyWeaponTooltipTL  x 29.7..31%  y 47.3..49.5%  rect 32x32
+      Connector  x 24.4..28%  y 47.2..49.6%  rect 92x34
+      WeaponTooltipPanel  x 2.7..24.4%  y 37.9..67.1%  rect 556x420
+      Target  x 28.4..32.3%  y 44.9..51.9%  rect 100x100
+    UIGameLevelLobbyWeaponTooltipTR  x 69.6..70.8%  y 50.2..52.4%  rect 32x32
+      Connector  x 72.7..76.3%  y 50.1..52.5%  rect 92x34
+      WeaponTooltipPanel  x 75.5..97.2%  y 40.4..69.6%  rect 556x420
+      Target  x 68.2..72.1%  y 47.8..54.8%  rect 100x100
+    UIGameLevelLobbyWeaponTooltipBR  x 70.2..71.4%  y 32.1..34.3%  rect 32x32
+      Connector  x 73..76.6%  y 32..34.4%  rect 92x34
+      WeaponTooltipPanel  x 74.6..96.3%  y 9.2..38.4%  rect 556x420
+      Target  x 68.8..72.7%  y 29.7..36.7%  rect 100x100
+  EquipmentTooltips  x 0..100%  y 0..100%  rect 2560x1440
+    UIGameLevelLobbyEquipmentTooltip (0)  x 49.4..50.6%  y 48.9..51.1%  rect 32x32
+      Connector (off)  x 49.3..50.6%  y 53.5..59.9%  rect 92x34
+      Panel  x 42.6..57.4%  y 53.5..69.4%  rect 380x230
+      Target (off)  x 48..52%  y 46.5..53.5%  rect 100x100
+      ScreenBounds  x 41.8..58.2%  y 29.7..71%  rect 420x595
+    UIGameLevelLobbyEquipmentTooltip (1)  x 49.4..50.6%  y 48.9..51.1%  rect 32x32
+      Connector (off)  x 49.3..50.6%  y 53.5..59.9%  rect 92x34
+      Panel  x 42.6..57.4%  y 53.5..69.4%  rect 380x230
+      Target (off)  x 48..52%  y 46.5..53.5%  rect 100x100
+      ScreenBounds  x 41.8..58.2%  y 29.7..71%  rect 420x595
+    UIGameLevelLobbyEquipmentTooltip (2)  x 49.4..50.6%  y 48.9..51.1%  rect 32x32
+      Connector (off)  x 49.3..50.6%  y 53.5..59.9%  rect 92x34
+      Panel  x 42.6..57.4%  y 53.5..69.4%  rect 380x230
+      Target (off)  x 48..52%  y 46.5..53.5%  rect 100x100
+      ScreenBounds  x 41.8..58.2%  y 29.7..71%  rect 420x595
+    UIGameLevelLobbyEquipmentTooltip (3)  x 49.4..50.6%  y 48.9..51.1%  rect 32x32
+      Connector (off)  x 49.3..50.6%  y 53.5..59.9%  rect 92x34
+      Panel  x 42.6..57.4%  y 53.5..69.4%  rect 380x230
+      Target (off)  x 48..52%  y 46.5..53.5%  rect 100x100
+      ScreenBounds  x 41.8..58.2%  y 29.7..71%  rect 420x595
+  CommunityTooltips  x 0..100%  y 0..100%  rect 2560x1440
+    CommunityDiscord (off)  x 38.6..39%  y 59.2..59.9%  rect 10x10
+      Panel  x 32.6..45%  y 61.9..66.1%  rect 317x61
+    CommunityWishlist (off)  x 49.8..50.2%  y 69.4..70.1%  rect 10x10
+      Panel  x 43.8..56.2%  y 72..76.3%  rect 317x61
+    CommunityOffer (off)  x 61.9..62.3%  y 59.2..59.9%  rect 10x10
+      Panel  x 55.9..68.3%  y 61.9..66.1%  rect 317x61
+  UIPlayerInfoBar  x 0..100%  y 0..13.9%  rect 2560x200
+    Footer  x 0..100%  y 0..16.7%  rect 2560x240
+      BackingPatchL  x -2.3..-2%  y 0..16.7%  rect -8x240
+      BackingPatchR  x 102..102.3%  y 0..16.7%  rect -8x240
+      Backing  x -1.1..101.1%  y -0.1..16.5%  rect 2618x240
+      DecorL  x -4.6..5.3%  y 11.3..19.2%  rect 252x113
+      DecorC  x 47.3..52.7%  y 11.3..16.2%  rect 138x71
+      DecorR  x 94.8..103.9%  y 10.3..19.2%  rect 234x127
+    Layout  x 0..100%  y 0..13.9%  rect 2560x200  HorizontalLayoutGroup
+      UIPlayerInfoPage(Clone)  x 0.8..24.2%  y 2.4..9.3%  rect 600x100
+      UIPlayerInfoPage(Clone)  x 25.8..49.2%  y 2.4..9.3%  rect 600x100
+      UIPlayerInfoPage(Clone)  x 50.8..74.2%  y 2.4..9.3%  rect 600x100
+      UIPlayerInfoPage(Clone)  x 75.8..99.2%  y 2.4..9.3%  rect 600x100
+  GateLabel (off)  x 38.3..61.7%  y 91.7..98.7%  rect 600x100
+    Backing  x 38.3..61.7%  y 91.7..98.7%  rect 600x100
+    GateLabelText  x 38.9..61.1%  y 92.8..97.6%  rect 568x68
+

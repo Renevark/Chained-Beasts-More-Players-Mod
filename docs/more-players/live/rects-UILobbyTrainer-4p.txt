@@ -1,0 +1,181 @@
+screen 1920x1080  root UIManager/Menus/UILobbyTrainer(Clone)
+UILobbyTrainer(Clone)  x 0..100%  y 0..100%  rect 2560x1440
+  InputBlock (off)  x 0..100%  y 0..100%  rect 2560x1440
+  Backing (off)  x 0..100%  y 0..100%  rect 2560x1440
+  LevelVisual  x 0..100%  y 0..100%  rect 2560x1440
+    Banner  x 35.4..64.6%  y 78..104%  rect 747x374
+      Title  x 46..60.8%  y 85.5..91.8%  rect 377x91
+      Action  x 42.9..58.5%  y 79..82.4%  rect 399x48
+      Image  x 39.7..45.8%  y 83.2..94.9%  rect 156x168
+      DamageInc (off)  x 42.9..50.7%  y 79..82.4%  rect 200x48
+      HealthInc  x 46.1..53.9%  y 78.4..83.1%  rect 200x68
+    Upgrades  x 0..100%  y 0..100%  rect 2560x1440
+      Header  x 35.3..64.7%  y 88.2..99.3%  rect 752x159
+        DifficultyTip (off)  x 66.2..81.9%  y 90.3..97.2%  rect 400x100
+      SoloUpgrade (off)  x 0..100%  y 0..100%  rect 2560x1440
+        SoloPageRoot  x 0..100%  y 0..100%  rect 2560x1440
+        Layout  x 0..100%  y 50..78.2%  rect 2560x406  HorizontalLayoutGroup
+      MultiUpgrade  x 0..100%  y 0..100%  rect 2560x1440
+        SharedCard  x 49.8..50.2%  y 72.6..73.3%  rect 10x10
+        Layout  x 0..100%  y 36.4..63.6%  rect 2560x392  HorizontalLayoutGroup
+  TrainingVisual  x 0..100%  y 0..100%  rect 2560x1440
+    LevelUpBarHolder  x 0..100%  y 75.6..82.6%  rect 2560x100  HorizontalLayoutGroup
+      LevelP3Padding  x 8.6..20.3%  y 75.6..82.6%  rect 300x100
+      LevelP4Padding  x 20.3..32%  y 75.6..82.6%  rect 300x100
+      LevelUpBar  x 32..91.4%  y 75.6..82.6%  rect 1520x100  HorizontalLayoutGroup
+        LevelCap  x 23.3..33.6%  y 73.2..84.4%  rect 263x161
+        EndCap  x 89.8..95.3%  y 75.5..82.7%  rect 155x115
+        UILobbyTrainerExperienceSegment(Clone)  x 32..35.7%  y 75.6..82.6%  rect 95x100
+        UILobbyTrainerExperienceSegment(Clone)  x 35..38.7%  y 75.6..82.6%  rect 95x100
+        UILobbyTrainerExperienceSegment(Clone)  x 37.9..41.6%  y 75.6..82.6%  rect 95x100
+        UILobbyTrainerExperienceSegment(Clone)  x 40.8..44.5%  y 75.6..82.6%  rect 95x100
+        UILobbyTrainerExperienceSegment(Clone)  x 43.8..47.5%  y 75.6..82.6%  rect 95x100
+        UILobbyTrainerExperienceSegment(Clone)  x 46.7..50.4%  y 75.6..82.6%  rect 95x100
+        UILobbyTrainerExperienceSegment(Clone)  x 49.6..53.3%  y 75.6..82.6%  rect 95x100
+        UILobbyTrainerExperienceSegment(Clone)  x 52.5..56.3%  y 75.6..82.6%  rect 95x100
+        UILobbyTrainerExperienceSegment(Clone)  x 55.5..59.2%  y 75.6..82.6%  rect 95x100
+        UILobbyTrainerExperienceSegment(Clone)  x 58.4..62.1%  y 75.6..82.6%  rect 95x100
+        UILobbyTrainerExperienceSegment(Clone)  x 61.3..65%  y 75.6..82.6%  rect 95x100
+        UILobbyTrainerExperienceSegment(Clone)  x 64.3..68%  y 75.6..82.6%  rect 95x100
+        UILobbyTrainerExperienceSegment(Clone)  x 67.2..70.9%  y 75.6..82.6%  rect 95x100
+        UILobbyTrainerExperienceSegment(Clone)  x 70.1..73.8%  y 75.6..82.6%  rect 95x100
+        UILobbyTrainerExperienceSegment(Clone)  x 73..76.8%  y 75.6..82.6%  rect 95x100
+        UILobbyTrainerExperienceSegment(Clone)  x 76..79.7%  y 75.6..82.6%  rect 95x100
+        UILobbyTrainerExperienceSegment(Clone)  x 78.9..82.6%  y 75.6..82.6%  rect 95x100
+        UILobbyTrainerExperienceSegment(Clone)  x 81.8..85.5%  y 75.6..82.6%  rect 95x100
+        UILobbyTrainerExperienceSegment(Clone)  x 84.8..88.5%  y 75.6..82.6%  rect 95x100
+        UILobbyTrainerExperienceSegment(Clone)  x 87.7..91.4%  y 75.6..82.6%  rect 95x100
+    Progress  x 1.8..99.4%  y 36.4..63.6%  rect 2500x392  HorizontalLayoutGroup
+      P1  x 1.8..26.2%  y 36.4..63.6%  rect 625x392  HorizontalLayoutGroup
+        UILobbyTrainerProgress(Clone)  x 2.7..25.2%  y 38.9..61.1%  rect 575x320
+      P2  x 26.2..50.6%  y 36.4..63.6%  rect 625x392  HorizontalLayoutGroup
+        UILobbyTrainerProgress(Clone)  x 27.1..49.6%  y 38.9..61.1%  rect 575x320
+      P3  x 50.6..75%  y 36.4..63.6%  rect 625x392  HorizontalLayoutGroup
+        UILobbyTrainerProgress(Clone)  x 51.6..74%  y 38.9..61.1%  rect 575x320
+      P4  x 75..99.4%  y 36.4..63.6%  rect 625x392  HorizontalLayoutGroup
+        UILobbyTrainerProgress(Clone)  x 76..98.4%  y 38.9..61.1%  rect 575x320
+  TrainOrGiveUpButtons  x 0.8..98.4%  y 1.4..36.1%  rect 2500x500  HorizontalLayoutGroup
+    UILobbyTrainerPlayer(Clone)  x 3.2..22.8%  y 1.4..36.1%  rect 500x500
+      Panel  x 2.3..23.6%  y 1.4..10.7%  rect 545x133
+        Perks  x 2.3..23.6%  y 6.1..10.6%  rect 545x64  HorizontalLayoutGroup
+        Debuff  x 2.3..23.6%  y 1.5..5.9%  rect 545x64  HorizontalLayoutGroup
+      Root  x 6.7..19.2%  y 16..28.5%  rect 320x180
+        NavTrain  x 5..21%  y 20.8..27.8%  rect 408x100
+        NavGiveup  x 5..21%  y 12.8..19.8%  rect 408x100
+    UILobbyTrainerPlayer(Clone)  x 27.6..47.2%  y 1.4..36.1%  rect 500x500
+      Panel  x 26.8..48%  y 1.4..10.7%  rect 545x133
+        Perks  x 26.8..48%  y 6.1..10.6%  rect 545x64  HorizontalLayoutGroup
+        Debuff  x 26.8..48%  y 1.5..5.9%  rect 545x64  HorizontalLayoutGroup
+      Root  x 31.2..43.7%  y 16..28.5%  rect 320x180
+        NavTrain  x 29.4..45.4%  y 20.8..27.8%  rect 408x100
+        NavGiveup  x 29.4..45.4%  y 12.8..19.8%  rect 408x100
+    UILobbyTrainerPlayer(Clone)  x 52.1..71.6%  y 1.4..36.1%  rect 500x500
+      Panel  x 51.2..72.5%  y 1.4..10.7%  rect 545x133
+        Perks  x 51.2..72.5%  y 6.1..10.6%  rect 545x64  HorizontalLayoutGroup
+        Debuff  x 51.2..72.5%  y 1.5..5.9%  rect 545x64  HorizontalLayoutGroup
+      Root  x 55.6..68.1%  y 16..28.5%  rect 320x180
+        NavTrain  x 53.8..69.8%  y 20.8..27.8%  rect 408x100
+        NavGiveup  x 53.8..69.8%  y 12.8..19.8%  rect 408x100
+    UILobbyTrainerPlayer(Clone)  x 76.5..96%  y 1.4..36.1%  rect 500x500
+      Panel  x 75.6..96.9%  y 1.4..10.7%  rect 545x133
+        Perks  x 75.6..96.9%  y 6.1..10.6%  rect 545x64  HorizontalLayoutGroup
+        Debuff  x 75.6..96.9%  y 1.5..5.9%  rect 545x64  HorizontalLayoutGroup
+      Root  x 80..92.5%  y 16..28.5%  rect 320x180
+        NavTrain  x 78.3..94.2%  y 20.8..27.8%  rect 408x100
+        NavGiveup  x 78.3..94.2%  y 12.8..19.8%  rect 408x100
+  Portrait (off)  x 30.9..30.9%  y 77.1..77.1%  rect 0x0
+    Avatar  x 5.9..21.5%  y 64.2..96.9%  rect 400x470
+    Image  x 7.2..20.1%  y 67.9..72.4%  rect 330x65
+    Heading  x 5.9..21.5%  y 66.6..74.3%  rect 400x110
+  UIDialoguePortrait  x 30.9..30.9%  y 77.1..77.1%  rect 0x0
+    Portrait  x 5.9..21.5%  y 64.2..96.9%  rect 400x470
+    Dialogue  x 18.6..59.6%  y 74.5..92.9%  rect 1050x265
+      Backing  x 18.6..59.6%  y 74.5..92.9%  rect 1050x265
+      Text  x 25.7..57%  y 76.6..88.7%  rect 802x175
+    Image  x 7.2..20.1%  y 67.9..72.4%  rect 330x65
+    Heading  x 3.7..23.6%  y 66.6..74.3%  rect 510x110
+  NightIndicator  x 83.9..99%  y 88.4..99.4%  rect 386x158
+    Text (off)  x 83.9..99%  y 88.4..99.4%  rect 386x158
+      Image  x 79.6..83.6%  y 90.2..97.6%  rect 104x107
+    UIDayProgress  x 68.2..99%  y 83.2..88.6%  rect 1000x100
+      Icon (off)  x 72.2..75.9%  y 83.2..89.9%  rect 121x122
+        Backing  x 72.2..75.9%  y 83.2..89.9%  rect 121x122
+        IconBacking (off)  x 71.5..76.3%  y 82.2..90.8%  rect 157x157
+        Icon  x 72.2..75.9%  y 83.2..89.9%  rect 121x122
+        CrossedOut (off)  x 72.2..75.9%  y 83.2..89.9%  rect 121x122
+        Connector  x 70.8..72.2%  y 84.5..88.3%  rect 84x124
+      Layout  x 90.3..99%  y 83.2..88.6%  rect 282x100  HorizontalLayoutGroup
+        Backing  x 90..100.3%  y 84.5..87.3%  rect 332x50
+        Icon0  x 90.3..94.1%  y 82.6..89.2%  rect 121x122
+        Icon(Clone)  x 95.3..99%  y 82.6..89.2%  rect 121x122
+    TextGroup  x 85.4..98.8%  y 90.2..97.6%  rect 343x107  HorizontalLayoutGroup
+      Backing  x 84.9..100.5%  y 91.8..95.6%  rect 400x55
+      Image  x 85.4..89.5%  y 90.2..97.6%  rect 104x107
+      Text (1)  x 89.8..98.8%  y 90.9..96.9%  rect 229x87
+  PlayerIndicators  x 50..50%  y 50..61.5%  rect 0x165
+    P4  x 92.6..93%  y 22.5..23.2%  rect 10x10
+      Ready (off)  x 91.9..96.4%  y 17..25.5%  rect 116x123
+      Unready  x 91.6..95.8%  y 16.4..25.2%  rect 109x126
+        Backing  x 90.3..97.1%  y 15.3..26.3%  rect 145x94
+      LabelBacking  x 93.9..96.1%  y 15.3..19.3%  rect 56x58
+        Label  x 94.1..96.1%  y 16..18.9%  rect 50x42
+    P3  x 68.2..68.6%  y 22.5..23.2%  rect 10x10
+      Ready (off)  x 67.5..72%  y 17..25.5%  rect 116x123
+      Unready  x 67.2..71.4%  y 16.4..25.2%  rect 109x126
+        Backing  x 65.9..72.7%  y 15.3..26.3%  rect 145x94
+      LabelBacking  x 69.5..71.7%  y 15.3..19.3%  rect 56x58
+        Label  x 69.7..71.7%  y 16..18.9%  rect 50x42
+    P2  x 43.8..44.2%  y 22.5..23.2%  rect 10x10
+      Ready (off)  x 43.1..47.6%  y 17..25.5%  rect 116x123
+      Unready  x 42.8..47%  y 16.4..25.2%  rect 109x126
+        Backing  x 41.5..48.3%  y 15.3..26.3%  rect 145x94
+      LabelBacking  x 45.1..47.3%  y 15.3..19.3%  rect 56x58
+        Label  x 45.3..47.3%  y 16..18.9%  rect 50x42
+    P1  x 19.4..19.8%  y 22.5..23.2%  rect 10x10
+      Ready (off)  x 18.6..23.2%  y 17..25.5%  rect 116x123
+      Unready  x 18.3..22.6%  y 16.4..25.2%  rect 109x126
+        Backing  x 17.1..23.8%  y 15.3..26.3%  rect 145x94
+      LabelBacking  x 20.7..22.9%  y 15.3..19.3%  rect 56x58
+        Label  x 20.9..22.8%  y 16..18.9%  rect 50x42
+  UIPlayerInfoBar  x 0..100%  y 0..13.9%  rect 2560x200
+    Footer (off)  x 0..100%  y 0..16.7%  rect 2560x240
+      BackingPatchL  x -2.3..-2%  y 0..16.7%  rect -8x240
+      BackingPatchR  x 102..102.3%  y 0..16.7%  rect -8x240
+      Backing  x -1.1..101.1%  y -0.1..16.5%  rect 2618x240
+      DecorL  x -4.6..5.3%  y 11.3..19.2%  rect 252x113
+      DecorC  x 47.3..52.7%  y 11.3..16.2%  rect 138x71
+      DecorR  x 94.8..103.9%  y 10.3..19.2%  rect 234x127
+    Layout  x 0..100%  y 0..13.9%  rect 2560x200  HorizontalLayoutGroup
+      UIPlayerInfoPage(Clone)  x 0.8..24.2%  y 2.4..9.3%  rect 600x100
+        Image (off)  x -16.8..41.8%  y -28.9..75.3%  rect 1500x1500
+        Avatar (off)  x 0.8..6.6%  y 0.6..11%  rect 150x150
+        Container  x 2.7..22.3%  y 2..9.7%  rect 455x100  HorizontalLayoutGroup
+        Health (off)  x 1.9..23.1%  y 13.2..18.3%  rect 545x74
+        PlayerName  x 4.6..20.4%  y 9.7..13.6%  rect 405x57
+        TwitchToggle (off)  x 10.3..14.2%  y 15.2..22.2%  rect 100x100
+        UIPlayerInfoTooltip (off)  x 2..23.4%  y 13..43%  rect 548x432
+      UIPlayerInfoPage(Clone)  x 25.8..49.2%  y 2.4..9.3%  rect 600x100
+        Image (off)  x 8.2..66.8%  y -28.9..75.3%  rect 1500x1500
+        Avatar (off)  x 25.8..31.6%  y 0.6..11%  rect 150x150
+        Container  x 27.7..47.3%  y 2..9.7%  rect 455x100  HorizontalLayoutGroup
+        Health (off)  x 26.9..48.1%  y 13.2..18.3%  rect 545x74
+        PlayerName  x 29.6..45.4%  y 9.7..13.6%  rect 405x57
+        TwitchToggle (off)  x 35.3..39.2%  y 15.2..22.2%  rect 100x100
+        UIPlayerInfoTooltip (off)  x 27..48.4%  y 13..43%  rect 548x432
+      UIPlayerInfoPage(Clone)  x 50.8..74.2%  y 2.4..9.3%  rect 600x100
+        Image (off)  x 33.2..91.8%  y -28.9..75.3%  rect 1500x1500
+        Avatar (off)  x 50.8..56.6%  y 0.6..11%  rect 150x150
+        Container  x 52.7..72.3%  y 2..9.7%  rect 455x100  HorizontalLayoutGroup
+        Health (off)  x 51.9..73.1%  y 13.2..18.3%  rect 545x74
+        PlayerName  x 54.6..70.4%  y 9.7..13.6%  rect 405x57
+        TwitchToggle (off)  x 60.3..64.2%  y 15.2..22.2%  rect 100x100
+        UIPlayerInfoTooltip (off)  x 52..73.4%  y 13..43%  rect 548x432
+      UIPlayerInfoPage(Clone)  x 75.8..99.2%  y 2.4..9.3%  rect 600x100
+        Image (off)  x 58.2..116.8%  y -28.9..75.3%  rect 1500x1500
+        Avatar (off)  x 75.8..81.6%  y 0.6..11%  rect 150x150
+        Container  x 77.7..97.3%  y 2..9.7%  rect 455x100  HorizontalLayoutGroup
+        Health (off)  x 76.9..98.1%  y 13.2..18.3%  rect 545x74
+        PlayerName  x 79.6..95.4%  y 9.7..13.6%  rect 405x57
+        TwitchToggle (off)  x 85.3..89.2%  y 15.2..22.2%  rect 100x100
+        UIPlayerInfoTooltip (off)  x 77..98.4%  y 13..43%  rect 548x432
+

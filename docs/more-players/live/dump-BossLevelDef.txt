@@ -1,0 +1,15 @@
+BossLevelDef(GoliathBoss)
+  arenaLayout = ArenaLayout(BossArenaLayout_Goliath)
+  chainLayoutsPerPlayerCount = [4] 0 0 0 0
+BossLevelDef(RhinoBoss)
+  arenaLayout = ArenaLayout(BossArenaLayout_RhinoBoss)
+  chainLayoutsPerPlayerCount = [4] 0 1 2 3
+BossLevelDef(RomeSpearBoss)
+  arenaLayout = ArenaLayout(BossArenaLayout_RomeSpear)
+  chainLayoutsPerPlayerCount = [4] 0 1 2 3
+BossLevelDef(SenateBoss)
+  arenaLayout = ArenaLayout(ArenaLayout_A3_Senate)
+  chainLayoutsPerPlayerCount = [4] 21 21 21 21
+BossLevelDef(SiegeBoss)
+  arenaLayout = ArenaLayout(BossArenaLayout_Siege)
+  chainLayoutsPerPlayerCount = [4] 0 1 2 3

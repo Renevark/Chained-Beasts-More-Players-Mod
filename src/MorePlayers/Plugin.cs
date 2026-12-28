@@ -1,0 +1,108 @@
+using System;
+using BepInEx;
+using BepInEx.Logging;
+using BepInEx.Unity.IL2CPP;
+using HarmonyLib;
+
+namespace MorePlayers
+{
+    [BepInPlugin(Guid, "More Players", Version)]
+    [BepInDependency(MoreColors, BepInDependency.DependencyFlags.SoftDependency)]
+    public class Plugin : BasePlugin
+    {
+        public const string Guid = "chainedbeasts.moreplayers";
+        public const string Version = "0.0.1";
+        public const int Capacity = 6;
+        const string MoreColors = "chainedbeasts.morecolors";
+
+        internal static ManualLogSource L;
+        internal static int BarSlots = 5;
+        Harmony _harmony;
+        int _failed;
+
+        public override void Load()
+        {
+            L = Log;
+            var enabled = Config.Bind("General", "Enabled", false,
+                "Raise the player limit to " + Capacity + ". Local co-op only for now: do not join or host online games with this on.");
+            if (!enabled.Value) { L.LogInfo("More Players is off (General/Enabled)."); return; }
+            BarSlots = Config.Bind("Layout", "PlayerBarSlots", 5, "Slots per row of a page in the bottom player bar above four players; the rest scroll. 7 shows all (smallest), 4 gives the largest icons.").Value;
+            if (!IL2CPPChainloader.Instance.Plugins.ContainsKey(MoreColors))
+            {
+                L.LogError("More Players needs More Colors: every player needs a colour of their own. Nothing was changed.");
+                return;
+            }
+            // The byte patches make the game index slots 5 and 6; the hooks grow what those slots index. Both or neither.
+            _harmony = new Harmony(Guid);
+            Patch(typeof(GameServerLobby), nameof(GameServerLobby.AssignPlayerColor), nameof(Hooks.AssignColourPre), null, Priority.Last);
+            Patch(typeof(GameServerLobby), nameof(GameServerLobby.OnNetworkSpawn), nameof(Hooks.LobbySpawnPre), null);
+            Patch(typeof(UIGameServerLobby), nameof(UIGameServerLobby.Initialise), nameof(Hooks.LobbyUiPre), null);
+            Patch(typeof(GameServerLobby), nameof(GameServerLobby.Update), null, nameof(Hooks.LobbyUpdatePost));
+            Patch(typeof(GameLevelLobby), nameof(GameLevelLobby.OnNetworkSpawn), nameof(Hooks.HubSpawnPre), null);
+            Patch(typeof(Player), nameof(Player.OnNetworkSpawn), nameof(Hooks.PlayerSpawnPre), null);
+            Patch(typeof(UIGameHUD), nameof(UIGameHUD.Awake), nameof(Hooks.HudAwakePre), null);
+            Patch(typeof(UIAgentHealthBar), nameof(UIAgentHealthBar.Initialise), nameof(Hooks.HealthBarInitPre), null);
+            Patch(typeof(UIGroupDialogue), nameof(UIGroupDialogue.Refresh), nameof(Hooks.DialogueRefreshPre), nameof(Hooks.DialogueRefreshPost));
+            Patch(typeof(UIGroupReady), nameof(UIGroupReady.Awake), null, nameof(Hooks.ReadyAwakePost));
+            Patch(typeof(ArenaLayout), nameof(ArenaLayout.GetSpawnPoints), null, nameof(Hooks.ArenaSpawnsPost));
+            Patch(typeof(BossLevelDef), nameof(BossLevelDef.GenerateLevel), nameof(Hooks.BossLevelPre), null);
+            Patch(typeof(UIGameResultCrowd), nameof(UIGameResultCrowd.Initialise), null, nameof(Hooks.CrowdPagesPost));
+            Patch(typeof(EnemyLevelMakeup), nameof(EnemyLevelMakeup.RandomlySelectChainLayout), nameof(Hooks.ChainChoicePre), nameof(Hooks.ChainChoicePost));
+            Patch(typeof(ArenaLayout), nameof(ArenaLayout.OnNetworkSpawn), nameof(Hooks.ArenaPre), null);
+            Patch(typeof(ArenaLayout), nameof(ArenaLayout.GetChainLayout), nameof(Hooks.ArenaPre), null);
+            Patch(typeof(ArenaLayout), nameof(ArenaLayout.GetSpawnPoints), nameof(Hooks.ArenaPre), null);
+            Patch(typeof(EnemyDef), nameof(EnemyDef.IsBannedFromChainLayout), null, nameof(Hooks.BanPost));
+            Patch(typeof(ArenaChainTogether), nameof(ArenaChainTogether.OnAllPlayersSpawned), nameof(Hooks.ChainsBaseSpawnPre), null);
+            Patch(typeof(ArenaChainTogether), nameof(ArenaChainTogether.SpawnLobbyChainPreview), nameof(Hooks.ChainsPre), null);
+            Patch(typeof(ArenaChainTogether), nameof(ArenaChainTogether.BuildWeightChains), nameof(Hooks.WeightChainsPre), nameof(Hooks.WeightChainsPost));
+            Patch(typeof(ArenaChainAttachFinalPlayerToBall), nameof(ArenaChainAttachFinalPlayerToBall.OnAllPlayersSpawned), nameof(Hooks.ChainsPre), null);
+            Patch(typeof(ArenaChainAttachFinalPlayerToBall), nameof(ArenaChainAttachFinalPlayerToBall.SpawnLobbyChainPreview), nameof(Hooks.ChainsPre), null);
+            Patch(typeof(ArenaChainAttachFinalPlayerToGround), nameof(ArenaChainAttachFinalPlayerToGround.OnAllPlayersSpawned), nameof(Hooks.ChainsPre), null);
+            Patch(typeof(UIGameLevelLobby), nameof(UIGameLevelLobby.CreateAgentHealthBar), nameof(Hooks.HubUiPre), null);
+            Patch(typeof(UIGameLevelLobby), nameof(UIGameLevelLobby.UpdateEquipmentTooltips), nameof(Hooks.HubUiPre), null);
+            Patch(typeof(UIInputActionGlyph), nameof(UIInputActionGlyph.SetOutlines), nameof(Hooks.GlyphOutlinePre), null);
+            Patch(typeof(UIPlayerInfoBar), nameof(UIPlayerInfoBar.Start), null, nameof(Hooks.InfoBarStartPost));
+            Patch(typeof(UIGameLobbyTrainerRpc), nameof(UIGameLobbyTrainerRpc.SetupEnvironment), nameof(Hooks.TrainerSetupPre), null);
+            Patch(typeof(UILobbyTrainer), nameof(UILobbyTrainer.HandleStateInitialise), nameof(Hooks.TrainerUiPre), nameof(Hooks.TrainerUiPost));
+            Patch(typeof(UILobbyTrainer), nameof(UILobbyTrainer.HandleStateTrainingAdvanced), null, nameof(Hooks.TrainerUiPost));
+            Patch(typeof(UIGameLobbyDoctorRpc), nameof(UIGameLobbyDoctorRpc.SetupEnvironment), nameof(Hooks.HealerRoomPre), null);
+            Patch(typeof(UILobbyDoctorSelectionPage), nameof(UILobbyDoctorSelectionPage.Initialise), nameof(Hooks.HealerCardPre), null);
+            Patch(typeof(UILobbyMissions), nameof(UILobbyMissions.Initialise), nameof(Hooks.MissionUiPre), null);
+            Patch(typeof(UILobbyShop), nameof(UILobbyShop.Initialise), nameof(Hooks.ShopUiPre), null);
+            Patch(typeof(UILobbyShop), nameof(UILobbyShop.Build), nameof(Hooks.ShopUiPre), null);
+            Patch(typeof(UILobbyShopSelectionPage), nameof(UILobbyShopSelectionPage.Initialise), nameof(Hooks.ShopCardPre), null);
+            Patch(typeof(UILobbySurgeon), nameof(UILobbySurgeon.HandleStateInitialise), nameof(Hooks.SurgeonUiPre), nameof(Hooks.SurgeonUiPost));
+            Patch(typeof(UIGameLobbySurgeonRpc), nameof(UIGameLobbySurgeonRpc.SetupEnvironment), null, nameof(Hooks.SurgeonRoomPost));
+            Patch(typeof(InjuryGenerator), nameof(InjuryGenerator.GeneratePotions), null, nameof(Hooks.PotionsPost));
+            Patch(typeof(RunDataManager), nameof(RunDataManager.GenerateOptionsForTrainingRoom), null, nameof(Hooks.DayOptionsPost));
+            Patch(typeof(SurgeryGenerator), nameof(SurgeryGenerator.GetSurgeries), null, nameof(Hooks.SurgeriesPost));
+            Patch(typeof(RunDataManager), nameof(RunDataManager.PerformSurgeryRpc), nameof(Hooks.SurgeryPre), null, finalizer: nameof(Hooks.SurgeryFinal));
+            Patch(typeof(StringManager), nameof(StringManager.GetSurgeryDesc), nameof(Hooks.SurgeryDescPre), null, finalizer: nameof(Hooks.SurgeryDescFinal));
+            if (_failed > 0 || !Patcher.Apply(Capacity))
+            {
+                _harmony.UnpatchSelf();
+                L.LogError("More Players is not active: the game runs with its own four-player limit.");
+                return;
+            }
+            L.LogInfo($"More Players {Version}: up to {Capacity} players.");
+        }
+
+        void Patch(Type type, string method, string prefix, string postfix, int priority = Priority.Normal, string finalizer = null)
+        {
+            try
+            {
+                var target = AccessTools.Method(type, method);
+                if (target == null) throw new MissingMethodException(type.Name, method);
+                _harmony.Patch(target,
+                    prefix == null ? null : new HarmonyMethod(typeof(Hooks), prefix) { priority = priority },
+                    postfix == null ? null : new HarmonyMethod(typeof(Hooks), postfix) { priority = priority },
+                    finalizer: finalizer == null ? null : new HarmonyMethod(typeof(Hooks), finalizer));
+            }
+            catch (Exception e)
+            {
+                _failed++;
+                L.LogError($"Patching {type.Name}.{method} failed: {e.Message}");
+            }
+        }
+    }
+}

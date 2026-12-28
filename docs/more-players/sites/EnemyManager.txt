@@ -1,0 +1,28 @@
+== 6C7BC0 EnemyManager/<StartLevelRoutine>d__75::System.Boolean MoveNext()  [EnemyManager.c:927]
+  6C7C4F  ba 04 00 00 00        mov edx, 4                   ->new[]  | call 0x69a560 ; mov rcx, qword ptr [rip + 0x469fd31]  >>  call 0x53da80 ; lea rcx, [rbx + 0x150]
+  6C7C72  ba 04 00 00 00        mov edx, 4                   ->new[]  | call 0x53d9f0 ; mov rcx, qword ptr [rip + 0x4698676]  >>  call 0x53da80 ; lea rcx, [rbx + 0x158]
+== 6C7FF0 EnemyManager/<WarmUpRoutine>d__59::System.Boolean MoveNext()  [EnemyManager.c:1049]
+  6C83AC  c7 40 10 03 00 00 00  mov dword ptr [rax + 0x10], 3  | call 0x53d9f0 ; mov rax, qword ptr [rsp + 0x70]  >>  mov al, 1 ; mov byte ptr [rsp + 0x80], al
+  6C842A  c7 40 10 04 00 00 00  mov dword ptr [rax + 0x10], 4  | call 0x53d9f0 ; mov rax, qword ptr [rsp + 0x70]  >>  mov al, 1 ; mov byte ptr [rsp + 0x80], al
+== 6A4F50 EnemyManager::System.Void Update()  [EnemyManager.c:3658]
+  6A68B4  83 f8 03              cmp eax, 3                    | mov rcx, rsi ; call rax  >>  je 0x6a68e1 ; mov r8, qword ptr [rsi]
+  6A68E1  41 bc 03 00 00 00     mov r12d, 3                  ->call 1844290  | mov r12d, 2 ; jmp 0x6a68e7  >>  mov rcx, qword ptr [rip + 0x4716282] ; call 0x1844290
+  6A6978  45 39 64 86 20        cmp dword ptr [r14 + rax*4 + 0x20], r12d  | cmp eax, dword ptr [r14 + 0x18] ; jae 0x6a6b66  >>  jge 0x6a69c2 ; xor edx, edx
+  6A69E9  83 f8 03              cmp eax, 3                    | xor edx, edx ; mov rcx, rsi  >>  je 0x6a6a35 ; call 0x79aee0
+== 6A04B0 EnemyManager::System.Void SpawnWave(System.Boolean limitToWaveSize = False)  [EnemyManager.c:5901]
+  6A0C9A  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | test rax, rax ; je 0x6a2c82  >>  jbe 0x6a2cc2 ; lea rcx, [rbx + 0x38]
+  6A0D07  83 7b 18 04           cmp dword ptr [rbx + 0x18], 4  | test rax, rax ; je 0x6a2c92  >>  jbe 0x6a2cc2 ; lea rcx, [rbx + 0x40]
+  6A1652  83 f8 04              cmp eax, 4                    | mov rcx, rax ; call 0x8e01f0  >>  jl 0x6a19e9 ; mov rcx, qword ptr [rip + 0x4691546]
+  6A1D0A  83 f8 03              cmp eax, 3                    | mov rdx, qword ptr [rdx + 0x260] ; call rax  >>  jl 0x6a1e58 ; mov rcx, qword ptr [rip + 0x4690e8e]
+  6A1F59  ba 04 00 00 00        mov edx, 4                   ->new[]  | jl 0x6a20cc ; mov rcx, qword ptr [rip + 0x46c1617]  >>  call 0x53da80 ; mov rcx, qword ptr [rip + 0x49f500e]
+  6A208F  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | test rax, rax ; je 0x6a2d0a  >>  jbe 0x6a2d1a ; lea rcx, [rbx + 0x38]
+  6A229E  83 7b 18 03           cmp dword ptr [rbx + 0x18], 3  | test rax, rax ; je 0x6a2d5c  >>  jbe 0x6a2d92 ; lea rcx, [rbx + 0x38]
+  6A22F1  83 7b 18 04           cmp dword ptr [rbx + 0x18], 4  | test rax, rax ; je 0x6a2d6c  >>  jbe 0x6a2d92 ; lea rcx, [rbx + 0x40]
+== 69F590 EnemyManager::System.Void SpawnHallucination(System.Int32 ownerPlayerIndex)  [EnemyManager.c:8081]
+  69F8FD  83 78 2c 04           cmp dword ptr [rax + 0x2c], 4  | test rax, rax ; je 0x6a0113  >>  jge 0x69f8a3 ; test rsi, rsi
+  69FAEA  83 78 2c 04           cmp dword ptr [rax + 0x2c], 4  | test rax, rax ; je 0x6a012e  >>  jge 0x69fa90 ; test rsi, rsi
+== 6A3E70 EnemyManager::System.Void UpdateEnemiesWeakWhenCrowdWild()  [EnemyManager.c:9252]
+  6A412C  83 f8 03              cmp eax, 3                    | mov rdx, qword ptr [rdx + 0x260] ; call rax  >>  jne 0x6a40c0 ; inc edi
+== 6A3130 EnemyManager::System.Void UpdateDownedPlayerTargeting()  [EnemyManager.c:9674]
+  6A3560  83 f8 03              cmp eax, 3                    | mov rdx, qword ptr [rdx + 0x260] ; call rax  >>  jne 0x6a3480 ; mov byte ptr [rsp + 0x1a0], 1
+  6A37DD  83 bf bc 08 00 00 04  cmp dword ptr [rdi + 0x8bc], 4  | test rdi, rdi ; je 0x6a3aea  >>  jge 0x6a37b0 ; cmp dword ptr [rdi + 0x11c], 0

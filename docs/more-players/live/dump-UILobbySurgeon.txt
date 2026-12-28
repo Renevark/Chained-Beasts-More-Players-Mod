@@ -1,0 +1,37 @@
+UILobbySurgeon(UILobbySurgeon(Clone))
+  debugSequence = False
+  playerPagePrefab = UILobbySurgeonPlayerPage(UILobbySurgeonPlayerPage)
+  playerLayoutGroup = LayoutGroup(Players)
+  dayText = Localize(Text (1))
+  nightIndicator = GameObject(NightIndicator)
+  uiDayProgress = UIDayProgress(UIDayProgress)
+  playerCursors = [4] UIPlayerCursor(P1) UIPlayerCursor(P2) UIPlayerCursor(P3) UIPlayerCursor(P4)
+  surgeonAvatar = GameObject(UIDialoguePortrait)
+  playerInfoBar = UIPlayerInfoBar(UIPlayerInfoBar)
+  inputBlock = GameObject(InputBlock)
+  playerPageCanvas = CanvasGroup(Players)
+  infoBarCanvas = CanvasGroup(UIPlayerInfoBar)
+  cutToBlackOverlay = CanvasGroup(CutToBlackOverlay)
+  uiMoneyPanel = UIMoneyPanel(MoneyPanel)
+  transactionPanel = RectTransform(MoneyPanel)
+  transactionPanelXActive = -300
+  transactionPanelXInactive = -160
+  totalMoneyValue = TMP_Text(Money)
+  totalCostValue = TMP_Text(Cost)
+  totalCostArrow = Image(Arrow)
+  bloodPFX = [3] ParticleSystem(SurgeonBloodSprayPFX) ParticleSystem(SurgeonBloodSprayPFX) ParticleSystem(SurgeonBloodSprayPFX)
+  surgerySound = SoundEvent(UI_Surgeon_Execute_SE)
+  uiGameLobbySurgeonRpc = UIGameLobbySurgeonRpc(LobbySurgeon)
+  uiReveal = null
+  uiState = UIState
+  playerPages = [4] UILobbySurgeonPlayerPage(UILobbySurgeonPlayerPage(Clone)) UILobbySurgeonPlayerPage(UILobbySurgeonPlayerPage(Clone)) UILobbySurgeonPlayerPage(UILobbySurgeonPlayerPage(Clone)) UILobbySurgeonPlayerPage(UILobbySurgeonPlayerPage(Clone))
+  executeCoroutine = null
+  hasMoneyOptions = True
+  isTutorialActive = False
+  transactionRoot = GameObject(MoneyPanel)
+  State = UIState
+  fadeGroup = CanvasGroup(FadeGroup)
+  _Layer_k__BackingField = 0
+  Layer = 0
+  InFocus = True
+

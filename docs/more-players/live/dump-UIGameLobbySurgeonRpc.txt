@@ -1,0 +1,32 @@
+UIGameLobbySurgeonRpc(LobbySurgeon)
+  virtualCamera = CinemachineVirtualCamera(VirtualCamera)
+  cameraFollow = GameObject(CameraFollow)
+  cameraLookAt = GameObject(CameraLookAt)
+  lighting = GameObject(Lighting)
+  fadeInDuration = 1.35
+  cameraFollowFadeInOffset = (0.00, 5.00, 0.00)
+  cameraLookAtFadeInOffset = (0.00, 0.00, 0.00)
+  fadeOutDuration = 0.65
+  cameraFollowFadeOutOffset = (3.00, 0.00, 0.00)
+  cameraLookAtFadeOutOffset = (3.00, 0.00, 0.00)
+  noiseMovers = [1] NoiseMover(CameraFollow)
+  playerPrefab = AgentModel(EN2_PlayerModel_Surgeon)
+  playersRoot = Transform(PlayerPositions)
+  perPlayerEnvironments = [4]
+  gameLobby = GameLobby(Root)
+  uiLobbySurgeon = UILobbySurgeon(UILobbySurgeon(Clone))
+  clientNavigation = [4]<ArgumentException>
+  uiState = UIState
+  cameraLookAtDefaultWorldPos = (300.00, 1.00, 0.15)
+  cameraFollowDefaultWorldPos = (300.00, 17.00, -0.10)
+  runDataManager = RunDataManager(NetworkSession)
+  playerModels = [4] AgentModel(EN2_PlayerModel_Surgeon(Clone)) AgentModel(EN2_PlayerModel_Surgeon(Clone)) AgentModel(EN2_PlayerModel_Surgeon(Clone)) AgentModel(EN2_PlayerModel_Surgeon(Clone))
+  playerModelEmoteDatas = [4]
+  preexistingInjuries = [4]
+  tutorialDialogueActive = False
+  senateDialogueActive = False
+  surgeryExecuteCameraTween = null
+  CameraPosition = (300.00, 16.85, -0.12)
+  PreexistingInjuries = [4]
+  isOpen = NetworkVariable`1
+

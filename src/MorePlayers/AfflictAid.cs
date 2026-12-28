@@ -1,0 +1,99 @@
+using System;
+using System.Text;
+
+namespace MorePlayers
+{
+    // Test aid: "call MorePlayers.AfflictAid.Give <slot>:<InjuryType>:<levels>,..." adds injuries through the game's own
+    // ApplyAddPlayerInjury (7EF800), also those PlayerData.AddInjury (7AD010) refuses in the current mode.
+    // "call MorePlayers.AfflictAid.Modes x" lists every injury's offer flags.
+    internal static class AfflictAid
+    {
+        internal static string Give(string arg)
+        {
+            var run = UnityEngine.Object.FindObjectOfType<RunDataManager>();
+            var library = GameLibrary.Instance;
+            if (run == null || library == null) return "no run";
+            var sb = new StringBuilder();
+            foreach (string item in arg.Split(','))
+            {
+                string[] p = item.Split(':');
+                if (p.Length != 3 || !int.TryParse(p[0], out int slot) || !Enum.TryParse(p[1], out InjuryType type) || !int.TryParse(p[2], out int levels))
+                {
+                    sb.Append(item).Append(" ?  ");
+                    continue;
+                }
+                var def = library.GetInjuryDefinition(type);
+                if (def == null || slot < 0 || slot >= run.playerDatas.Count) { sb.Append(item).Append(" none  "); continue; }
+                var flags = def.offerModifiers;
+                def.offerModifiers = 0;
+                try { run.ApplyAddPlayerInjury(slot, type, levels, true); }
+                finally { def.offerModifiers = flags; }
+                int has = run.playerDatas[slot].HasInjuryInData(type);
+                sb.Append($"P{slot + 1} {type} {has} ({flags})  ");
+                if (has == 0) sb.Append($"[max {def.maxLevel}, {def.releaseStatus}, offerable {def.MaxLevelOfferable}, in mode {def.IsAvailableInMode}, in build {def.IsAvailableInBuild}]  ");
+            }
+            return sb.ToString();
+        }
+
+        // "call MorePlayers.AfflictAid.Surgeries x": every player's surgery options with their special effects and text.
+        internal static string Surgeries(string arg)
+        {
+            var run = UnityEngine.Object.FindObjectOfType<RunDataManager>();
+            if (run == null) return "no run";
+            var sb = new StringBuilder();
+            var all = run.playerDatas;
+            var before = new Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppReferenceArray<Il2CppSystem.Collections.Generic.Dictionary<InjuryType, int>>(all.Count);
+            for (int i = 0; i < all.Count; i++) before[i] = all[i].injuries;
+            for (int i = 0; i < all.Count; i++)
+            {
+                var options = all[i].surgeryOptions;
+                sb.Append($"P{i + 1}:");
+                for (int k = 0; options != null && k < options.Count; k++)
+                {
+                    var s = options[k];
+                    sb.Append($" {k}={s.surgeryType}[");
+                    for (int e = 0; e < s.specialEffects.Count; e++) sb.Append((int)s.specialEffects[e]).Append(' ');
+                    sb.Append(']');
+                    if (s.isDonation) sb.Append(" \"" + StringManager.GetSurgeryDesc(s, null, before, i, false).Replace("\n", " / ") + "\"");
+                }
+                sb.Append(" | ");
+            }
+            return sb.ToString();
+        }
+
+        // "call MorePlayers.AfflictAid.Injuries x": every player's injuries and skills with their levels.
+        internal static string Injuries(string arg)
+        {
+            var run = UnityEngine.Object.FindObjectOfType<RunDataManager>();
+            if (run == null) return "no run";
+            var sb = new StringBuilder();
+            var all = run.playerDatas;
+            for (int i = 0; i < all.Count; i++)
+            {
+                sb.Append($"P{i + 1}:");
+                foreach (InjuryType t in Enum.GetValues(typeof(InjuryType)))
+                    if ((int)t >= 0 && all[i].HasInjuryInData(t) > 0) sb.Append($" {t} {all[i].HasInjuryInData(t)}");
+                foreach (SkillType t in Enum.GetValues(typeof(SkillType)))
+                    if ((int)t >= 0 && all[i].HasSkill(t) > 0) sb.Append($" +{t} {all[i].HasSkill(t)}");
+                sb.Append(" | ");
+            }
+            return sb.ToString();
+        }
+
+        internal static string Modes(string arg)
+        {
+            var library = GameLibrary.Instance;
+            if (library == null) return "no library";
+            var sb = new StringBuilder();
+            var all = library.allInjuries;
+            for (int i = 0; i < all.Count; i++)
+            {
+                var d = all[i];
+                if (d == null) continue;
+                if (d.maxLevel < 1) sb.Append($"{d.injuryType}=no levels; ");
+                else if (d.offerModifiers != 0) sb.Append($"{d.injuryType}={d.offerModifiers}; ");
+            }
+            return sb.ToString();
+        }
+    }
+}
