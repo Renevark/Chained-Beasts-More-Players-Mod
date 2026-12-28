@@ -142,7 +142,7 @@ stays readable at 1080p. At 8 it is 0.5, which does not for text-heavy pages. So
 | Healer | N+1 potions plus water is 8 cards: use the merchant's two-row shelf arrangement, which the game already has with the same stand props. Players along the bottom at tighter spacing | Same, two rows of five |
 | Trainer | Columns at 4/N. The XP bar holds 30 segments instead of 20 with no change in width | Compact columns: icon, name and the train buttons; description shown for the focused column only |
 | Surgeon | Pages at 4/N, beasts behind at the same ratio | Online: your own page full size in the centre, the others as small tiles showing beast and chosen surgery. Local: 4/N and accept small text |
-| Pre-game lobby | Six gates in one row: pages at 4/N and the camera pulled back so the cloned cells fit | Two tiers of four cells, or a wider room; needs a look at the scene |
+| Pre-game lobby | Built: six cells in one row, camera widened, pages at 0.77 with the name tag over the head, slots 5 and 6 in doorways cut from the arch mesh | Two tiers of four cells, or a wider room; needs a look at the scene |
 | Results, final stats | Built: pages keep their size, gap 150 to 30, row at 0.957 for six | Page through players |
 | End-of-run podium | Built: two of the game's statue sets side by side (3 + 3, 3 + 2), camera moved back; chosen over 4 + 2 and the stepped candidates | None |
 
