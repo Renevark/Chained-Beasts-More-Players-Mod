@@ -280,6 +280,12 @@ namespace MorePlayers
             catch (Exception e) { Fail(nameof(FinalStatsPost), e); }
         }
 
+        internal static void CrowdMetersPost(UIGameHUD __instance)
+        {
+            try { Screens.CrowdMeters(__instance); }
+            catch (Exception e) { Fail(nameof(CrowdMetersPost), e); }
+        }
+
         internal static void PodiumPost(RunEndPoses __instance)
         {
             try { Podium.Arrange(__instance); }

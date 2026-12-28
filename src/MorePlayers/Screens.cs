@@ -163,7 +163,7 @@ namespace MorePlayers
         static readonly System.Collections.Generic.Dictionary<int, float> _rowGap = new();
 
         // Above four pages: the row's gap shrinks to `gap` and the row scales down only as far as `width` needs.
-        static void Tight(HorizontalOrVerticalLayoutGroup group, RectTransform page, int n, float width, float gap)
+        static void Tight(HorizontalOrVerticalLayoutGroup group, RectTransform page, int n, float width, float gap, float keepY = 1f)
         {
             var row = group.transform.TryCast<RectTransform>();
             if (!_rowGap.TryGetValue(group.GetInstanceID(), out float stock)) _rowGap[group.GetInstanceID()] = stock = group.spacing;
@@ -171,7 +171,37 @@ namespace MorePlayers
             Rows.Fit(row, 1f, 1f);
             if (n <= Stock || page == null) return;
             LayoutRebuilder.ForceRebuildLayoutImmediate(row);
-            Rows.Fit(row, Mathf.Min(1f, width / (n * page.rect.width + (n - 1) * gap)), 1f);
+            Rows.Fit(row, Mathf.Min(1f, width / (n * page.rect.width + (n - 1) * gap)), keepY);
+        }
+
+        const float MeterWidth = 2440f, MeterGap = 80f;
+
+        static readonly System.Collections.Generic.Dictionary<int, Vector2> _meterRow = new();
+
+        // UIGameHUD.InitCrowdMeters (941220): one copy of crowdMeter4P per local player in a row made for four.
+        // A layout group ignores its alignment when the children overflow, so the row is widened to hold them.
+        internal static void CrowdMeters(UIGameHUD hud)
+        {
+            var template = hud.crowdMeter4P;
+            var row = template == null || template.transform.parent == null ? null : template.transform.parent.TryCast<RectTransform>();
+            var group = row == null ? null : row.GetComponent<HorizontalOrVerticalLayoutGroup>();
+            if (group == null) return;
+            RectTransform first = null;
+            int n = 0;
+            for (int i = 0; i < row.childCount; i++)
+            {
+                var child = row.GetChild(i);
+                if (!child.gameObject.activeSelf) continue;
+                if (n++ == 0) first = child.TryCast<RectTransform>();
+            }
+            if (_meterRow.TryGetValue(row.GetInstanceID(), out var stock)) row.sizeDelta = stock;
+            else _meterRow[row.GetInstanceID()] = stock = row.sizeDelta;
+            if (n > Stock && first != null)
+            {
+                float need = n * first.rect.width + (n - 1) * MeterGap + group.padding.horizontal;
+                if (need > row.rect.width) row.sizeDelta = new Vector2(stock.x + need - row.rect.width, stock.y);
+            }
+            Tight(group, first, n, MeterWidth, MeterGap, 0f);
         }
 
         internal static void SurgeonUi(UILobbySurgeon ui) => Grow.List(ui.playerCursors, Cap);

@@ -101,7 +101,8 @@ player, so spawn points are padded first, with chained partners placed next to e
 count. The camera zoom range is 50-75 (measured); whether eight players fit at 75 has to be seen.
 
 The per-player crowd meters at the bottom of the fight screen are a local co-op layout only. Online shows one bar, so
-that strip matters only with five or more players on one machine.
+that strip matters only with five or more players on one machine. Built: above four the row is widened and the gap
+tightened, so five and six stay centred and on screen.
 
 ### Afflictions between players
 

@@ -91,6 +91,7 @@ namespace MorePlayers
             Patch(typeof(CrowdManager), nameof(CrowdManager.GetMaxSupportFromEnemy), null, nameof(Hooks.SupportPerHealthPost));
             Patch(typeof(WaveDef), nameof(WaveDef.GenerateWave), nameof(Hooks.WavePre), null);
             Patch(typeof(RunEndPoses), nameof(RunEndPoses.Initialise), null, nameof(Hooks.PodiumPost));
+            Patch(typeof(UIGameHUD), nameof(UIGameHUD.InitCrowdMeters), null, nameof(Hooks.CrowdMetersPost));
             Patch(typeof(UIGameResultFinalStats), nameof(UIGameResultFinalStats.Initialise), null, nameof(Hooks.FinalStatsPost));
             if (_failed > 0 || !Patcher.Apply(Capacity))
             {
