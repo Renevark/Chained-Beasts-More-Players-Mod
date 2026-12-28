@@ -264,9 +264,11 @@ namespace MoreColors
         static ClientIdentifier Client(int playerIndex)
         {
             var all = ClientIdentifier.clients;
-            if (all == null) return null;
-            for (int i = 0; i < all.Count; i++) if (all[i] != null && (int)all[i].playerIndex == playerIndex) return all[i];
-            return null;
+            if (all != null)
+                for (int i = 0; i < all.Count; i++) if (all[i] != null && (int)all[i].playerIndex == playerIndex) return all[i];
+            // A remote client has no entry in the static table; the synced list has every player.
+            var session = Object.FindObjectOfType<NetworkSession>();
+            return session == null ? null : session.GetClientByPlayerIndex((ulong)playerIndex);
         }
 
         // Fake "<player> <colour>": gives another lobby slot a colour, to test swaps without a second player.

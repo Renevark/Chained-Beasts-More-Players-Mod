@@ -6,6 +6,7 @@
 #   .\cb.ps1 shot [name] [-ShotWidth 0]         screenshot into tools\dev\state\shots (downscaled; 0 = full size)
 #   .\cb.ps1 log [-Tail 40] [-Pattern x]         BepInEx log
 #   .\cb.ps1 stop                                quit, restore display registry values and save files
+#   -Id 2 on any action addresses a second instance beside the first (own command folder, window, log and sandbox).
 param(
     [Parameter(Position = 0)][ValidateSet('start', 'stop', 'cmd', 'shot', 'log', 'status')][string]$Action = 'status',
     [Parameter(Position = 1)][string]$Arg = '',
@@ -18,15 +19,19 @@ param(
     [int]$Tail = 40,
     [string]$Pattern = '',
     [int]$TimeoutSec = 20,
-    [int]$ShotWidth = 1100
+    [int]$ShotWidth = 1100,
+    [int]$Id = 1
 )
 $ErrorActionPreference = 'Stop'
 $Game = 'C:\Program Files (x86)\Steam\steamapps\common\Chained Beasts'
 $Exe = Join-Path $Game 'ChainedBeasts.exe'
 $AppId = '3569420'
-$CmdDir = Join-Path $Game 'BepInEx\cbdev'
+$Tag = if ($Id -gt 1) { "$Id" } else { '' }
+$CmdDir = Join-Path $Game "BepInEx\cbdev$Tag"
 $State = Join-Path $PSScriptRoot 'state'
-$RunFile = Join-Path $State 'run.json'
+$RunFile = Join-Path $State "run$Tag.json"
+# BepInEx gives a later instance LogOutput.<n>.log when the first holds LogOutput.log.
+$BepLog = Join-Path $Game $(if ($Id -gt 1) { "BepInEx\LogOutput.$($Id - 1).log" } else { 'BepInEx\LogOutput.log' })
 $SaveDir = Join-Path $env:USERPROFILE 'AppData\LocalLow\Featherweight Games\ChainedBeasts'
 $SaveFiles = 'SaveData', 'SaveDataPrivate', 'Settings', 'bindings.json'
 $RegKey = 'HKCU:\Software\Featherweight Games\ChainedBeasts'
@@ -106,11 +111,21 @@ function Restore-State($run) {
 
 switch ($Action) {
     'start' {
-        if (Get-Process ChainedBeasts -ErrorAction SilentlyContinue) { throw 'ChainedBeasts.exe is already running; not starting a test instance beside it' }
+        if (Get-DevProc) { throw "dev instance $Id is already running" }
+        # A recorded pid counts only while that process is the game and was started when the record says.
+        $ours = @(Get-ChildItem $State -Filter 'run*.json' | ForEach-Object {
+            $r = Get-Content $_.FullName -Raw | ConvertFrom-Json
+            $q = Get-Process -Id $r.pid -ErrorAction SilentlyContinue
+            if ($q -and $q.ProcessName -eq 'ChainedBeasts' -and [math]::Abs(($q.StartTime - [datetime]$r.started).TotalSeconds) -lt 120) { $r.pid }
+        })
+        $other = @(Get-Process ChainedBeasts -ErrorAction SilentlyContinue | Where-Object { $ours -notcontains $_.Id })
+        if ($other) { throw 'ChainedBeasts.exe is already running outside the dev rig; not starting a test instance beside it' }
+        if ($Id -gt 1 -and -not $ours) { throw 'start instance 1 first' }
         Add-Type -AssemblyName System.Windows.Forms
         $screens = [System.Windows.Forms.Screen]::AllScreens
         $target = $null
         if ($Monitor -ge 1) { $target = $screens | Where-Object { $_.DeviceName -eq "\\.\DISPLAY$Monitor" } }
+        if (-not $target) { $target = $screens | Where-Object { -not $_.Primary } | Select-Object -Skip ($Id - 1) -First 1 }
         if (-not $target) { $target = $screens | Where-Object { -not $_.Primary } | Select-Object -First 1 }
         if (-not $target) { $target = $screens[0] }
         $x = $target.Bounds.X + [int](($target.Bounds.Width - $Width) / 2)
@@ -126,18 +141,23 @@ switch ($Action) {
             'Screenmanager Window Position X_h4088080503'  = $x
             'Screenmanager Window Position Y_h4088080502'  = $y
         }
-        $props = Get-ItemProperty $RegKey
-        $saved = foreach ($n in $screenValues.Keys) { @{ name = $n; value = $props.$n } }
-        foreach ($n in $screenValues.Keys) { Set-ItemProperty -Path $RegKey -Name $n -Value ([int]$screenValues[$n]) -Type DWord }
+        # Only the first instance owns the display registry values; a later one inherits what the first set.
+        $saved = @()
+        if ($Id -eq 1) {
+            $props = Get-ItemProperty $RegKey
+            $saved = foreach ($n in $screenValues.Keys) { @{ name = $n; value = $props.$n } }
+            foreach ($n in $screenValues.Keys) { Set-ItemProperty -Path $RegKey -Name $n -Value ([int]$screenValues[$n]) -Type DWord }
+        }
 
         Get-ChildItem $CmdDir -Filter '*.txt' -ErrorAction SilentlyContinue | Remove-Item
         # Started through WMI: the parent is a service, so Windows gives the game no right to take the foreground.
         $vars = @{}
         Get-ChildItem env: | ForEach-Object { $vars[$_.Name] = $_.Value }
         $vars['CB_DEV'] = '1'
+        $vars['CB_DEV_ID'] = $Tag
         $vars['CB_DEV_WINDOW'] = "$x,$y,$Width,$Height"
         $vars['CB_DEV_NOSAVE'] = if ($AllowSave) { '0' } else { '1' }
-        $sand = Join-Path $State 'sandbox'
+        $sand = Join-Path $State "sandbox$Tag"
         if ($Sandbox) {
             if ($ResetSandbox -and (Test-Path $sand)) { Remove-Item $sand -Recurse -Force }
             if (-not (Test-Path $sand)) {
@@ -149,9 +169,11 @@ switch ($Action) {
         $vars['SteamAppId'] = $AppId; $vars['SteamGameId'] = $AppId
         $envList = [string[]]($vars.Keys | ForEach-Object { "$_=$($vars[$_])" })
         $startup = New-CimInstance -ClassName Win32_ProcessStartup -ClientOnly -Property @{ ShowWindow = [uint16]4; EnvironmentVariables = $envList }
+        $logArg = ''
+        if ($Id -gt 1) { $logArg = ' -logFile "' + (Join-Path $State "player$Tag.log") + '"' }
         $before = [CbRig.Native]::GetForegroundWindow()
         $made = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{
-            CommandLine = "`"$Exe`" -screen-fullscreen 0 -screen-width $Width -screen-height $Height"
+            CommandLine = "`"$Exe`" -screen-fullscreen 0 -screen-width $Width -screen-height $Height$logArg"
             CurrentDirectory = $Game; ProcessStartupInformation = $startup }
         if ($made.ReturnValue -ne 0) { throw "Win32_Process.Create failed: $($made.ReturnValue)" }
         $procId = [int]$made.ProcessId
@@ -166,9 +188,9 @@ switch ($Action) {
             elseif ((Get-Date) -ge $settle) { break }
             Start-Sleep -Milliseconds 150
         }
-        if (-not $up) { throw 'dev harness did not answer within 150 s (see BepInEx\LogOutput.log)' }
-        $stats = [bool](Select-String -Path (Join-Path $Game 'BepInEx\LogOutput.log') -Pattern 'Steam achievements and stats blocked' -Quiet)
-        $redirected = [bool](Select-String -Path (Join-Path $Game 'BepInEx\LogOutput.log') -Pattern 'save folder redirected' -Quiet)
+        if (-not $up) { throw "dev harness did not answer within 150 s (see $BepLog)" }
+        $stats = [bool](Select-String -Path $BepLog -Pattern 'Steam achievements and stats blocked' -Quiet)
+        $redirected = [bool](Select-String -Path $BepLog -Pattern 'save folder redirected' -Quiet)
         $saves = if ($redirected) { "sandboxed in $sand" } elseif ($Sandbox) { 'blocked (sandbox redirect FAILED)' } elseif ($AllowSave) { 'ALLOWED' } else { 'blocked' }
         "started pid $procId on $($target.DeviceName) at $x,$y ${Width}x$Height; focus taken back $stolen time(s); saves $saves; Steam stats $(if ($stats) { 'blocked' } else { 'NOT BLOCKED - stop and fix before testing' })"
     }
@@ -207,7 +229,7 @@ switch ($Action) {
         $file
     }
     'log' {
-        $log = Join-Path $Game 'BepInEx\LogOutput.log'
+        $log = $BepLog
         if ($Pattern) { Select-String -Path $log -Pattern $Pattern | Select-Object -Last $Tail | ForEach-Object { $_.Line } }
         else { Get-Content $log -Tail $Tail }
     }

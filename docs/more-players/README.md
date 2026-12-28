@@ -10,6 +10,7 @@ Nothing here is built yet. This file is the overview; the numbered files hold ev
 | `03-fights.md` | Difficulty scaling, chains, spawn points, camera, crowd, downed rules |
 | `04-hud-results.md` | Fight HUD, result screens, end-of-run podium, history codex, pause |
 | `05-afflictions.md` | Every injury, skill and purchase that involves another player, the camera injury, organ donation |
+| `06-online.md` | Online join path, handshake tag design, wire sizes with six players, what the mod needs before online play |
 | `literal4-scan.txt` | Count of four-entry array allocations per type, from the machine code |
 | `live/` | Measurements from a four-player test session: screen rectangles, array lengths, chain data, screenshots |
 
@@ -186,7 +187,8 @@ four hard-coded name variables.
    data, boss tables. Goal: a full run with six local players and no exception.
 4. **Balance.** Difficulty curve, crowd values, chain choices, as config entries.
 5. **Layouts.** The 4/N scaling per screen, then the two-row healer.
-6. **Online.** Steam lobby size, approval, handshake tag, save guard. Needs a second Steam account to test.
+6. **Online.** Steam lobby size, approval, handshake tag, save guard: researched and designed in `06-online.md`, not
+   built. Testable here with the loopback pair (`tools/dev/pair.sh`); Steam lobbies need a second account.
 7. **Results and podium, then 7-8 players.**
 
 ## 8. Test rig

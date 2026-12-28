@@ -217,6 +217,8 @@ What the mod has to do (same place MoreColors uses: the `PlatformFileUtility.Wri
 
 ## 4. Open questions (need the live game or a second Steam account)
 
+Questions 1, 5, 6 and 8 are answered in `06-online.md`, which also replaces section 3.3.
+
 1. Which transport is live: `NetworkManagerEx.transportType` (Steam sockets or Steam lobby plus Unity Relay)?
 2. Does Relay's `maxConnections` include the host, and does the project's Relay plan allow more than 4?
 3. Does Il2CppInterop Harmony patch the `UIState` constructor, and can the three native instances of a generic

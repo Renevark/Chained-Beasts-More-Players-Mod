@@ -27,7 +27,7 @@ namespace CbDev
 
         void Awake()
         {
-            _dir = Path.Combine(BepInEx.Paths.BepInExRootPath, "cbdev");
+            _dir = Path.Combine(BepInEx.Paths.BepInExRootPath, "cbdev" + Environment.GetEnvironmentVariable("CB_DEV_ID"));
             Directory.CreateDirectory(_dir);
             foreach (var f in Directory.GetFiles(_dir, "cmd-*.txt")) File.Delete(f);
         }
