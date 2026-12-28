@@ -141,12 +141,18 @@ namespace MorePlayers
             new Site(0x967792, new byte[] { 0x83, 0xFA, 0x04 }, 2, 'N'), // lobby UI UIGameServerLobby.Refresh
             new Site(0x967977, new byte[] { 0x83, 0xF9, 0x04 }, 2, 'N'), // lobby UI UIGameServerLobby.Refresh
             new Site(0x97EB5D, new byte[] { 0xBA, 0x04, 0x00, 0x00, 0x00 }, 1, 'N'), // hub
+            new Site(0x9EF561, new byte[] { 0x83, 0xF8, 0x01 }, 2, 'R'), // balance: downed speed-up GladiatorConsts.DownedPlayerWaveSpeedUp
             new Site(0xA0CD1B, new byte[] { 0x41, 0x83, 0xFE, 0x03 }, 3, 'M'), // hub
             new Site(0xA34533, new byte[] { 0xBA, 0x04, 0x00, 0x00, 0x00 }, 1, 'N'), // NetworkSceneRoot NotifyStateRpc Math.Min
             new Site(0xA34E01, new byte[] { 0xBA, 0x04, 0x00, 0x00, 0x00 }, 1, 'N'), // NetworkSceneRoot .ctor clientStates
             new Site(0xA3540C, new byte[] { 0x83, 0x78, 0x18, 0x04 }, 3, 'N'), // transport: local join SteamTransportController.AddLocalClient
+            new Site(0xA362D5, new byte[] { 0x83, 0xF8, 0x04 }, 2, 'N'), // transport: online join SteamTransportController.ConnectionApproval
+            new Site(0xA4DD2C, new byte[] { 0x44, 0x8D, 0x49, 0x04 }, 3, 'N'), // transport: online join UnityTransportController.StartHostWithRelay allocation
+            new Site(0xA4E31D, new byte[] { 0x44, 0x8D, 0x49, 0x04 }, 3, 'N'), // transport: online join UnitySteamTransportController.StartHostWithRelay allocation
             new Site(0xA50609, new byte[] { 0x83, 0x78, 0x18, 0x04 }, 3, 'N'), // transport: local join UnitySteamTransportController.AddLocalClient
+            new Site(0xA5144F, new byte[] { 0x83, 0xF8, 0x04 }, 2, 'N'), // transport: online join UnitySteamTransportController.ConnectionApproval
             new Site(0xA539DE, new byte[] { 0x83, 0x78, 0x18, 0x04 }, 3, 'N'), // transport: local join UnityTransportController.AddLocalClient
+            new Site(0xA54562, new byte[] { 0x83, 0xF8, 0x04 }, 2, 'N'), // transport: online join UnityTransportController.ConnectionApproval
             new Site(0xAF0E1F, new byte[] { 0x0F, 0x85, 0xBF, 0x14, 0x00, 0x00 }, 0, 'X'), // potions GeneratePotions count switch
             new Site(0xAF0E7F, new byte[] { 0x0F, 0x85, 0xA8, 0x14, 0x00, 0x00 }, 0, 'X'), // potions GeneratePotions count switch, ease-in
             new Site(0x10F392C, new byte[] { 0x83, 0xFB, 0x04 }, 2, 'N'), // GameServerLobby.UIState NetworkSerialize (instance 1)

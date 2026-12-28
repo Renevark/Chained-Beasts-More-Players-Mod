@@ -292,12 +292,6 @@ namespace MorePlayers
             catch (Exception e) { Fail(nameof(PodiumPost), e); }
         }
 
-        internal static void CountFactorPost(DifficultyConfig __instance, int playerCount, ref float __result)
-        {
-            try { Balance.CountFactor(__instance, playerCount, ref __result); }
-            catch (Exception e) { Fail(nameof(CountFactorPost), e); }
-        }
-
         internal static void LevelBudgetPost(ref float __result)
         {
             try { Balance.LevelBudget(ref __result); }
@@ -308,12 +302,6 @@ namespace MorePlayers
         {
             try { Balance.DayScaling(tier, isHealthNotDamage, ref __result); }
             catch (Exception e) { Fail(nameof(DayScalingPost), e); }
-        }
-
-        internal static void DownedSpeedUpPost(int playerCount, ref float __result)
-        {
-            try { Balance.DownedSpeedUp(playerCount, ref __result); }
-            catch (Exception e) { Fail(nameof(DownedSpeedUpPost), e); }
         }
 
         internal static void CrowdSupportPost(ref float __result)

@@ -83,6 +83,59 @@ def site(kind, rva, note):
     return (rva, bytes(ins.bytes), ins.imm_offset, kind, note)
 
 
+# `lea r32, [reg + 4]` with reg zeroed just before: the literal is the displacement byte.
+def lea(rva, note):
+    ins = one(rva)
+    ops = ins.operands
+    if ins.id != X.X86_INS_LEA or ins.size != 4 or ops[1].mem.index != 0 or ops[1].mem.disp != 4 or ins.bytes[3] != 4:
+        sys.exit(f"{rva:X}: `{ins.mnemonic} {ins.op_str}` is not `lea r32, [reg + 4]`")
+    base = fam(ins, ops[1].mem.base)
+    start = bounds(rva)[0]
+    before = [i for i in md.disasm(code(start, rva - start), start)][-4:]
+    zero = None
+    for i in before:
+        if X.X86_GRP_JUMP in i.groups or i.id in (X.X86_INS_CALL, X.X86_INS_RET):
+            zero = None
+        elif i.id == X.X86_INS_XOR and i.operands[0].type == X.X86_OP_REG and i.operands[1].type == X.X86_OP_REG \
+                and i.operands[0].reg == i.operands[1].reg and fam(i, i.operands[0].reg) == base:
+            zero = i
+        elif any(fam(i, r) == base for r in i.regs_access()[1]):
+            zero = None
+    if zero is None:
+        sys.exit(f"{rva:X}: `{base}` is not zeroed right before the lea")
+    end = bounds(rva)[1]
+    for i in md.disasm(code(start, end - start), start):
+        if (X.X86_GRP_JUMP in i.groups or i.id == X.X86_INS_CALL) and i.operands and i.operands[0].type == X.X86_OP_IMM \
+                and zero.address < i.operands[0].imm <= rva:
+            sys.exit(f"{rva:X}: {i.address:X} branches in between the xor and the lea")
+    other = reused(ins, bounds(rva)[1])
+    if other is not None:
+        sys.exit(f"{rva:X}: the result is read by `{other.mnemonic} {other.op_str}` at {other.address:X}")
+    return (rva, bytes(ins.bytes), 3, "N", note)
+
+
+# `lea r32, [reg - 3]; cmp r32, 1; ja`: the counts three and four.
+def span(rva, note):
+    ins = one(rva)
+    start = bounds(rva)[0]
+    prev = [i for i in md.disasm(code(start, rva - start), start)][-1]
+    after = one(rva + ins.size)
+    ops = ins.operands
+    if ins.id != X.X86_INS_CMP or ops[0].type != X.X86_OP_REG or ops[1].type != X.X86_OP_IMM or ops[1].imm != 1 or not ins.imm_offset \
+            or prev.address + prev.size != rva or prev.id != X.X86_INS_LEA or prev.operands[1].mem.index != 0 or prev.operands[1].mem.disp != -3 \
+            or fam(prev, prev.operands[0].reg) != fam(ins, ops[0].reg) or after.id != X.X86_INS_JA:
+        sys.exit(f"{rva:X}: `{ins.mnemonic} {ins.op_str}` is not the compare of `lea r32, [reg - 3]; cmp r32, 1; ja`")
+    reg = fam(ins, ops[0].reg)
+    for path in (after.address + after.size, after.operands[0].imm):
+        for n in md.disasm(code(path, 48), path):
+            read, written = n.regs_access()
+            if any(fam(n, r) == reg for r in read):
+                sys.exit(f"{rva:X}: `{reg}` is read again by `{n.mnemonic} {n.op_str}` at {n.address:X} (a table index?)")
+            if any(fam(n, r) == reg for r in written) or n.id in (X.X86_INS_CALL, X.X86_INS_RET) or X.X86_GRP_JUMP in n.groups:
+                break
+    return (rva, bytes(ins.bytes), ins.imm_offset, "R", note)
+
+
 def allnew(fn, n4, n12, note):
     out, pending = [], None
     start, end = bounds(fn)
@@ -140,6 +193,10 @@ for line in open(os.path.join(ROOT, "src", "MorePlayers", "sites.txt"), encoding
     if p[0] == "ALLNEW":
         fn, n4, n12 = line.split()[1:4]
         sites += allnew(int(fn, 16), int(n4), int(n12), group + " .ctor arrays")
+    elif p[0] == "L":
+        sites.append(lea(int(p[1], 16), group + " " + (p[2] if len(p) > 2 else "")))
+    elif p[0] == "R":
+        sites.append(span(int(p[1], 16), group + " " + (p[2] if len(p) > 2 else "")))
     elif p[0] == "CJ":
         caves.append(cave(int(p[1], 16), group + " " + (p[2] if len(p) > 2 else "")))
     else:

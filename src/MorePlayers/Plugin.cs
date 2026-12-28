@@ -13,7 +13,7 @@ namespace MorePlayers
         public const string Guid = "chainedbeasts.moreplayers";
         public const string Version = "0.0.1";
         public const int Capacity = 6;
-        const string MoreColors = "chainedbeasts.morecolors";
+        internal const string MoreColors = "chainedbeasts.morecolors";
 
         internal static ManualLogSource L;
         internal static int BarSlots = 5;
@@ -25,7 +25,7 @@ namespace MorePlayers
         {
             L = Log;
             var enabled = Config.Bind("General", "Enabled", false,
-                "Raise the player limit to " + Capacity + ". Local co-op only for now: do not join or host online games with this on.");
+                "Raise the player limit to " + Capacity + ". Online, every player needs the same More Players file, the same [Balance] values and the same number of More Colors colours; other games are refused as a version mismatch, in both directions. Turn this off to play with the unmodded game.");
             if (!enabled.Value) { L.LogInfo("More Players is off (General/Enabled)."); return; }
             BarSlots = Config.Bind("Layout", "PlayerBarSlots", 5, "Slots per row of a page in the bottom player bar above four players; the rest scroll. 7 shows all (smallest), 4 gives the largest icons.").Value;
             Base5 = UnityEngine.Mathf.Clamp(Config.Bind("Balance", "EnemyBudgetFive", 3f, "Enemy budget and big boss health base for five players. The game's own values: 1.6 for two players, 2.15 for three, 2.6 for four.").Value, 0.5f, 20f);
@@ -83,23 +83,23 @@ namespace MorePlayers
             Patch(typeof(SurgeryGenerator), nameof(SurgeryGenerator.GetSurgeries), null, nameof(Hooks.SurgeriesPost));
             Patch(typeof(RunDataManager), nameof(RunDataManager.PerformSurgeryRpc), nameof(Hooks.SurgeryPre), null, finalizer: nameof(Hooks.SurgeryFinal));
             Patch(typeof(StringManager), nameof(StringManager.GetSurgeryDesc), nameof(Hooks.SurgeryDescPre), null, finalizer: nameof(Hooks.SurgeryDescFinal));
-            Patch(typeof(DifficultyConfig), nameof(DifficultyConfig.GetPlayerCountMultiplier), null, nameof(Hooks.CountFactorPost));
             Patch(typeof(GladiatorConsts), "get_PlayerCountLevelDifficultyMultiplier", null, nameof(Hooks.LevelBudgetPost));
             Patch(typeof(GladiatorConsts), nameof(GladiatorConsts.GetEnemyDayDamageScalingMultiplier), null, nameof(Hooks.DayScalingPost));
-            Patch(typeof(GladiatorConsts), nameof(GladiatorConsts.DownedPlayerWaveSpeedUp), null, nameof(Hooks.DownedSpeedUpPost));
             Patch(typeof(GladiatorConsts), "get_CrowdMaxSupportMultiplier", null, nameof(Hooks.CrowdSupportPost));
             Patch(typeof(CrowdManager), nameof(CrowdManager.GetMaxSupportFromEnemy), null, nameof(Hooks.SupportPerHealthPost));
             Patch(typeof(WaveDef), nameof(WaveDef.GenerateWave), nameof(Hooks.WavePre), null);
             Patch(typeof(RunEndPoses), nameof(RunEndPoses.Initialise), null, nameof(Hooks.PodiumPost));
             Patch(typeof(UIGameHUD), nameof(UIGameHUD.InitCrowdMeters), null, nameof(Hooks.CrowdMetersPost));
             Patch(typeof(UIGameResultFinalStats), nameof(UIGameResultFinalStats.Initialise), null, nameof(Hooks.FinalStatsPost));
-            if (_failed > 0 || !Patcher.Apply(Capacity))
+            // The flavour tag goes in before the network format changes; without it the game stays as it is.
+            if (_failed > 0 || !Handshake.Install(_harmony) || !Patcher.Apply(Capacity))
             {
+                Handshake.Off();
                 _harmony.UnpatchSelf();
                 L.LogError("More Players is not active: the game runs with its own four-player limit.");
                 return;
             }
-            L.LogInfo($"More Players {Version}: up to {Capacity} players.");
+            L.LogInfo($"More Players {Version}: up to {Capacity} players, online build flavour {Handshake.Flavour}.");
         }
 
         void Patch(Type type, string method, string prefix, string postfix, int priority = Priority.Normal, string finalizer = null)
@@ -108,6 +108,7 @@ namespace MorePlayers
             {
                 var target = AccessTools.Method(type, method);
                 if (target == null) throw new MissingMethodException(type.Name, method);
+                Detours.Check(target);
                 _harmony.Patch(target,
                     prefix == null ? null : new HarmonyMethod(typeof(Hooks), prefix) { priority = priority },
                     postfix == null ? null : new HarmonyMethod(typeof(Hooks), postfix) { priority = priority },

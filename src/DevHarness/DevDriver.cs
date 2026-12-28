@@ -85,6 +85,7 @@ namespace CbDev
             switch (verb)
             {
                 case "ping": return "pong " + Time.frameCount;
+                case "guards": return Plugin.Guards();
                 case "quit": Application.Quit(); return "quitting";
                 case "shot": ScreenCapture.CaptureScreenshot(arg); return arg;
                 case "timescale": Time.timeScale = float.Parse(arg, System.Globalization.CultureInfo.InvariantCulture); return arg;

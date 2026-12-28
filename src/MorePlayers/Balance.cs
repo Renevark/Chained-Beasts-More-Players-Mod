@@ -11,31 +11,27 @@ namespace MorePlayers
         static float Base(int n) => n == 5 ? Plugin.Base5 : Plugin.Base6;
         static float Factor(int n) => n == 5 ? Plugin.Factor5 : Plugin.Factor6;
 
-        // DifficultyConfig.GetPlayerCountMultiplier (8E5360): four players is playerCount4P * 1.218.
-        internal static void CountFactor(DifficultyConfig config, int playerCount, ref float result)
+        // GetPlayerCountMultiplier (8E5360) cannot take a hook (Detours): above four it gives playerCount1P * 0.99, at four playerCount4P * 1.218.
+        static float CountScale(int n)
         {
-            if (playerCount > Stock) result = config.playerCount4P * Factor(playerCount);
+            var config = GladiatorConsts.DifficultyMultipliers;
+            float stock = config != null ? config.playerCount1P * 0.99f : 0f;
+            return stock > 0f ? config.playerCount4P * Factor(n) / stock : 1f;
         }
 
-        // get_PlayerCountLevelDifficultyMultiplier (9F2200): base table 1.6 / 2.15 / 2.6, else 1.0, times the factor above.
+        // get_PlayerCountLevelDifficultyMultiplier (9F2200): base table 1.6 / 2.15 / 2.6, else 1.0, times the count factor.
         internal static void LevelBudget(ref float result)
         {
             int n = Players;
-            if (n > Stock) result *= Base(n);
+            if (n > Stock) result *= CountScale(n) * Base(n);
         }
 
-        // GetEnemyDayDamageScalingMultiplier (9EFDC0) holds its own copy of the base table for big boss health.
+        // GetEnemyDayDamageScalingMultiplier (9EFDC0): big boss health is a product of the count factor and its own base table.
         internal static void DayScaling(EnemyTier tier, bool health, ref float result)
         {
             if (!health || tier != EnemyTier.BigBoss) return;
             int n = Players;
-            if (n > Stock) result *= Base(n);
-        }
-
-        // DownedPlayerWaveSpeedUp (9EF550): 0.5 at two, 1.0 at three and four, else 0.
-        internal static void DownedSpeedUp(int playerCount, ref float result)
-        {
-            if (playerCount > Stock) result = 1f;
+            if (n > Stock) result *= CountScale(n) * Base(n);
         }
 
         // get_CrowdMaxSupportMultiplier (9F1E00) returns crowdMaxSupport1P above four.

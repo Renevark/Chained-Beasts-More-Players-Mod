@@ -189,9 +189,10 @@ switch ($Action) {
             Start-Sleep -Milliseconds 150
         }
         if (-not $up) { throw "dev harness did not answer within 150 s (see $BepLog)" }
-        $stats = [bool](Select-String -Path $BepLog -Pattern 'Steam achievements and stats blocked' -Quiet)
-        $redirected = [bool](Select-String -Path $BepLog -Pattern 'save folder redirected' -Quiet)
-        $saves = if ($redirected) { "sandboxed in $sand" } elseif ($Sandbox) { 'blocked (sandbox redirect FAILED)' } elseif ($AllowSave) { 'ALLOWED' } else { 'blocked' }
+        $guards = [string](Send-Cmd 'guards' 10)
+        $stats = $guards -match 'stats=blocked'
+        $redirected = $guards -match 'saves=redirected'
+        $saves = if ($redirected) { "sandboxed in $sand" } elseif ($Sandbox) { 'blocked (sandbox redirect FAILED)' } elseif ($AllowSave) { 'ALLOWED' } elseif ($guards -match 'saves=blocked') { 'blocked' } else { 'NOT BLOCKED - stop and fix before testing' }
         "started pid $procId on $($target.DeviceName) at $x,$y ${Width}x$Height; focus taken back $stolen time(s); saves $saves; Steam stats $(if ($stats) { 'blocked' } else { 'NOT BLOCKED - stop and fix before testing' })"
     }
     'stop' {

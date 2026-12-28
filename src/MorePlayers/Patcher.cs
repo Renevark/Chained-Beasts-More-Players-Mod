@@ -65,7 +65,7 @@ namespace MorePlayers
             foreach (var s in Sites)
             {
                 if (s.Kind == 'X') { for (int i = 0; i < s.Raw.Length; i++) image[s.Rva + i] = 0x90; continue; }
-                image[s.Rva + s.Imm] = (byte)(s.Kind == 'N' ? capacity : s.Kind == 'M' ? capacity - 1 : capacity * 3);
+                image[s.Rva + s.Imm] = (byte)(s.Kind == 'N' ? capacity : s.Kind == 'M' ? capacity - 1 : s.Kind == 'R' ? capacity - 3 : capacity * 3);
             }
             for (int i = 0; i < Caves.Length; i++)
             {
@@ -92,6 +92,16 @@ namespace MorePlayers
             _applied = true;
             Plugin.L.LogInfo($"{Sites.Length + Caves.Length} code sites set for {capacity} players.");
             return true;
+        }
+
+        // Identifies the game build and the set of sites; part of the online build flavour.
+        internal static uint Digest()
+        {
+            uint h = 2166136261;
+            void Add(uint v) { for (int i = 0; i < 4; i++) { h = (h ^ (byte)(v >> (8 * i))) * 16777619; } }
+            foreach (var s in Sites) { Add(s.Rva); Add(s.Kind); Add((uint)s.Imm); foreach (byte b in s.Raw) Add(b); }
+            foreach (var c in Caves) { Add(c.Rva); Add(c.Taken); foreach (byte b in c.Raw) Add(b); }
+            return h;
         }
 
         static byte* At(byte* image, int i) => image + (i < Sites.Length ? Sites[i].Rva : Caves[i - Sites.Length].Rva);

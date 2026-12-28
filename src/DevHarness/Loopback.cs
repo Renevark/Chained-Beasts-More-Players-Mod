@@ -48,7 +48,7 @@ namespace CbDev
             var nm = net.manager;
             return $"direct type={direct.connectionType} state={direct.connectionState} open={direct.isLobbyOpen} "
                  + $"host={nm.IsHost} server={nm.IsServer} client={nm.IsConnectedClient} local={nm.LocalClientId} "
-                 + $"clients={direct.connectedClients?.Count}";
+                 + $"clients={direct.connectedClients?.Count} flavour={direct.localPayload.buildFlavour}";
         }
 
         // <CreateOnlineLobby>d__23 (A448B0) without UGSAuth and the Relay allocation.

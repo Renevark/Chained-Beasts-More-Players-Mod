@@ -10,14 +10,15 @@ STC = `SteamTransportController`, USTC = `UnitySteamTransportController`, UTC = 
   payload; the host refuses any payload whose flavour differs from its own with the stock "version mismatch" message.
   The stock flavour is the constant `Full`, so 12 bytes are free for a mod tag.
 - Three gates stop a fifth online client: the Steam lobby size, the approval count check, and (cross-play only) the
-  Relay allocation. All are literals in places the patch table can reach.
+  Relay allocation. The approval and Relay literals are in the patch table; the Steam lobby size is a hook (5.2).
 - Nothing else on the wire is fixed at four. The largest six-player message is about 18 KB against a 64 KiB limit.
 - Each machine generates the day's level for itself from the shared seed. Every mod value that enters generation must
   be identical on all machines, so the mod version and the four `[Balance]` values belong in the handshake.
 - The mod has no save guard. A six-player checkpoint or history entry in the real save breaks the unmodded game. This
   must exist before any session outside the dev instance, online or local.
 - A plain direct-IP transport exists in the binary (UTC, port 7777). The dev rig uses it for a real host and client
-  pair on this machine without a second Steam account (section 5.3); run with the stock game only so far.
+  pair on this machine without a second Steam account (section 5.3). The tag and the limits are built and were run
+  there with up to six instances, as far as the first room of a run.
 
 ## 2. Join path
 
@@ -165,40 +166,45 @@ reconnect with index 4 or 5, `SyncCheckpointRpc` with six players.
 
 ### 5.1 Handshake tag
 
-- Postfix on `GladiatorConsts.get_BuildFlavour` appends a tag, total at most 16 bytes:
-  `Full` `+` capacity digit, one protocol character, `-`, 8 hex digits of a hash. Example shape: `Full+61-9f3a07c2`.
-- Hash inputs: protocol number (raised on any change to the wire format or to anything in the generation path),
-  `Capacity`, a digest of the applied patch table, the four balance values after clamping, and the More Colors version
-  when that mod is loaded.
-- Result with stock code on both sides:
+Built: `src/MorePlayers/Handshake.cs`.
+
+- Postfix on `GladiatorConsts.get_BuildFlavour` (0x9F1DD0) returns the stock flavour plus a tag, 15 bytes of the
+  16-byte payload field: `Full` `+` capacity digit, one protocol character, `-`, 7 hex digits of a hash, e.g.
+  `Full+6a-ff647fa`.
+- Hash inputs: mod version, protocol character (raised on any change to the wire format or to anything in the
+  generation path), `Capacity`, a digest of the patch table (`Patcher.Digest`), the four `[Balance]` values after
+  clamping, the length of the colour table (4, or More Colors' count: the host hands players five and six an index
+  of 4 or more, and a client with a shorter table reads past its end), and the module version id of the DLL, so two
+  builds with different code never share a tag.
+- The getter feeds all three controllers' `ConnectionApproval`, the payload built at start-up and on every transport
+  rebuild, and the Steam lobby `build` value, so one postfix covers host and client.
+- A prefix on `NetworkManager.StartClient` compares the flavour bytes of `NetworkConfig.ConnectionData` with the tag and
+  rewrites them (with a warning) if a payload built before the hook is still there.
 
 | Host | Client | Outcome |
 | --- | --- | --- |
-| modded | stock | refused at approval step 6, "version mismatch" |
+| modded | stock, or mod turned off | refused at approval step 6, "version mismatch" |
 | stock | modded | refused by the stock host at step 6 |
 | modded | modded, other version or balance values | refused at step 6 |
 | modded | modded, same | accepted |
 
-- The mod logs its own tag and the inputs at start, and the host's log line names both strings, so a mismatch can be
-  diagnosed from two logs.
-- Fail closed. Order at plugin load: install the postfix, call the getter and check the result is the tagged string of
-  at most 16 bytes, only then apply the patch table. If the stock flavour is not `Full`, or the check fails, the mod
-  does not activate at all (the machine stays stock and looks stock).
-- The tag must be in place before `OnApplicationStartup` builds the payload. To verify on the first build: read
-  `localPayload.buildFlavour` back after startup. Fallback if the getter cannot be hooked reliably (it is a short
-  function): write the tagged string into `localPayload`, rebuild `ConnectionData`, and prefix the three
-  `ConnectionApproval` methods.
+- The mod logs its tag and the hash inputs at start (`Online build flavour ... (from ...)`).
+- Fail closed. Order at plugin load: the hooks, then `Handshake.Install` (patches, reads the getter back and checks
+  it returns the tag), only then the patch table. If any of the three fails the mod unpatches itself and the machine
+  stays stock and looks stock.
 - With the mod installed but `Enabled = false`, no tag and no patches: the player can join stock lobbies normally.
 
-### 5.2 Gates to add to `sites.txt`
+### 5.2 Gates
 
-| Site | Instruction | Meaning |
+| Site | Instruction | How |
 | --- | --- | --- |
-| A362D5, A5144F, A54562 | `cmp eax,4` (`83 F8 04`) | approval count, three controllers |
-| A39D7E, A4536B | `lea edx,[r8+4]` | Steam lobby member limit |
-| A4E31D, A4DD2C | `lea r9d,[rcx+4]` | Relay allocation (check `rcx` is zero there before patching) |
+| A362D5, A5144F, A54562 | `cmp eax,4` (`83 F8 04`), approval count of the three controllers | `sites.txt`, kind `N` |
+| A4E31D, A4DD2C | `lea r9d,[rcx+4]`, Relay allocation, `rcx` zeroed two instructions before | `sites.txt`, kind `L` |
+| A39D7E, A4536B | `lea edx,[r8+4]`, Steam lobby member limit | prefix on `SteamMatchmaking.CreateLobby` |
 
-These go in together with the tag, never before it.
+The Steam lobby literal cannot be patched in place: the next instruction derives the lobby type from the same
+register (`lea ecx,[rdx-2]` Public, `lea ecx,[rdx-3]` FriendsOnly). The prefix raises a member limit of four to
+`Capacity` while the tag is on. The gates go in only after the tag is verified.
 
 ### 5.3 Testing without a second Steam account
 
@@ -212,6 +218,10 @@ Built and run: `sh tools/dev/pair.sh` (`src/DevHarness/Loopback.cs`, `cb.ps1 -Id
   ONLINE connection type, `ConnectionApproval`, `ClientConnected`, the client list.
 - Run with the stock game and More Colors: two processes on one Steam account start side by side; the client is
   approved, both lobbies show both players, each readies from its own instance, the run starts on both. No exceptions.
+- Run with More Players on both sides (`MP="on on"`): same result with a six-cell lobby. Mixed pairs (`on off`,
+  `off on`, `on alt`) are each refused with "Failed to connect: version mismatch"; the host's log names both flavours.
+- Six instances (`sh tools/dev/pair.sh 5`): all five clients approved, six names in every lobby, the run starts on
+  all six, six beasts and six bars in the first room, no exceptions. Nothing past the first room has been run.
 - Limits: one player per instance, so six players need six instances (about 3.4 GB each). The Steam lobby, the lobby
   data check, invites and Relay are not exercised; approval and everything after it are.
 

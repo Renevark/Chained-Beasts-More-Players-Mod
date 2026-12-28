@@ -5,7 +5,19 @@
 # ALLNEW <fn> <n4> <n12>   every array allocation of 4 / 12 in one function (counts are asserted)
 # CJ <rva>           `cmp reg, <reg holding 3>; ja rel8` -> compare with Capacity - 1 in a code cave
 # X <rva>            conditional jump to a throw for counts above four -> removed
+# L <rva>            `lea r32, [zeroed reg + 4]` (player count as the displacement) -> Capacity
+# R <rva>            `lea r32, [reg - 3]; cmp r32, 1; ja` (counts three and four) -> compare with Capacity - 3
 # Literals that are not player counts (colours, tattoo slots, state values) are listed in docs/more-players/sites.
+
+[balance: downed speed-up]
+R 9EF561    GladiatorConsts.DownedPlayerWaveSpeedUp
+
+[transport: online join]
+N A362D5    SteamTransportController.ConnectionApproval
+N A5144F    UnitySteamTransportController.ConnectionApproval
+N A54562    UnityTransportController.ConnectionApproval
+L A4E31D    UnitySteamTransportController.StartHostWithRelay allocation
+L A4DD2C    UnityTransportController.StartHostWithRelay allocation
 
 [transport: local join]
 N A3540C    SteamTransportController.AddLocalClient

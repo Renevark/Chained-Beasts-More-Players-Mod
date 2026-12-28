@@ -76,8 +76,15 @@ namespace CbDev
             var save = Type.GetType("PersistentData, Assembly-CSharp")?.GetMethod("Save", BindingFlags.Public | BindingFlags.Static);
             if (save == null) { L.LogWarning("PersistentData.Save not found, saves are NOT blocked"); return; }
             h.Patch(save, prefix: new HarmonyMethod(typeof(Plugin).GetMethod(nameof(SkipSave), BindingFlags.Static | BindingFlags.NonPublic)));
+            _savesBlocked = true;
             L.LogInfo("save writes blocked");
         }
+
+        static bool _savesBlocked, _savesRedirected, _statsBlocked;
+
+        // What cb.ps1 start reports; the BepInEx log is not there for every instance (five log files at most).
+        internal static string Guards() =>
+            $"stats={(_statsBlocked ? "blocked" : "OPEN")} saves={(_savesRedirected ? "redirected" : _savesBlocked ? "blocked" : "OPEN")}";
 
         static bool SkipSave() => false;
 
@@ -95,6 +102,7 @@ namespace CbDev
                 h.Patch(getter, postfix: new HarmonyMethod(typeof(Plugin).GetMethod(nameof(UseSaveDir), BindingFlags.Static | BindingFlags.NonPublic)));
                 string now = (string)getter.Invoke(null, null);
                 if (!string.Equals(now, _saveDir, StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("the game still reports " + now);
+                _savesRedirected = true;
                 L.LogInfo("save folder redirected to " + _saveDir);
                 return true;
             }
@@ -120,6 +128,7 @@ namespace CbDev
             var writers = new[] { "SetAchievement", "ClearAchievement", "SetStat", "StoreStats", "IndicateAchievementProgress", "ResetAllStats" };
             foreach (var m in Type.GetType("Steamworks.SteamUserStats, com.rlabrecque.steamworks.net")?.GetMethods(any) ?? Array.Empty<MethodInfo>())
                 if (Array.IndexOf(writers, m.Name) >= 0 && m.ReturnType == typeof(bool)) n += Try(h, m, skipTrue);
+            _statsBlocked = n >= 8;
             if (n < 8) L.LogError($"only {n} Steam stats writer(s) blocked; achievements may NOT be safe");
             else L.LogInfo($"Steam achievements and stats blocked ({n} methods)");
         }

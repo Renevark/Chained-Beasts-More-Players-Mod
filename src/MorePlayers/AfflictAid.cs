@@ -8,6 +8,40 @@ namespace MorePlayers
     // "call MorePlayers.AfflictAid.Modes x" lists every injury's offer flags.
     internal static class AfflictAid
     {
+        // "Mult c <count>" and "Mult d <count>": the game's count factor and downed speed-up for one player count.
+        internal static string Mult(string arg)
+        {
+            var p = arg.Split(' ');
+            int n = int.Parse(p[1]);
+            if (p[0] == "d") return "downed " + n + " = " + GladiatorConsts.DownedPlayerWaveSpeedUp(n);
+            var config = GladiatorConsts.DifficultyMultipliers;
+            return config == null ? "no config" : "count " + n + " = " + config.GetPlayerCountMultiplier(n);
+        }
+
+        // "Safe <Type> <method>": whether a hook can go on that game method.
+        internal static string Safe(string arg)
+        {
+            var p = arg.Split(' ');
+            var method = HarmonyLib.AccessTools.Method(HarmonyLib.AccessTools.TypeByName(p[0]), p[1]);
+            return method == null ? "no such method" : Detours.Unsafe(method) ?? "safe";
+        }
+
+        // "Peek <rva> <bytes>": live code bytes, to see what a detour replaced.
+        internal static string Peek(string arg)
+        {
+            var p = arg.Split(' ');
+            long rva = Convert.ToInt64(p[0], 16);
+            int n = int.Parse(p[1]);
+            foreach (System.Diagnostics.ProcessModule m in System.Diagnostics.Process.GetCurrentProcess().Modules)
+            {
+                if (!string.Equals(m.ModuleName, "GameAssembly.dll", StringComparison.OrdinalIgnoreCase)) continue;
+                var sb = new StringBuilder();
+                for (int i = 0; i < n; i++) sb.Append(System.Runtime.InteropServices.Marshal.ReadByte(m.BaseAddress, (int)rva + i).ToString("X2")).Append(' ');
+                return sb.ToString();
+            }
+            return "no GameAssembly";
+        }
+
         internal static string Give(string arg)
         {
             var run = UnityEngine.Object.FindObjectOfType<RunDataManager>();
