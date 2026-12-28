@@ -118,7 +118,7 @@ namespace MoreColors
             for (int i = 0; i < Palette.Vanilla; i++) r[i] = a[i];
             for (int i = Palette.Vanilla; i < Palette.Count; i++)
             {
-                var c = exact ? Palette.Of(i) : Recolor.Map(a[0], Palette.Of(i));
+                var c = exact ? Palette.Ui(i) : Recolor.Map(a[0], Palette.Ui(i));
                 c.a = a[0].a;
                 r[i] = c;
             }

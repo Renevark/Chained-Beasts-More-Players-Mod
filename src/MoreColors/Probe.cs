@@ -106,6 +106,45 @@ namespace MoreColors
         }
 
         // Opt "<method>": a parameterless method of the game's own debug options (SROptions)
+        // Bar <player> [fill <n> | hold | Left | Right | Up | Down]: the bottom bar page of a player in a run.
+        // hold: Update sets isActive from the input each frame; without clientNavigation it leaves the flag alone.
+        static string Bar(string arg)
+        {
+            var p = (arg ?? "").Split(' ');
+            int player = int.Parse(p[0]);
+            UIPlayerInfoPage page = null;
+            foreach (var bar in Object.FindObjectsOfType<UIPlayerInfoBar>())
+                if (bar.isActiveAndEnabled && (page = bar.GetPlayerInfoPage(player)) != null) break;
+            if (page == null) return "no page for player " + player;
+            if (p.Length > 2 && p[1] == "fill")
+            {
+                var data = page.playerData;
+                int n = int.Parse(p[2]), added = 0;
+                foreach (InjuryType t in System.Enum.GetValues(typeof(InjuryType)))
+                {
+                    if (added >= n) break;
+                    string name = t.ToString();
+                    if ((int)t <= (int)InjuryType.None || name.StartsWith("EmptySlot") || name.StartsWith("Random") || data.HasInjuryInData(t) > 0) continue;
+                    data.AddInjury(t, 1); added++;
+                }
+                added = 0;
+                foreach (SkillType t in System.Enum.GetValues(typeof(SkillType)))
+                {
+                    if (added >= n) break;
+                    string name = t.ToString();
+                    if (t == SkillType.None || name.StartsWith("Beast_") || name.StartsWith("EmptySlot") || data.HasSkill(t) > 0) continue;
+                    data.AddSkill(t, 1); added++;
+                }
+                page.Rebuild();
+                page.Refresh();
+            }
+            else if (p.Length > 1 && p[1] == "hold") { page.clientNavigation = null; page.SetActive(true); }
+            else if (p.Length > 1) page.HandleNavigation(page.ClientID, (eNavigation)System.Enum.Parse(typeof(eNavigation), p[1]));
+            return $"active={page.isActive} list={page.activeListType} tattoo={page.tattooFocusIndex} slots={page.injurySlots.Length} select={page.selectIndex} window={page.visualIndexBegin}..{page.visualIndexEnd} "
+                 + $"injuries={page.playerData.GetInjuriesSorted(true).Count} skills={page.playerData.GetSkillsSorted().Count} "
+                 + $"left={page.injuryOverflowLeft}/{page.skillOverflowLeft} right={page.injuryOverflowRight}/{page.skillOverflowRight}";
+        }
+
         static string Opt(string method)
         {
             var o = SROptions.Current;
@@ -194,12 +233,65 @@ namespace MoreColors
             return State();
         }
 
+        // Menu "<Type> <method> [args]": calls a method of a loaded screen object; a ClientIdentifier argument is given as a player index.
+        static string Menu(string arg)
+        {
+            var p = (arg ?? "").Split(' ');
+            if (p.Length < 2) return "usage: Menu <Type> <method> [args]";
+            var type = typeof(GameServerLobby).Assembly.GetType(p[0]);
+            if (type == null) return "no type " + p[0];
+            var found = Object.FindObjectOfType(Il2CppInterop.Runtime.Il2CppType.From(type));
+            if (found == null) return "no " + p[0] + " loaded";
+            var target = System.Activator.CreateInstance(type, found.Pointer);
+            foreach (var m in type.GetMethods())
+            {
+                var ps = m.GetParameters();
+                if (m.Name != p[1] || ps.Length != p.Length - 2) continue;
+                var args = new object[ps.Length];
+                for (int i = 0; i < ps.Length; i++)
+                {
+                    var t = ps[i].ParameterType;
+                    args[i] = t == typeof(ClientIdentifier) ? Client(int.Parse(p[i + 2]))
+                        : t.IsEnum ? System.Enum.Parse(t, p[i + 2])
+                        : System.Convert.ChangeType(p[i + 2], t, System.Globalization.CultureInfo.InvariantCulture);
+                }
+                var r = m.Invoke(target, args);
+                return p[1] + " -> " + (r ?? "ok");
+            }
+            return "no method " + p[1] + " with " + (p.Length - 2) + " arguments";
+        }
+
         static ClientIdentifier Client(int playerIndex)
         {
             var all = ClientIdentifier.clients;
             if (all == null) return null;
             for (int i = 0; i < all.Count; i++) if (all[i] != null && (int)all[i].playerIndex == playerIndex) return all[i];
             return null;
+        }
+
+        // Fake "<player> <colour>": gives another lobby slot a colour, to test swaps without a second player.
+        static string Fake(string arg)
+        {
+            var p = arg.Split(' ');
+            var lobby = Object.FindObjectOfType<GameServerLobby>();
+            if (lobby == null) return "no lobby";
+            var ui = lobby.uiState;
+            int i = int.Parse(p[0]), c = int.Parse(p[1]);
+            ui.colorIndex[i] = c;
+            ui.navColorIndex[i] = c;
+            return State();
+        }
+
+        // Session "<slot> <colour>": the preference the host reads for a local co-op player on the way back to the lobby.
+        static string Session(string arg)
+        {
+            var p = (arg ?? "").Split(' ');
+            var s = PersistentData.sessionData;
+            if (s == null) return "no session data";
+            if (p.Length == 2) s.ColourSelected[int.Parse(p[0])] = int.Parse(p[1]);
+            var sb = new StringBuilder("session colours:");
+            for (int i = 0; i < s.ColourSelected.Length; i++) sb.Append(' ').Append(s.ColourSelected[i]);
+            return sb.Append("\nremembered: ").Append(MoreColors.Lobby.Played()).ToString();
         }
 
         static string State()

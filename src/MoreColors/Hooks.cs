@@ -124,8 +124,27 @@ namespace MoreColors
 
         internal static void AssignColourPre(ref int colorIndexPreference)
         {
-            try { colorIndexPreference = Lobby.Preference(colorIndexPreference); }
+            try { colorIndexPreference = Lobby.Connected(colorIndexPreference); }
             catch (Exception e) { Fail(nameof(AssignColourPre), e); }
+        }
+
+        // AssignPlayerColor is only called from OnClientConnected (6F19E0), which knows the client.
+        internal static void ConnectedPre(ClientIdentifier clientID) => Lobby.Connecting = clientID;
+
+        internal static void ConnectedPost() => Lobby.Connecting = null;
+
+        internal static void CommitPost(GameServerLobby __instance)
+        {
+            try { Lobby.Remember(__instance); }
+            catch (Exception e) { Fail(nameof(CommitPost), e); }
+        }
+
+        // OnClientConnectedDataRpc reaches the host once per new connection.
+        internal static void NewClientDataPre(NetworkSession __instance, ClientIdentifier clientID, NetworkSession.ClientData data)
+        {
+            try { if (__instance.IsServer && !Lobby.InRun) Lobby.Forget(clientID); }
+            catch (Exception e) { Fail(nameof(NewClientDataPre), e); }
+            ClientDataPre(__instance, data);
         }
 
         // A client does not send an extra index as its colour preference: the host may not have the mod.

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Il2CppInterop.Runtime;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using Unity.Netcode;
@@ -66,6 +67,67 @@ namespace MoreColors
 
         internal static int Preference(int colourIndex) => colourIndex >= 0 && colourIndex < Limit ? colourIndex : 0;
 
+        // A remote client reports its colour preference as index % 4 (Hooks.ClientDataPre), so on the way back from a run
+        // the host would hand out the stock stand-in. The host keeps the extra colour each client started the run with.
+        static readonly Dictionary<(ulong, ulong), int> _played = new Dictionary<(ulong, ulong), int>();
+        internal static ClientIdentifier Connecting;
+
+        static (ulong, ulong) Key(ClientIdentifier c) => (c.networkID, c.localID);
+
+        internal static string Played() => string.Join(", ", _played.Select(e => $"{e.Key.Item1}/{e.Key.Item2}={e.Value}"));
+
+        // CommitClientPreferences (6E2E90) runs on every machine when the run starts.
+        internal static void Remember(GameServerLobby lobby)
+        {
+            if (!lobby.IsServer) return;
+            var ui = lobby.uiState;
+            var all = ClientIdentifier.clients;
+            if (ui == null || all == null) return;
+            var connected = ui.connected;
+            var colour = ui.colorIndex;
+            if (connected == null || colour == null) return;
+            for (int i = 0; i < all.Count; i++)
+            {
+                var c = all[i];
+                if (c == null || c.playerIndex >= (ulong)connected.Length || c.playerIndex >= (ulong)colour.Length) continue;
+                int slot = (int)c.playerIndex;
+                if (!connected[slot]) continue;
+                if (Palette.IsExtra(colour[slot])) _played[Key(c)] = colour[slot]; else _played.Remove(Key(c));
+            }
+        }
+
+        // A new connection may reuse a network id from an earlier session.
+        internal static void Forget(ClientIdentifier client)
+        {
+            if (client != null) _played.Remove(Key(client));
+        }
+
+        // The preference for the client now connecting; an extra colour only while the colour table holds it.
+        internal static int Connected(int preference)
+        {
+            var client = Connecting;
+            Connecting = null;
+            int was = Restore(client, preference);
+            return Preference(was >= 0 && was < Limit ? was : preference);
+        }
+
+        // A reconnect during a run keeps its entry; any other new connection may reuse a network id.
+        internal static bool InRun
+        {
+            get
+            {
+                var root = UnityEngine.Object.FindObjectOfType<NetworkSceneRoot>();
+                return root != null && root.TryCast<GameServerLobby>() == null;
+            }
+        }
+
+        internal static int Restore(ClientIdentifier client, int preference)
+        {
+            if (client == null || preference < 0 || preference >= Palette.Vanilla) return preference;
+            return _played.TryGetValue(Key(client), out int was) && Palette.IsExtra(was) && was % Palette.Vanilla == preference
+                ? was : preference;
+        }
+
         // HandleNavigationRpc clamps the colour cursor to 0-3 on one row; this moves it over the whole grid.
         internal static bool Navigate(GameServerLobby lobby, ClientIdentifier clientID, int navigation)
         {
@@ -121,7 +183,7 @@ namespace MoreColors
                     var button = go.GetComponent<UIGameServerLobbyColour>();
                     if (button == null) throw new InvalidOperationException("the colour button has no UIGameServerLobbyColour");
                     var image = button.colourImage;
-                    if (image != null) image.sprite = Bank.Sprite(image.sprite, i);
+                    if (image != null) image.sprite = Bank.Sprite(image.sprite, i, true);
                     grown[i] = button;
                 }
                 page.colourOptions = grown;

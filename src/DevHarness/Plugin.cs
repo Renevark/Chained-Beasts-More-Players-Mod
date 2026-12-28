@@ -31,6 +31,7 @@ namespace CbDev
             }
 
             Application.runInBackground = true;
+            NoCrashReports();
             try { AudioListener.volume = 0f; } catch (Exception e) { L.LogWarning("early mute failed: " + e.Message); }
             var harmony = new Harmony(Guid);
             PatchScreen(harmony);
@@ -45,6 +46,17 @@ namespace CbDev
             go.hideFlags = HideFlags.HideAndDontSave;
             go.AddComponent<DevDriver>();
             L.LogInfo($"dev harness active, window {(HasWindowRect ? $"{WinX},{WinY} {WinW}x{WinH}" : "unplaced")}");
+        }
+
+        // Exceptions from a test run must not reach the developer's crash report service.
+        static void NoCrashReports()
+        {
+            try
+            {
+                UnityEngine.CrashReportHandler.CrashReportHandler.enableCaptureExceptions = false;
+                L.LogInfo("crash report capture " + (UnityEngine.CrashReportHandler.CrashReportHandler.enableCaptureExceptions ? "STILL ON" : "off"));
+            }
+            catch (Exception e) { L.LogWarning("crash report capture not turned off: " + e.Message); }
         }
 
         static void PatchScreen(Harmony h)

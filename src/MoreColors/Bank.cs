@@ -13,7 +13,7 @@ namespace MoreColors
         static readonly Dictionary<(int, int), Material> _mats = new Dictionary<(int, int), Material>();
         static readonly Dictionary<int, int> _pending = new Dictionary<int, int>();
         static readonly Dictionary<(int, int), Texture2D> _texs = new Dictionary<(int, int), Texture2D>();
-        static readonly Dictionary<(int, int), Sprite> _sprites = new Dictionary<(int, int), Sprite>();
+        static readonly Dictionary<(int, int, bool), Sprite> _sprites = new Dictionary<(int, int, bool), Sprite>();
         static readonly Queue<Action> _later = new Queue<Action>();
         // Only colour maps are recoloured; noise, displacement and other data textures stay shared.
         static readonly string[] ColourProps = { "BaseMap", "MainTex", "ShadowTexture", "ClothesTexture", "ClothesShadowTexture" };
@@ -121,10 +121,10 @@ namespace MoreColors
         }
 
         // The copy keeps the source sprite's full rect, pivot and border so it lays out identically.
-        internal static Sprite Sprite(Sprite src, int colour)
+        internal static Sprite Sprite(Sprite src, int colour, bool body = false)
         {
             if (src == null) return null;
-            var key = (src.GetInstanceID(), colour);
+            var key = (src.GetInstanceID(), colour, body);
             if (_sprites.TryGetValue(key, out var s) && s != null) return s;
             try
             {
@@ -136,7 +136,7 @@ namespace MoreColors
                 int w = Mathf.RoundToInt(full.width), h = Mathf.RoundToInt(full.height);
                 var region = new RectInt(Mathf.RoundToInt(tr.x), Mathf.RoundToInt(tr.y), Mathf.RoundToInt(tr.width), Mathf.RoundToInt(tr.height));
                 var tex = Recolor.ReadableCopy(src.texture, region, false, w, h, Mathf.RoundToInt(off.x), Mathf.RoundToInt(off.y));
-                Recolor.Apply(tex, Palette.Of(colour));
+                Recolor.Apply(tex, body ? Palette.Of(colour) : Palette.Ui(colour));
                 tex.Apply(false, true);
                 tex.name = src.name + " +" + Palette.NameOf(colour);
                 tex.hideFlags = HideFlags.HideAndDontSave;
