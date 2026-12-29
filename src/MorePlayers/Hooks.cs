@@ -56,6 +56,8 @@ namespace MorePlayers
             catch (Exception e) { Fail(nameof(HubSpawnPre), e); }
             try { Chains.ExtendAll(); }
             catch (Exception e) { Fail(nameof(HubSpawnPre), e); }
+            try { Racks.Fit(); }
+            catch (Exception e) { Fail(nameof(HubSpawnPre), e); }
         }
 
         internal static void PlayerSpawnPre()
@@ -170,6 +172,8 @@ namespace MorePlayers
         {
             try { Hud.GrowHubUi(__instance); }
             catch (Exception e) { Fail(nameof(HubUiPre), e); }
+            try { Racks.GrowTooltips(__instance); }
+            catch (Exception e) { Fail(nameof(HubUiPre), e); }
         }
 
         internal static void GlyphOutlinePre(UIInputActionGlyph __instance, ref int outline)
@@ -225,6 +229,24 @@ namespace MorePlayers
         {
             try { Screens.MissionUi(__instance); }
             catch (Exception e) { Fail(nameof(MissionUiPre), e); }
+        }
+
+        internal static void OwnerUiPre(UILobbyEvilOwner __instance)
+        {
+            try { Screens.OwnerUi(__instance); }
+            catch (Exception e) { Fail(nameof(OwnerUiPre), e); }
+        }
+
+        internal static void OwnerOptionsPost(Il2CppSystem.Collections.Generic.List<EvilOwner.Option> __result, int clientCount)
+        {
+            try { Screens.OwnerOptions(__result, clientCount); }
+            catch (Exception e) { Fail(nameof(OwnerOptionsPost), e); }
+        }
+
+        internal static void OwnerPagePre(UILobbyEvilOwnerPage __instance)
+        {
+            try { Screens.OwnerPage(__instance); }
+            catch (Exception e) { Fail(nameof(OwnerPagePre), e); }
         }
 
         internal static void ShopUiPre(UILobbyShop __instance)
@@ -348,12 +370,19 @@ namespace MorePlayers
             catch (Exception e) { Fail(nameof(WavePre), e); }
         }
 
-        // Four weapon racks and four rack types exist; the count is max(2, players) with no upper bound.
         internal static void DayOptionsPost(RunDataManager __instance)
         {
-            try { if (__instance.weaponSpawnCount > 4) __instance.weaponSpawnCount = 4; }
-            catch (Exception e) { Fail(nameof(DayOptionsPost), e); }
+            try { Racks.Fill(__instance); }
+            catch (Exception e)
+            {
+                Fail(nameof(DayOptionsPost), e);
+                try { if (__instance.weaponSpawnCount > 4) __instance.weaponSpawnCount = 4; } catch (Exception) { }
+            }
         }
+
+        internal static void ScenePlacedPre(UnityEngine.SceneManagement.Scene sceneToFilterBy) { try { Racks.Wake(sceneToFilterBy); } catch (Exception e) { Fail(nameof(ScenePlacedPre), e); } }
+        internal static void RackSpawnPost(GameLevelLobbyExtras __instance) { try { Racks.Loose(__instance); } catch (Exception e) { Fail(nameof(RackSpawnPost), e); } }
+        internal static void RackTooltipsPre(UIGameLevelLobby __instance) { try { Racks.GrowTooltips(__instance); } catch (Exception e) { Fail(nameof(RackTooltipsPre), e); } }
 
         internal static void LobbyUiPre(UIGameServerLobby __instance)
         {

@@ -3,7 +3,7 @@
 # and instances 2.. joined to it (CbDev.Loopback). Commands for a client take -Id <n>. Stop all: sh tools/dev/pair.sh stop
 # MP="<host> <clients>" writes the More Players config before each start: on | off | alt (on, other balance value);
 # stop puts the config back as it was.
-# SIZE="<width> <height>" sets the window size of every instance. START="-Sandbox" adds switches to every cb.ps1 start.
+# SIZE="<width> <height>" sets the window size of every instance. FPS=<n> sets the frame cap (cb.ps1 default 30, 0 = none). START="-Sandbox" adds switches to every cb.ps1 start.
 # A further instance is not started with under 9 GB of memory free (each takes about 3.4 GB).
 cd "$(dirname "$0")/../.." || exit 1
 CFG="/c/Program Files (x86)/Steam/steamapps/common/Chained Beasts/BepInEx/config/chainedbeasts.moreplayers.cfg"
@@ -30,7 +30,7 @@ if [ "$1" = stop ]; then
   exit 0
 fi
 clients=${1:-1}
-set -- $SIZE; size=${2:+-Width $1 -Height $2}
+set -- $SIZE; size=${2:+-Width $1 -Height $2}${FPS:+ -Fps $FPS}
 set -- $MP; mphost=$1; mpclient=$2
 mp "$mphost"
 ps1 "start $size $START" | tail -1; sleep 12

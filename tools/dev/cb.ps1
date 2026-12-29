@@ -1,7 +1,8 @@
 # Dev test instance of Chained Beasts: windowed on a side monitor, never focused, muted, save and Steam achievements untouched.
-#   .\cb.ps1 start [-Monitor 2] [-Sandbox] [-ResetSandbox] [-AllowSave]
+#   .\cb.ps1 start [-Monitor 2] [-Sandbox] [-ResetSandbox] [-AllowSave] [-Fps 30]
 #                                                boot and wait for the dev harness. -Sandbox lets the game load and save
 #                                                a copy of the save in tools\dev\state\sandbox instead of the real one.
+#                                                -Fps caps the frame rate (0 = no cap).
 #   .\cb.ps1 cmd "<verb> <args>"                 ping | scenes | tree <path>|<depth> | call <Type.Method> [arg] | shot <file> | quit
 #   .\cb.ps1 shot [name] [-ShotWidth 0]         screenshot into tools\dev\state\shots (downscaled; 0 = full size)
 #   .\cb.ps1 log [-Tail 40] [-Pattern x]         BepInEx log
@@ -13,6 +14,7 @@ param(
     [int]$Monitor = -1,
     [int]$Width = 1280,
     [int]$Height = 720,
+    [int]$Fps = 30,
     [switch]$AllowSave,
     [switch]$Sandbox,
     [switch]$ResetSandbox,
@@ -161,6 +163,7 @@ switch ($Action) {
         $vars['CB_DEV_LOG'] = $BepLog
         Remove-Item $BepLog -ErrorAction SilentlyContinue
         $vars['CB_DEV_WINDOW'] = "$x,$y,$Width,$Height"
+        $vars['CB_DEV_FPS'] = "$Fps"
         $vars['CB_DEV_NOSAVE'] = if ($AllowSave) { '0' } else { '1' }
         $sand = Join-Path $State "sandbox$Tag"
         if ($Sandbox) {

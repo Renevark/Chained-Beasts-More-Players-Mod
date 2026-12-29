@@ -18,6 +18,32 @@ namespace MorePlayers
             return config == null ? "no config" : "count " + n + " = " + config.GetPlayerCountMultiplier(n);
         }
 
+        // "Racks x": every hub variant's weapon racks and spare racks with their network state.
+        internal static string Racks(string arg)
+        {
+            var sb = new StringBuilder();
+            foreach (var extras in UnityEngine.Object.FindObjectsOfType<GameLevelLobbyExtras>(true))
+            {
+                sb.Append(extras.name).Append(extras.gameObject.activeInHierarchy ? " on" : " off");
+                var racks = extras.weaponRackNetworkObjects;
+                sb.Append(" racks=").Append(racks == null ? 0 : racks.Length).Append(" shieldSpots=").Append(extras.shieldSpawnPositions == null ? 0 : extras.shieldSpawnPositions.Length).Append('\n');
+                foreach (var no in extras.GetComponentsInChildren<Unity.Netcode.NetworkObject>(true))
+                    sb.Append("  ").Append(no.transform.parent.name).Append('/').Append(no.name)
+                      .Append(no.gameObject.activeInHierarchy ? " on" : " off")
+                      .Append(" spawned=").Append(no.IsSpawned).Append(" id=").Append(no.NetworkObjectId)
+                      .Append(" hash=").Append(no.GlobalObjectIdHash).Append('\n');
+            }
+            var any = UnityEngine.Object.FindObjectOfType<GameLevelLobbyExtras>(true);
+            var run = any == null ? null : any.RunDataManager;
+            if (run != null)
+            {
+                sb.Append("count=").Append(run.weaponSpawnCount).Append(" shields=").Append(run.shieldSpawnCount).Append(" types=");
+                var t = run.weaponSpawnTypes;
+                for (int i = 0; t != null && i < t.Length; i++) sb.Append(t[i]).Append(' ');
+            }
+            return sb.ToString();
+        }
+
         // "Safe <Type> <method>": whether a hook can go on that game method.
         internal static string Safe(string arg)
         {

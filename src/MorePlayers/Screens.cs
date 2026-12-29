@@ -132,6 +132,44 @@ namespace MorePlayers
                 if (a[i] != null) a[i].gameObject.SetActive(false);
         }
 
+        // Initialise (98BB10) and Refresh (98C1B0) read playerCursors[player]; Initialise hides entries 0-3 only.
+        internal static void OwnerUi(UILobbyEvilOwner ui)
+        {
+            var cursors = Grow.Array(ui.playerCursors, Cap);
+            if (cursors != null) ui.playerCursors = cursors;
+            Hide(ui.playerCursors);
+        }
+
+        internal static void OwnerPage(UILobbyEvilOwnerPage page)
+        {
+            var anchors = Grow.Array(page.playerInteractionAnchors, Cap);
+            if (anchors != null) page.playerInteractionAnchors = anchors;
+        }
+
+        // GenerateOptions (8E7DF0): tax 50 + 25 per player and injury level players + 1 up to four, else 50 and 2.
+        // Its caller (7F5AA0) then turns a level of four or more into a forced pick at level 3.
+        internal static void OwnerOptions(Il2CppSystem.Collections.Generic.List<EvilOwner.Option> options, int n)
+        {
+            if (options == null || n <= Stock) return;
+            for (int i = 0; i < options.Count; i++)
+            {
+                var option = options[i];
+                if (option == null) continue;
+                if (option.Type == EvilOwnerType.TaxPlayerMoney)
+                {
+                    var tax = option.TryCast<EvilOwner.TaxOption>();
+                    if (tax != null && tax.Amount == 50) tax.Amount = 50 + 25 * n;
+                }
+                else if (option.Type == EvilOwnerType.InjureSinglePlayer)
+                {
+                    var lists = option.TryCast<EvilOwner.InjuryOption>()?.PlayerInjuries;
+                    for (int p = 0; lists != null && p < lists.Length; p++)
+                        for (int k = 0; lists[p] != null && k < lists[p].Count; k++)
+                            if (lists[p][k] != null && lists[p][k].injuryLevel == 2) lists[p][k].injuryLevel = n + 1;
+                }
+            }
+        }
+
         internal static void ShopUi(UILobbyShop ui)
         {
             Grow.List(ui.playerCursors, Cap);

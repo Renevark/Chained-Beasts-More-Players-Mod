@@ -75,6 +75,9 @@ namespace MorePlayers
             Patch(typeof(UIGameLobbyDoctorRpc), nameof(UIGameLobbyDoctorRpc.SetupEnvironment), nameof(Hooks.HealerRoomPre), null);
             Patch(typeof(UILobbyDoctorSelectionPage), nameof(UILobbyDoctorSelectionPage.Initialise), nameof(Hooks.HealerCardPre), null);
             Patch(typeof(UILobbyMissions), nameof(UILobbyMissions.Initialise), nameof(Hooks.MissionUiPre), null);
+            Patch(typeof(UILobbyEvilOwner), nameof(UILobbyEvilOwner.Initialise), nameof(Hooks.OwnerUiPre), null);
+            Patch(typeof(UILobbyEvilOwnerPage), nameof(UILobbyEvilOwnerPage.Initialise), nameof(Hooks.OwnerPagePre), null);
+            Patch(typeof(EvilOwner), nameof(EvilOwner.GenerateOptions), null, nameof(Hooks.OwnerOptionsPost));
             Patch(typeof(UILobbyShop), nameof(UILobbyShop.Initialise), nameof(Hooks.ShopUiPre), null);
             Patch(typeof(UILobbyShop), nameof(UILobbyShop.Build), nameof(Hooks.ShopUiPre), null);
             Patch(typeof(UILobbyShopSelectionPage), nameof(UILobbyShopSelectionPage.Initialise), nameof(Hooks.ShopCardPre), null);
@@ -82,6 +85,10 @@ namespace MorePlayers
             Patch(typeof(UIGameLobbySurgeonRpc), nameof(UIGameLobbySurgeonRpc.SetupEnvironment), null, nameof(Hooks.SurgeonRoomPost));
             Patch(typeof(InjuryGenerator), nameof(InjuryGenerator.GeneratePotions), null, nameof(Hooks.PotionsPost));
             Patch(typeof(RunDataManager), nameof(RunDataManager.GenerateOptionsForTrainingRoom), null, nameof(Hooks.DayOptionsPost));
+            Patch(typeof(Unity.Netcode.NetworkSceneManager), nameof(Unity.Netcode.NetworkSceneManager.PopulateScenePlacedObjects), nameof(Hooks.ScenePlacedPre), null);
+            Patch(typeof(GameLevelLobbyExtras), nameof(GameLevelLobbyExtras.SpawnWeaponRacks), null, nameof(Hooks.RackSpawnPost));
+            Patch(typeof(UIGameLevelLobby), nameof(UIGameLevelLobby.SetupPickupTooltips), nameof(Hooks.RackTooltipsPre), null);
+            Patch(typeof(UIGameLevelLobby), nameof(UIGameLevelLobby.UpdateWeaponTooltips), nameof(Hooks.RackTooltipsPre), null);
             Patch(typeof(SurgeryGenerator), nameof(SurgeryGenerator.GetSurgeries), null, nameof(Hooks.SurgeriesPost));
             Patch(typeof(RunDataManager), nameof(RunDataManager.PerformSurgeryRpc), nameof(Hooks.SurgeryPre), null, finalizer: nameof(Hooks.SurgeryFinal));
             Patch(typeof(StringManager), nameof(StringManager.GetSurgeryDesc), nameof(Hooks.SurgeryDescPre), null, finalizer: nameof(Hooks.SurgeryDescFinal));

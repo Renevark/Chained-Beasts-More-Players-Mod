@@ -38,6 +38,7 @@ namespace CbDev
             try { AudioListener.volume = 0f; } catch (Exception e) { L.LogWarning("early mute failed: " + e.Message); }
             var harmony = new Harmony(Guid);
             PatchScreen(harmony);
+            if (int.TryParse(Environment.GetEnvironmentVariable("CB_DEV_FPS"), out _fps) && _fps > 0) CapFrames(harmony);
             var sandbox = Environment.GetEnvironmentVariable("CB_DEV_SAVEDIR");
             bool sandboxed = !string.IsNullOrEmpty(sandbox);
             if (sandboxed ? !RedirectSaves(harmony, sandbox) : Environment.GetEnvironmentVariable("CB_DEV_NOSAVE") != "0") BlockSaves(harmony);
@@ -83,6 +84,27 @@ namespace CbDev
                 catch (Exception e) { L.LogWarning($"screen patch {m} failed: {e.Message}"); }
             }
         }
+
+        static int _fps;
+
+        // The game's settings turn vSync on, which overrides targetFrameRate.
+        static void CapFrames(Harmony h)
+        {
+            try
+            {
+                h.Patch(typeof(QualitySettings).GetProperty(nameof(QualitySettings.vSyncCount)).GetSetMethod(),
+                    prefix: new HarmonyMethod(typeof(Plugin).GetMethod(nameof(NoVSync), BindingFlags.Static | BindingFlags.NonPublic)));
+                h.Patch(typeof(Application).GetProperty(nameof(Application.targetFrameRate)).GetSetMethod(),
+                    prefix: new HarmonyMethod(typeof(Plugin).GetMethod(nameof(FixedRate), BindingFlags.Static | BindingFlags.NonPublic)));
+                QualitySettings.vSyncCount = 0;
+                Application.targetFrameRate = _fps;
+                L.LogInfo($"frame rate capped at {_fps}");
+            }
+            catch (Exception e) { L.LogWarning("frame cap failed: " + e.Message); }
+        }
+
+        static void NoVSync(ref int value) { value = 0; }
+        static void FixedRate(ref int value) { value = _fps; }
 
         // Test runs must not touch the player's save unless CB_DEV_NOSAVE=0.
         static void BlockSaves(Harmony h)

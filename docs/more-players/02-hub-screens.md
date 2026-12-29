@@ -164,7 +164,14 @@ One mission is offered; each player accepts or rejects. State arrays are per `cl
 | `playerCursors[clientID.playerIndex]` | `Initialise` `:1325-1331`; `Refresh` 98C1B0 `:1829-1878` | PREFAB | IndexOutOfRange | Prefix on `Initialise`: grow to N | CONFIRMED (length PLAUSIBLE) |
 | `playerInteractionAnchors[playerIndex]` (RectTransform[] +0x28) on each option page | `UILobbyEvilOwnerPage.SetSelected` 98B120 `UILobbyEvilOwnerPage.c:789` | UI4 | Range-checked: no throw, the marker of player 5+ is simply not shown | Clone to N in a postfix on the page's `Initialise` (98A840) | CONFIRMED |
 
-`previousSelections` (+0x90) is re-allocated to `clientCount`. The view also uses `UIGroupReady` (see shop).
+`previousSelections` (+0x90) is re-allocated to `clientCount`. The view has no `UIGroupReady`: the call at `UILobbyEvilOwner.c:1867` is
+`UILobbyEvilOwnerPage.GetPlayerInteractionAnchor` (973DA0, folded with `UIGroupReady.GetCursorTarget`).
+
+Built (`Screens.OwnerUi`, `OwnerPage`, `OwnerOptions`): `playerCursors` and each page's `playerInteractionAnchors` grow to six, and the
+two count-dependent values continue the game's own steps in a postfix on `EvilOwner.GenerateOptions` (tax 50 + 25 per player, single
+injury level players + 1). The caller (`RunDataManager.c:7005-7020`) turns a level of four or more into a forced pick at level 3, as
+for three and four players. The offer comes on day 7 from difficulty 5 and also on day 4 from difficulty 9
+(`GladiatorConsts.IsEvilOwnerDay` 9F0B40).
 
 ### 2.11 Group dialogue
 
@@ -293,6 +300,13 @@ Object names in the hierarchy are not in the decompile. Find each object with th
 Behaviour checks once a 5+ session can be started in the dev instance: hub entry log for the three exceptions in section 5 (items 1-3); doctor with N+1 potions; trainer room with the generated layout; surgeon framing; pickup of an extra loose weapon and returning it near the racks (`PickupDistanceToRack`).
 
 ## 5. Risk ranking
+
+Built (`Racks.cs`): `LobbyExtras` and `LobbyExtras_Rome` each hold two switched-off spare racks (`WeaponRack (2) (off)` at x -5.74 and
+`WeaponRack (5) (off)` at x 5.89, z 2.23) with their own in-scene `NetworkObject`. NGO's `PopulateScenePlacedObjects` (308CB90) skips
+inactive objects, so a prefix on it dresses and activates them and grows the position and rack arrays first; they then register and
+spawn as racks 5 and 6 on every peer and the game's own show/despawn loop handles them. A postfix on `GenerateOptionsForTrainingRoom`
+grows `weaponSpawnTypes` to six and picks slots 4 and 5 from the run seed. `LobbyExtras_Senate` has no spares: the count is clamped to
+its four racks and the host drops the extra weapons beside them. `shieldSpawnPositions` gets a third spot and `pickupTooltips` two more.
 
 1. `GeneratePotions` throws for 5+ (CONFIRMED). Every peer, every hub entry; takes shop, weapon and skill generation with it. Fix is small (argument clamp) but the added-potion postfix must be identical on all peers.
 2. `NetworkSceneRoot.clientStates` `int[4]` plus the `min(count, 4)` wait (CONFIRMED). Server exception on each state report from player 5+, and state changes that do not wait for them. Shared with other scenes; needs a body-replacing prefix.
