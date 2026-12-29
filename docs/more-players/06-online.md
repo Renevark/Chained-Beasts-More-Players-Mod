@@ -230,8 +230,11 @@ Built and run: `sh tools/dev/pair.sh` (`src/DevHarness/Loopback.cs`, `cb.ps1 -Id
   equipment tooltip count check (`X 94964D`).
 - Six instances, run started on day ten: final fight (boss health 6.59), all six down, then GAME_LOSE, UNLOCKS and
   GAME_OVER_STATS with every player's step completing from its own machine and six banners on host and clients.
-- Not run online yet: a won run (crowd result, podium) and `CameraFocusOnAlly` on players 5 and 6. Both are covered in
-  local co-op only. `AfflictAid.Give` changes one machine, so for an online check it goes to every instance.
+- Six instances, day ten with god mode and `CameraFocusOnAlly` given to players 5 and 6 on every instance
+  (`AfflictAid.Give` changes one machine): enemy health agrees on host and client during the fight, clients 5 and 6
+  look through an ally's camera while client 2 keeps its own, then the game's run-end win: CROWD_RESULT, UNLOCKS and
+  GAME_OVER_STATS on all six, six banners, and the two statue sets with six active statues on host and client.
+  `AssignEndRunAwards` logs "no available awards" for players without stats, as in local co-op.
 - Limits: one player per instance, so six players need six instances (about 3.4 GB each). The Steam lobby, the lobby
   data check, invites and Relay are not exercised; approval and everything after it are.
 
