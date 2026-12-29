@@ -65,7 +65,7 @@ namespace MorePlayers
         internal static void Off() => _on = false;
 
         // The host hands out colour indices up to its own table length (Lobby.AssignColour); a client with a shorter table reads past it.
-        static int Colours()
+        internal static int Colours()
         {
             if (!BepInEx.Unity.IL2CPP.IL2CPPChainloader.Instance.Plugins.ContainsKey(Plugin.MoreColors)) return StockColours;
             return (int)AccessTools.Property(AccessTools.TypeByName("MoreColors.Palette"), "Count").GetValue(null);

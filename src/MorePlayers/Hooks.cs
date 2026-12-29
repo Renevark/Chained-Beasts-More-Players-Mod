@@ -12,6 +12,28 @@ namespace MorePlayers
             catch (Exception e) { Fail(nameof(AssignColourPre), e); return true; }
         }
 
+        // MoreColors rewrites colour indices in the same text at normal priority; the side file keeps the real ones.
+        internal static bool SaveWritePre(string fileName, ref Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<byte> data, ref Il2CppSystem.Threading.Tasks.Task __result)
+        {
+            bool write;
+            try { write = SaveGuard.OnWrite(fileName, ref data); }
+            catch (Exception e) { Fail(nameof(SaveWritePre), e); write = false; }
+            if (!write) __result = Il2CppSystem.Threading.Tasks.Task.CompletedTask;
+            return write;
+        }
+
+        internal static void SaveLoadedPre()
+        {
+            try { SaveGuard.Loaded(); }
+            catch (Exception e) { Fail(nameof(SaveLoadedPre), e); }
+        }
+
+        internal static void HistoryPagePre(UICodexHistoryPage __instance, PersistentData.CodexHistory codex)
+        {
+            try { SaveGuard.GrowIcons(__instance, codex); }
+            catch (Exception e) { Fail(nameof(HistoryPagePre), e); }
+        }
+
         internal static void LobbySpawnPre(GameServerLobby __instance)
         {
             try { Hub.GrowSession(); }

@@ -214,6 +214,8 @@ What the mod has to do (same place MoreColors uses: the `PlatformFileUtility.Wri
 - A side file next to the save survives unmodded sessions; an extra JSON key inside `SaveData` is dropped the first time
   the unmodded game saves. Whether Steam auto-cloud syncs a side file is an open question.
 - Colour indices above 3 inside checkpoints and history are already handled by MoreColors.
+- Built as `src/MorePlayers/SaveGuard.cs` (side file `SaveData.moreplayers`; the load side is a prefix, so the data
+  is back before the game walks the checkpoints).
 
 ## 4. Open questions (need the live game or a second Steam account)
 

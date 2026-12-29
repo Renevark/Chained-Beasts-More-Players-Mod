@@ -121,6 +121,9 @@ namespace MorePlayers
             if ((uint)outline > 3 && source > (int)UIInputActionGlyph.eInputSource.GLOBAL) outline = source % 4;
         }
 
+        // Share of the bar's width the pages take; the rest keeps the first page's button prompt on screen.
+        const float BarWidth = 0.97f;
+
         // UIPlayerInfoBar.Start builds one page per client under pageLayout; four stock pages fill the width.
         internal static void FitInfoBar(UIPlayerInfoBar bar)
         {
@@ -130,10 +133,10 @@ namespace MorePlayers
             var rt = layout.transform.TryCast<RectTransform>();
             if (rt == null) return;
             int n = pages.Count;
-            float kept = 1f;
-            for (int i = 0; i < n; i++) kept = Mathf.Min(kept, NarrowPage(pages[i], Plugin.BarSlots));
+            for (int i = 0; i < n; i++) NarrowPage(pages[i], Plugin.BarSlots);
             LayoutRebuilder.ForceRebuildLayoutImmediate(rt);
-            float k = Mathf.Min(1f, 4f / (n * kept));
+            float all = Span(rt, n), room = rt.rect.width * BarWidth;
+            float k = all > 0f && room > 0f ? Mathf.Min(1f, room / all) : 4f / n;
             float left = float.MaxValue, right = float.MinValue;
             for (int i = 0; i < rt.childCount; i++)
             {
@@ -145,8 +148,26 @@ namespace MorePlayers
             }
             float centre = left < right ? (left + right) * 0.5f : rt.rect.center.x;
             // Scaling is about the pivot: the pages stay centred on the bar and on its bottom edge.
-            rt.anchoredPosition += new Vector2(rt.rect.center.x - k * centre, -(1f - k) * rt.rect.height * rt.pivot.y);
-            rt.localScale = new Vector3(rt.localScale.x * k, rt.localScale.y * k, rt.localScale.z);
+            float tall = Mathf.Min(1f, k * Plugin.BarStretch);
+            rt.anchoredPosition += new Vector2(rt.rect.center.x - k * centre, -(1f - tall) * rt.rect.height * rt.pivot.y);
+            rt.localScale = new Vector3(rt.localScale.x * k, rt.localScale.y * tall, rt.localScale.z);
+        }
+
+        // Width of the bar's pages as laid out, gaps included.
+        static float Span(RectTransform layout, int pages)
+        {
+            float left = float.MaxValue, right = float.MinValue;
+            int seen = 0;
+            for (int i = 0; i < layout.childCount && seen < pages; i++)
+            {
+                var page = layout.GetChild(i).TryCast<RectTransform>();
+                if (page == null || !page.gameObject.activeSelf) continue;
+                float x = page.localPosition.x - page.pivot.x * page.rect.width;
+                left = Mathf.Min(left, x);
+                right = Mathf.Max(right, x + page.rect.width);
+                seen++;
+            }
+            return seen == pages ? right - left : 0f;
         }
 
         // The slot window of a page is injurySlots.Length (Initialise 9D6940, HandleNavigation 9D6140).

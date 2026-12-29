@@ -244,8 +244,8 @@ Built and run: `sh tools/dev/pair.sh` (`src/DevHarness/Loopback.cs`, `cb.ps1 -Id
   `playerCount` 6. The unmodded lobby of that mode then throws on entry (01, section 2.6). C
 - `SaveHistoryCodexRpc` adds a history entry on the machine that executes it; with six beasts the unmodded history
   page throws. Whether every client executes it is P.
-- The guard described in 01, section 3.4 (stock field empty or cut to four, full data in a side file) is not built.
-  Until it is, More Players must only run in the dev instance, where save writes are blocked.
+- The guard described in 01, section 3.4 is built (`SaveGuard.cs`, side file `SaveData.moreplayers`) and checked in
+  the sandbox with local co-op runs. A save made during an online session has not been checked.
 - Achievements and Steam stats are written per machine during a real session, as in any real run.
 - A run outside the harness uploads exceptions to the game's crash report service, tagged `modded`.
 

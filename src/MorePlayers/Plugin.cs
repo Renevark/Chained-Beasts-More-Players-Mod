@@ -17,6 +17,7 @@ namespace MorePlayers
 
         internal static ManualLogSource L;
         internal static int BarSlots = 5;
+        internal static float BarStretch = 1.25f;
         internal static float Base5 = 3f, Base6 = 3.35f, Factor5 = 1.27f, Factor6 = 1.31f;
         Harmony _harmony;
         int _failed;
@@ -28,6 +29,7 @@ namespace MorePlayers
                 "Raise the player limit to " + Capacity + ". Online, every player needs the same More Players file, the same [Balance] values and the same number of More Colors colours; other games are refused as a version mismatch, in both directions. Turn this off to play with the unmodded game.");
             if (!enabled.Value) { L.LogInfo("More Players is off (General/Enabled)."); return; }
             BarSlots = Config.Bind("Layout", "PlayerBarSlots", 5, "Slots per row of a page in the bottom player bar above four players; the rest scroll. 7 shows all (smallest), 4 gives the largest icons.").Value;
+            BarStretch = UnityEngine.Mathf.Clamp(Config.Bind("Layout", "PlayerBarStretch", 1.25f, "Extra height of the bottom player bar above four players, as a factor on its scale (1 keeps the icons square, 1.25 is a quarter taller).").Value, 1f, 1.6f);
             Base5 = UnityEngine.Mathf.Clamp(Config.Bind("Balance", "EnemyBudgetFive", 3f, "Enemy budget and big boss health base for five players. The game's own values: 1.6 for two players, 2.15 for three, 2.6 for four.").Value, 0.5f, 20f);
             Base6 = UnityEngine.Mathf.Clamp(Config.Bind("Balance", "EnemyBudgetSix", 3.35f, "The same for six players.").Value, 0.5f, 20f);
             Factor5 = UnityEngine.Mathf.Clamp(Config.Bind("Balance", "DifficultyFactorFive", 1.27f, "Second factor on the same two values for five players. The game's own: 1.08, 1.1536, 1.218 for two, three, four.").Value, 0.5f, 20f);
@@ -91,6 +93,9 @@ namespace MorePlayers
             Patch(typeof(RunEndPoses), nameof(RunEndPoses.Initialise), null, nameof(Hooks.PodiumPost));
             Patch(typeof(UIGameHUD), nameof(UIGameHUD.InitCrowdMeters), null, nameof(Hooks.CrowdMetersPost));
             Patch(typeof(UIGameResultFinalStats), nameof(UIGameResultFinalStats.Initialise), null, nameof(Hooks.FinalStatsPost));
+            Patch(typeof(PlatformFileUtility), nameof(PlatformFileUtility.WriteFileSafely), nameof(Hooks.SaveWritePre), null, Priority.First);
+            Patch(typeof(PersistentData), nameof(PersistentData.MoveCheckpointsToCurrentLayout), nameof(Hooks.SaveLoadedPre), null);
+            Patch(typeof(UICodexHistoryPage), nameof(UICodexHistoryPage.Initialise), nameof(Hooks.HistoryPagePre), null);
             // The flavour tag goes in before the network format changes; without it the game stays as it is.
             if (_failed > 0 || !Handshake.Install(_harmony) || !Patcher.Apply(Capacity))
             {

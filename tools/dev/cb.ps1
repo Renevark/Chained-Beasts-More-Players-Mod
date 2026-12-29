@@ -33,7 +33,7 @@ $RunFile = Join-Path $State "run$Tag.json"
 # The harness copies every BepInEx log line here (CB_DEV_LOG); BepInEx itself keeps five files named by start order.
 $BepLog = Join-Path $State "bep$Tag.log"
 $SaveDir = Join-Path $env:USERPROFILE 'AppData\LocalLow\Featherweight Games\ChainedBeasts'
-$SaveFiles = 'SaveData', 'SaveDataPrivate', 'Settings', 'bindings.json'
+$SaveFiles = 'SaveData', 'SaveData.moreplayers', 'SaveDataPrivate', 'Settings', 'bindings.json'
 $RegKey = 'HKCU:\Software\Featherweight Games\ChainedBeasts'
 New-Item -ItemType Directory -Force $State | Out-Null
 
@@ -102,8 +102,11 @@ function Restore-State($run) {
     $changed = @()
     foreach ($f in $SaveFiles) {
         $src = Join-Path $run.backup $f
-        if (-not (Test-Path $src)) { continue }
         $live = Join-Path $SaveDir $f
+        if (-not (Test-Path $src)) {
+            if (Test-Path $live) { $changed += "$f (new)"; Move-Item $live (Join-Path $run.backup "$f.new") -Force }
+            continue
+        }
         if (-not (Test-Path $live) -or (Get-FileHash $live).Hash -ne (Get-FileHash $src).Hash) { $changed += $f; Copy-Item $src $live -Force }
     }
     if ($changed) { "REAL SAVE CHANGED during the run ($($changed -join ', ')); put back from the backup" } else { 'real save untouched' }
