@@ -70,7 +70,7 @@ namespace CbDev
             readonly System.IO.StreamWriter _out;
             internal FileLog(string path) { _out = new System.IO.StreamWriter(path, false) { AutoFlush = true }; }
             public BepInEx.Logging.LogLevel LogLevelFilter => BepInEx.Logging.LogLevel.All;
-            public void LogEvent(object sender, BepInEx.Logging.LogEventArgs e) { lock (_out) _out.WriteLine(e.ToString()); }
+            public void LogEvent(object sender, BepInEx.Logging.LogEventArgs e) { lock (_out) _out.WriteLine(Stamp ? $"{SinceStart(),6} {e}" : e.ToString()); }
             public void Dispose() => _out.Dispose();
         }
 
@@ -84,6 +84,11 @@ namespace CbDev
                 catch (Exception e) { L.LogWarning($"screen patch {m} failed: {e.Message}"); }
             }
         }
+
+        // CB_DEV_STAMP=1: every line of the log copy starts with the milliseconds since the process started.
+        internal static readonly bool Stamp = Environment.GetEnvironmentVariable("CB_DEV_STAMP") == "1";
+        static readonly DateTime Started = System.Diagnostics.Process.GetCurrentProcess().StartTime;
+        internal static long SinceStart() => (long)(DateTime.Now - Started).TotalMilliseconds;
 
         static int _fps;
 

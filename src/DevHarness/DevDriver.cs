@@ -32,6 +32,18 @@ namespace CbDev
             foreach (var f in Directory.GetFiles(_dir, "cmd-*.txt")) File.Delete(f);
         }
 
+        string _scenes;
+
+        void StampScenes()
+        {
+            var sb = new StringBuilder();
+            for (int i = 0; i < SceneManager.sceneCount; i++) sb.Append(SceneManager.GetSceneAt(i).name).Append(SceneManager.GetSceneAt(i).isLoaded ? " " : "(loading) ");
+            var now = sb.ToString();
+            if (now == _scenes) return;
+            _scenes = now;
+            Plugin.L.LogInfo("scenes: " + now + "frame " + Time.frameCount);
+        }
+
         void Update()
         {
             try
@@ -42,6 +54,7 @@ namespace CbDev
                     UnityEngine.CrashReportHandler.CrashReportHandler.enableCaptureExceptions = false;
                     Plugin.L.LogWarning("crash report capture was on again; turned off");
                 }
+                if (Plugin.Stamp) StampScenes();
                 float now = Time.realtimeSinceStartup;
                 if (now >= _nextPlace) { _nextPlace = now + (now < 90f ? 0.5f : 5f); PlaceWindow(); }
                 if (now >= _nextPoll) { _nextPoll = now + 0.1f; Poll(); }
