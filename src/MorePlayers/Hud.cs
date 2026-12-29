@@ -124,6 +124,9 @@ namespace MorePlayers
         // Share of the bar's width the pages take; the rest keeps the first page's button prompt on screen.
         const float BarWidth = 0.97f;
 
+        // Tallest the pages get, as a share of stock height; above it the names reach the skulls of the bar's frame.
+        const float BarTall = 0.93f;
+
         // UIPlayerInfoBar.Start builds one page per client under pageLayout; four stock pages fill the width.
         internal static void FitInfoBar(UIPlayerInfoBar bar)
         {
@@ -148,7 +151,7 @@ namespace MorePlayers
             }
             float centre = left < right ? (left + right) * 0.5f : rt.rect.center.x;
             // Scaling is about the pivot: the pages stay centred on the bar and on its bottom edge.
-            float tall = Mathf.Min(1f, k * Plugin.BarStretch);
+            float tall = Mathf.Max(k, Mathf.Min(BarTall, k * Plugin.BarStretch));
             rt.anchoredPosition += new Vector2(rt.rect.center.x - k * centre, -(1f - tall) * rt.rect.height * rt.pivot.y);
             rt.localScale = new Vector3(rt.localScale.x * k, rt.localScale.y * tall, rt.localScale.z);
         }
