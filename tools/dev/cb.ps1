@@ -30,8 +30,8 @@ $Tag = if ($Id -gt 1) { "$Id" } else { '' }
 $CmdDir = Join-Path $Game "BepInEx\cbdev$Tag"
 $State = Join-Path $PSScriptRoot 'state'
 $RunFile = Join-Path $State "run$Tag.json"
-# BepInEx gives a later instance LogOutput.<n>.log when the first holds LogOutput.log.
-$BepLog = Join-Path $Game $(if ($Id -gt 1) { "BepInEx\LogOutput.$($Id - 1).log" } else { 'BepInEx\LogOutput.log' })
+# The harness copies every BepInEx log line here (CB_DEV_LOG); BepInEx itself keeps five files named by start order.
+$BepLog = Join-Path $State "bep$Tag.log"
 $SaveDir = Join-Path $env:USERPROFILE 'AppData\LocalLow\Featherweight Games\ChainedBeasts'
 $SaveFiles = 'SaveData', 'SaveDataPrivate', 'Settings', 'bindings.json'
 $RegKey = 'HKCU:\Software\Featherweight Games\ChainedBeasts'
@@ -155,6 +155,8 @@ switch ($Action) {
         Get-ChildItem env: | ForEach-Object { $vars[$_.Name] = $_.Value }
         $vars['CB_DEV'] = '1'
         $vars['CB_DEV_ID'] = $Tag
+        $vars['CB_DEV_LOG'] = $BepLog
+        Remove-Item $BepLog -ErrorAction SilentlyContinue
         $vars['CB_DEV_WINDOW'] = "$x,$y,$Width,$Height"
         $vars['CB_DEV_NOSAVE'] = if ($AllowSave) { '0' } else { '1' }
         $sand = Join-Path $State "sandbox$Tag"
@@ -188,7 +190,7 @@ switch ($Action) {
             elseif ((Get-Date) -ge $settle) { break }
             Start-Sleep -Milliseconds 150
         }
-        if (-not $up) { throw "dev harness did not answer within 150 s (see $BepLog)" }
+        if (-not $up) { throw "dev harness did not answer within 150 s (see $BepLog, or BepInEx\LogOutput.log if that file is missing)" }
         $guards = [string](Send-Cmd 'guards' 10)
         $stats = $guards -match 'stats=blocked'
         $redirected = $guards -match 'saves=redirected'

@@ -221,7 +221,17 @@ Built and run: `sh tools/dev/pair.sh` (`src/DevHarness/Loopback.cs`, `cb.ps1 -Id
 - Run with More Players on both sides (`MP="on on"`): same result with a six-cell lobby. Mixed pairs (`on off`,
   `off on`, `on alt`) are each refused with "Failed to connect: version mismatch"; the host's log names both flavours.
 - Six instances (`sh tools/dev/pair.sh 5`): all five clients approved, six names in every lobby, the run starts on
-  all six, six beasts and six bars in the first room, no exceptions. Nothing past the first room has been run.
+  all six, six beasts and six bars in the first room, no exceptions.
+- Six instances through a run (`tools/dev/online.sh`, the host skipping states, every per-player RPC sent from the
+  instance that owns the player): hub, day one and two fights, trainer (four rounds, level-up, upgrade pick), mission
+  offer, shop state, healer (six different potions drunk, each player's injury present on host and clients), day-three
+  boss, surgeon with six columns, act two up to night four. Scenes and night states agree on host and clients at
+  every step; multipliers read the same on both sides (budget 4.389). One fault found and fixed: the hub UI's
+  equipment tooltip count check (`X 94964D`).
+- Six instances, run started on day ten: final fight (boss health 6.59), all six down, then GAME_LOSE, UNLOCKS and
+  GAME_OVER_STATS with every player's step completing from its own machine and six banners on host and clients.
+- Not run online yet: a won run (crowd result, podium) and `CameraFocusOnAlly` on players 5 and 6. Both are covered in
+  local co-op only. `AfflictAid.Give` changes one machine, so for an online check it goes to every instance.
 - Limits: one player per instance, so six players need six instances (about 3.4 GB each). The Steam lobby, the lobby
   data check, invites and Relay are not exercised; approval and everything after it are.
 

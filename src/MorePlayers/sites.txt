@@ -125,6 +125,7 @@ N 8B1F7C
 N 8B1F9C
 
 [hub]
+X 94964D    UIGameLevelLobby.Initialise equipment tooltip count check (CreateAgentHealthBar grows the tooltips before it when players exist)
 # healer card focus array, clever monkey reveal, injury reveal name label
 N 97EB5D
 N 6DEAFC

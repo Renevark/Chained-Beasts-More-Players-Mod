@@ -30,6 +30,9 @@ namespace CbDev
                     && int.TryParse(p[2], out WinW) && int.TryParse(p[3], out WinH)) HasWindowRect = true;
             }
 
+            var log = Environment.GetEnvironmentVariable("CB_DEV_LOG");
+            try { if (!string.IsNullOrEmpty(log)) BepInEx.Logging.Logger.Listeners.Add(new FileLog(log)); }
+            catch (Exception e) { L.LogWarning("log copy not written: " + e.Message); }
             Application.runInBackground = true;
             NoCrashReports();
             try { AudioListener.volume = 0f; } catch (Exception e) { L.LogWarning("early mute failed: " + e.Message); }
@@ -39,6 +42,7 @@ namespace CbDev
             bool sandboxed = !string.IsNullOrEmpty(sandbox);
             if (sandboxed ? !RedirectSaves(harmony, sandbox) : Environment.GetEnvironmentVariable("CB_DEV_NOSAVE") != "0") BlockSaves(harmony);
             BlockSteamStats(harmony);
+            KeepHints(harmony);
 
             ClassInjector.RegisterTypeInIl2Cpp<DevDriver>();
             var go = new GameObject("CbDevHarness");
@@ -57,6 +61,16 @@ namespace CbDev
                 L.LogInfo("crash report capture " + (UnityEngine.CrashReportHandler.CrashReportHandler.enableCaptureExceptions ? "STILL ON" : "off"));
             }
             catch (Exception e) { L.LogWarning("crash report capture not turned off: " + e.Message); }
+        }
+
+        // BepInEx keeps five LogOutput files and names them by start order; each dev instance gets its own copy.
+        sealed class FileLog : BepInEx.Logging.ILogListener
+        {
+            readonly System.IO.StreamWriter _out;
+            internal FileLog(string path) { _out = new System.IO.StreamWriter(path, false) { AutoFlush = true }; }
+            public BepInEx.Logging.LogLevel LogLevelFilter => BepInEx.Logging.LogLevel.All;
+            public void LogEvent(object sender, BepInEx.Logging.LogEventArgs e) { lock (_out) _out.WriteLine(e.ToString()); }
+            public void Dispose() => _out.Dispose();
         }
 
         static void PatchScreen(Harmony h)
@@ -131,6 +145,24 @@ namespace CbDev
             _statsBlocked = n >= 8;
             if (n < 8) L.LogError($"only {n} Steam stats writer(s) blocked; achievements may NOT be safe");
             else L.LogInfo($"Steam achievements and stats blocked ({n} methods)");
+        }
+
+        // With no input device UIGameHint.PickHint (943B40) throws and CoverWipe (A18EE0) never starts, so the scene change hangs.
+        static void KeepHints(Harmony h)
+        {
+            try
+            {
+                h.Patch(AccessTools.Method(typeof(UIGameHint), nameof(UIGameHint.Show)),
+                    finalizer: new HarmonyMethod(typeof(Plugin).GetMethod(nameof(HintFault), BindingFlags.Static | BindingFlags.NonPublic)));
+            }
+            catch (Exception e) { L.LogWarning("hint guard not installed: " + e.Message); }
+        }
+
+        static Exception HintFault(Exception __exception)
+        {
+            try { if (__exception != null) L.LogWarning("loading hint skipped: " + __exception.Message.Split('\n')[0]); }
+            catch { }
+            return null;
         }
 
         static int Try(Harmony h, MethodBase m, HarmonyMethod prefix)

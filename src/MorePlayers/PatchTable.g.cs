@@ -128,6 +128,7 @@ namespace MorePlayers
             new Site(0x8B1F5C, new byte[] { 0xBA, 0x04, 0x00, 0x00, 0x00 }, 1, 'N'), // PersistentData.SessionData
             new Site(0x8B1F7C, new byte[] { 0xBA, 0x04, 0x00, 0x00, 0x00 }, 1, 'N'), // PersistentData.SessionData
             new Site(0x8B1F9C, new byte[] { 0xBA, 0x04, 0x00, 0x00, 0x00 }, 1, 'N'), // PersistentData.SessionData
+            new Site(0x94964D, new byte[] { 0x0F, 0x85, 0xE7, 0x00, 0x00, 0x00 }, 0, 'X'), // hub UIGameLevelLobby.Initialise equipment tooltip count check (CreateAgentHealthBar grows the tooltips before it when players exist)
             new Site(0x95B912, new byte[] { 0x83, 0xFB, 0x04 }, 2, 'N'), // lobby UI UIGameServerLobbyColour.Refresh
             new Site(0x95F3E9, new byte[] { 0x83, 0xFF, 0x04 }, 2, 'N'), // lobby UI UIGameServerLobbyPage.Initialise restoreCursorTargets
             new Site(0x95FC72, new byte[] { 0x83, 0xFB, 0x04 }, 2, 'N'), // lobby UI UIGameServerLobbyPage.IsInviteFocusedLocally
