@@ -42,7 +42,7 @@ namespace MorePlayers
             // The byte patches make the game index slots 5 and 6; the hooks grow what those slots index. Both or neither.
             _harmony = new Harmony(Guid);
             Patch(typeof(GameServerLobby), nameof(GameServerLobby.AssignPlayerColor), nameof(Hooks.AssignColourPre), null, Priority.Last);
-            Patch(typeof(GameServerLobby), nameof(GameServerLobby.OnNetworkSpawn), nameof(Hooks.LobbySpawnPre), null);
+            Patch(typeof(GameServerLobby), nameof(GameServerLobby.OnNetworkSpawn), nameof(Hooks.LobbySpawnPre), nameof(Hooks.LobbySpawnPost));
             Patch(typeof(UIGameServerLobby), nameof(UIGameServerLobby.Initialise), nameof(Hooks.LobbyUiPre), null);
             Patch(typeof(GameServerLobby), nameof(GameServerLobby.Update), null, nameof(Hooks.LobbyUpdatePost));
             Patch(typeof(GameLevelLobby), nameof(GameLevelLobby.OnNetworkSpawn), nameof(Hooks.HubSpawnPre), null);
@@ -94,6 +94,7 @@ namespace MorePlayers
             Patch(typeof(UIGameHUD), nameof(UIGameHUD.InitCrowdMeters), null, nameof(Hooks.CrowdMetersPost));
             Patch(typeof(UIGameResultFinalStats), nameof(UIGameResultFinalStats.Initialise), null, nameof(Hooks.FinalStatsPost));
             Patch(typeof(TutorialManager), nameof(TutorialManager.StartChainFollow), nameof(Hooks.TutorialWaitPre), null);
+            Patch(typeof(GameServerLobby), nameof(GameServerLobby.GetRestorePlayerName), null, nameof(Hooks.RestoreNamePost));
             Patch(typeof(PlatformFileUtility), nameof(PlatformFileUtility.WriteFileSafely), nameof(Hooks.SaveWritePre), null, Priority.First);
             Patch(typeof(PersistentData), nameof(PersistentData.MoveCheckpointsToCurrentLayout), nameof(Hooks.SaveLoadedPre), null);
             Patch(typeof(UICodexHistoryPage), nameof(UICodexHistoryPage.Initialise), nameof(Hooks.HistoryPagePre), null);

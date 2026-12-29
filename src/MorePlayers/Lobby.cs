@@ -490,5 +490,63 @@ namespace MorePlayers
             }
             page.restoreCursorTargets = r;
         }
+
+        // OnNetworkSpawn (6F2D00) writes saved players 5 and up over the first of four name variables; a pair goes in one as "a\nb".
+        internal static void PackRestoreNames(GameServerLobby lobby)
+        {
+            if (!lobby.IsServer) return;
+            var checkpoint = lobby.activeCheckpoint;
+            var run = checkpoint == null ? null : checkpoint.runData;
+            var datas = run == null ? null : run.playerDatas;
+            if (datas == null || run.playerCount <= 4) return;
+            int n = System.Math.Min(run.playerCount, datas.Length);
+            for (int i = 0; i + 4 < n && i < 4; i++)
+            {
+                var slot = RestoreNameVar(lobby, i);
+                if (slot == null) continue;
+                string first = SavedName(datas, i), second = SavedName(datas, i + 4);
+                int a = Bytes(first), b = Bytes(second);
+                if (a + b > PairBytes)
+                {
+                    int small = System.Math.Min(System.Math.Min(a, b), PairBytes / 2);
+                    if (a > b) { first = Cut(first, PairBytes - small); second = Cut(second, small); }
+                    else { second = Cut(second, PairBytes - small); first = Cut(first, small); }
+                }
+                slot.Value = new Unity.Collections.FixedString64Bytes(first + "\n" + second);
+            }
+        }
+
+        // GetRestorePlayerName (6E3B80): slots 0-3 return their variable, the rest "P<n>".
+        internal static void RestoreName(GameServerLobby lobby, int slot, ref string name)
+        {
+            if (slot < 0 || slot >= 8) return;
+            var packed = RestoreNameVar(lobby, slot % 4);
+            if (packed == null) return;
+            string text = packed.Value.ToString();
+            int cut = text == null ? -1 : text.IndexOf('\n');
+            if (cut < 0) return;
+            name = slot < 4 ? text.Substring(0, cut) : text.Substring(cut + 1);
+        }
+
+        static Unity.Netcode.NetworkVariable<Unity.Collections.FixedString64Bytes> RestoreNameVar(GameServerLobby lobby, int i) =>
+            i == 0 ? lobby.restorePlayer0Name : i == 1 ? lobby.restorePlayer1Name : i == 2 ? lobby.restorePlayer2Name : lobby.restorePlayer3Name;
+
+        // A FixedString64Bytes holds 61 bytes of UTF-8.
+        const int PairBytes = 60;
+
+        static string SavedName(Il2CppReferenceArray<PlayerData.Checkpoint> datas, int i)
+        {
+            string name = datas[i] == null ? null : datas[i].playerName;
+            return string.IsNullOrEmpty(name) ? "P" + (i + 1) : name.Replace('\n', ' ');
+        }
+
+        static int Bytes(string text) => System.Text.Encoding.UTF8.GetByteCount(text);
+
+        static string Cut(string name, int bytes)
+        {
+            while (name.Length > 0 && Bytes(name) > bytes)
+                name = name.Substring(0, name.Length - (name.Length > 1 && char.IsLowSurrogate(name[name.Length - 1]) ? 2 : 1));
+            return name;
+        }
     }
 }

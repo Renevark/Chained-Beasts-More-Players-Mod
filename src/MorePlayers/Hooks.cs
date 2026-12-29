@@ -22,6 +22,8 @@ namespace MorePlayers
             return write;
         }
 
+        internal static void LobbySpawnPost(GameServerLobby __instance) { try { Lobby.PackRestoreNames(__instance); } catch (Exception e) { Fail(nameof(LobbySpawnPost), e); } }
+        internal static void RestoreNamePost(GameServerLobby __instance, int slotIndex, ref string __result) { try { Lobby.RestoreName(__instance, slotIndex, ref __result); } catch (Exception e) { Fail(nameof(RestoreNamePost), e); } }
         internal static void TutorialWaitPre(TutorialManager __instance) { try { Hub.WaitSpots(__instance); } catch (Exception e) { Fail(nameof(TutorialWaitPre), e); } }
 
         internal static void SaveLoadedPre()

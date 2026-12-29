@@ -245,7 +245,8 @@ Built and run: `sh tools/dev/pair.sh` (`src/DevHarness/Loopback.cs`, `cb.ps1 -Id
 - `SaveHistoryCodexRpc` adds a history entry on the machine that executes it; with six beasts the unmodded history
   page throws. Whether every client executes it is P.
 - The guard described in 01, section 3.4 is built (`SaveGuard.cs`, side file `SaveData.moreplayers`) and checked in
-  the sandbox with local co-op runs. A save made during an online session has not been checked.
+  the sandbox with local co-op runs and with six online instances: history on every machine, the host's checkpoint,
+  restart, restore from the lobby, and the same saves with the mod off. C
 - Achievements and Steam stats are written per machine during a real session, as in any real run.
 - A run outside the harness uploads exceptions to the game's crash report service, tagged `modded`.
 
@@ -256,4 +257,5 @@ Built and run: `sh tools/dev/pair.sh` (`src/DevHarness/Loopback.cs`, `cb.ps1 -Id
 - Relay `maxConnections` semantics and plan limit.
 - Serialized `NetworkConfig` values (tick rate, timeouts); a live `dump` of the NetworkManager settles it.
 - Needs two machines or the loopback pair: the join burst for a late fifth or sixth client, host bandwidth with five
-  remote clients, checkpoint sync and restore with six, restore-lobby names for slots 5 and 6, reconnect of index 4+.
+  remote clients, reconnect of index 4+. (Checkpoint sync and restore with six ran on the loopback rig; the restore names are packed
+  two to a variable by `Lobby.PackRestoreNames`.)
