@@ -37,7 +37,7 @@ namespace MorePlayers
                 var self = typeof(Handshake);
                 var flavour = AccessTools.PropertyGetter(typeof(GladiatorConsts), nameof(GladiatorConsts.BuildFlavour));
                 var start = AccessTools.Method(typeof(NetworkManager), nameof(NetworkManager.StartClient));
-                var create = AccessTools.Method(AccessTools.TypeByName("Steamworks.SteamMatchmaking"), "CreateLobby");
+                var create = AccessTools.Method(TypeIn("com.rlabrecque.steamworks.net", "Steamworks.SteamMatchmaking"), "CreateLobby");
                 if (flavour == null || start == null || create == null) throw new MissingMethodException("a handshake target is missing");
                 foreach (var target in new System.Reflection.MethodBase[] { flavour, start, create }) Detours.Check(target);
                 harmony.Patch(flavour, postfix: new HarmonyMethod(self, nameof(FlavourPost)));
@@ -68,7 +68,16 @@ namespace MorePlayers
         internal static int Colours()
         {
             if (!BepInEx.Unity.IL2CPP.IL2CPPChainloader.Instance.Plugins.ContainsKey(Plugin.MoreColors)) return StockColours;
-            return (int)AccessTools.Property(AccessTools.TypeByName("MoreColors.Palette"), "Count").GetValue(null);
+            return (int)AccessTools.Property(TypeIn("MoreColors", "MoreColors.Palette"), "Count").GetValue(null);
+        }
+
+        // AccessTools.TypeByName reads every type of every loaded assembly; this asks the one assembly.
+        static Type TypeIn(string assembly, string type)
+        {
+            foreach (var loaded in AppDomain.CurrentDomain.GetAssemblies())
+                if (loaded.GetName().Name == assembly) return loaded.GetType(type) ?? AccessTools.TypeByName(type);
+            try { return System.Reflection.Assembly.Load(assembly).GetType(type) ?? AccessTools.TypeByName(type); }
+            catch (Exception) { return AccessTools.TypeByName(type); }
         }
 
         static uint Fnv(byte[] data)
