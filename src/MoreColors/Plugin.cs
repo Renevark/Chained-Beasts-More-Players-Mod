@@ -13,7 +13,7 @@ namespace MoreColors
     public class Plugin : BasePlugin
     {
         public const string Guid = "chainedbeasts.morecolors";
-        public const string Version = "0.2.0";
+        public const string Version = "0.2.1";
 
         internal static ManualLogSource L;
         internal static ConfigEntry<bool> CompressTextures;

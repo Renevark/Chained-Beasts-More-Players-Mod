@@ -3,7 +3,7 @@
   <PropertyGroup>
     <AssemblyName>MoreColors</AssemblyName>
     <RootNamespace>MoreColors</RootNamespace>
-    <Version>0.2.0</Version>
+    <Version>0.2.1</Version>
     <DefineConstants Condition="'$(Probe)' == 'true'">$(DefineConstants);PROBE</DefineConstants>
   </PropertyGroup>
 

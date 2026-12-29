@@ -143,6 +143,10 @@ Shipped in 0.2.0: `Iron:393B44/B8BCC8` replaces `Grey:A3A7B8` at the same index.
 - A 0.1.0 player and a 0.2.0 player on defaults share indices; index 9 looks Grey to one and Iron to the other.
 - The colour-picker swatch shows the body colour; avatars (`playerAvatars`, no reader seen in play) and cursors the UI colour.
 
+0.2.1: Iron's UI colour is `7E828F`. The hand cursor sprite takes the UI colour on its body and keeps a grey
+outline; the fight results page draws the health lost in a darker tone of the UI colour; the healer's heal
+preview is a pale-to-white pulse that does not use the player colour.
+
 ## Colour memory test (dev instance, local co-op)
 
 Four players started a run on 8, 9, 6, 2. `SessionData.ColourSelected` was then set to 1 and 2 for slots 1 and 2, as a remote

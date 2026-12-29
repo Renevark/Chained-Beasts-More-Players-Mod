@@ -11,14 +11,15 @@ namespace MoreColors
         internal const int Vanilla = 4;
         internal const int MaxExtra = 12;
         internal const string Default =
-            "Red:FF5252, Orange:FF9838, Green:4FE36A, Blue:4D8DFF, White:F4F4F4, Iron:393B44/B8BCC8, Lime:C3F53B, Brown:B5743C";
+            "Red:FF5252, Orange:FF9838, Green:4FE36A, Blue:4D8DFF, White:F4F4F4, Iron:393B44/7E828F, Lime:C3F53B, Brown:B5743C";
 
-        internal const int Revision = 1;
+        internal const int Revision = 2;
 
         // Defaults of released versions: a config still holding one is moved to the current default.
         static readonly string[] EarlierDefaults =
         {
             "Red:FF5252, Orange:FF9838, Green:4FE36A, Blue:4D8DFF, White:F4F4F4, Grey:A3A7B8, Lime:C3F53B, Brown:B5743C",
+            "Red:FF5252, Orange:FF9838, Green:4FE36A, Blue:4D8DFF, White:F4F4F4, Iron:393B44/B8BCC8, Lime:C3F53B, Brown:B5743C",
         };
 
         // A saved colour that an earlier default named, and the default colour that took its place.
