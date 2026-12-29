@@ -22,6 +22,8 @@ namespace MorePlayers
             return write;
         }
 
+        internal static void TutorialWaitPre(TutorialManager __instance) { try { Hub.WaitSpots(__instance); } catch (Exception e) { Fail(nameof(TutorialWaitPre), e); } }
+
         internal static void SaveLoadedPre()
         {
             try { SaveGuard.Loaded(); }

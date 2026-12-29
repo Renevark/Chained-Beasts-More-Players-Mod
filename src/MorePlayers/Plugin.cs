@@ -11,7 +11,7 @@ namespace MorePlayers
     public class Plugin : BasePlugin
     {
         public const string Guid = "chainedbeasts.moreplayers";
-        public const string Version = "0.0.1";
+        public const string Version = "0.1.0";
         public const int Capacity = 6;
         internal const string MoreColors = "chainedbeasts.morecolors";
 
@@ -93,6 +93,7 @@ namespace MorePlayers
             Patch(typeof(RunEndPoses), nameof(RunEndPoses.Initialise), null, nameof(Hooks.PodiumPost));
             Patch(typeof(UIGameHUD), nameof(UIGameHUD.InitCrowdMeters), null, nameof(Hooks.CrowdMetersPost));
             Patch(typeof(UIGameResultFinalStats), nameof(UIGameResultFinalStats.Initialise), null, nameof(Hooks.FinalStatsPost));
+            Patch(typeof(TutorialManager), nameof(TutorialManager.StartChainFollow), nameof(Hooks.TutorialWaitPre), null);
             Patch(typeof(PlatformFileUtility), nameof(PlatformFileUtility.WriteFileSafely), nameof(Hooks.SaveWritePre), null, Priority.First);
             Patch(typeof(PersistentData), nameof(PersistentData.MoveCheckpointsToCurrentLayout), nameof(Hooks.SaveLoadedPre), null);
             Patch(typeof(UICodexHistoryPage), nameof(UICodexHistoryPage.Initialise), nameof(Hooks.HistoryPagePre), null);

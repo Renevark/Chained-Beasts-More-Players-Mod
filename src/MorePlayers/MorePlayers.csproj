@@ -3,7 +3,7 @@
   <PropertyGroup>
     <AssemblyName>MorePlayers</AssemblyName>
     <RootNamespace>MorePlayers</RootNamespace>
-    <Version>0.0.1</Version>
+    <Version>0.1.0</Version>
   </PropertyGroup>
 
   <ItemGroup>

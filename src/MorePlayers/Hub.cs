@@ -100,6 +100,30 @@ namespace MorePlayers
             def.chainLayoutsPerPlayerCount = r;
         }
 
+        // TutorialManager.StartChainFollow (8D90B0) reads tutorialLevel.playerWaitTransforms[playerIndex]; the scene has four.
+        // Players 5 and 6 wait behind the two middle spots, away from the enemy rally point.
+        internal static void WaitSpots(TutorialManager manager)
+        {
+            var level = manager.tutorialLevel;
+            var list = level == null ? null : level.playerWaitTransforms;
+            int n = PlayerManager.Instance.PlayerCount;
+            if (list == null || list.Count == 0 || list.Count >= n) return;
+            int stock = list.Count;
+            Vector3 centre = Vector3.zero;
+            for (int i = 0; i < stock; i++) centre += list[i].position;
+            centre /= stock;
+            Vector3 back = level.enemyRallyTransform == null ? Vector3.left : centre - level.enemyRallyTransform.position;
+            back.y = 0f;
+            back = back.sqrMagnitude < 0.01f ? Vector3.left : back.normalized;
+            for (int i = stock; i < n; i++)
+            {
+                var near = list[Mathf.Min(stock - 1, 1 + (i - stock) % Mathf.Max(1, stock - 2))];
+                list.Add(Point(near, near.position + back * WaitRow * (1 + (i - stock) / Mathf.Max(1, stock - 2)), i + 1));
+            }
+        }
+
+        const float WaitRow = 2f;
+
         static Transform Point(Transform original, Vector3 position, int slot)
         {
             var copy = Object.Instantiate(original.gameObject, original.parent);

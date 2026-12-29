@@ -199,6 +199,8 @@ evil-owner screens.
 `min <= playerCount && (max < 0 || playerCount <= max)`, defaults min 1 and max -1. `PollResult.votes` is sized by option count
 (injuries, not players); `TwitchManager.NewPoll` (A63830) only checks the choice count; there is no poll UI in fights.
 `TutorialManager.State(clientCount)` sizes its counters by client count and `UIGameTutorial` makes one glyph per player.
+`TutorialManager.StartChainFollow` (8D90B0) indexes `GameLevelTutorial.playerWaitTransforms` (four in the scene) by
+player index; `Hub.WaitSpots` adds spots for players 5 and 6. `UITutorialPopup.SetProgressText` has no live caller.
 
 | What | Where | Index | Kind | At slot 4+ | Remedy | Confidence |
 | --- | --- | --- | --- | --- | --- | --- |
