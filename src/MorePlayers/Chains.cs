@@ -245,6 +245,8 @@ namespace MorePlayers
 
             bool snake = Snake(links);
             int addedLinks = 0, addedAnchors = 0, addedWeights = 0;
+            // A player whose partner's seat is empty joins player 0's group, where the stock four are all in groups.
+            var joined = new System.Collections.Generic.HashSet<int>();
             if (links != null)
             {
                 if (snake || Threes(t))
@@ -254,11 +256,20 @@ namespace MorePlayers
                 else
                 {
                     int stock = links.Count;
+                    bool grouped = AllLinked(links);
                     for (int i = 0; i < stock; i++)
                     {
                         var l = links[i];
                         int a = l.player0SpawnIndex + Stock, b = l.player1SpawnIndex + Stock;
-                        if (a < players && b < players) { links.Add(NewLink(a, b, l)); addedLinks++; }
+                        if (a < players && b < players) { links.Add(NewLink(a, b, l)); addedLinks++; continue; }
+                        int odd = a < players ? a : b < players ? b : -1;
+                        // With a weight of their own (BallPlayerPlayer) the odd one keeps it, as the third of three does in stock.
+                        bool weighted = odd >= 0 && weights != null && Held(weights, odd - Stock);
+                        int end = grouped && odd >= 0 && !weighted ? Partner(links, stock, 0) : -1;
+                        if (end < 0 || joined.Contains(odd)) continue;
+                        links.Add(NewLink(end, odd, l));
+                        joined.Add(odd);
+                        addedLinks++;
                     }
                 }
             }
@@ -281,6 +292,7 @@ namespace MorePlayers
             if (weights != null)
             {
                 int stock = weights.Count;
+                var shared = snake ? null : SharedByAll(weights, stock);
                 for (int i = 0; i < stock; i++)
                 {
                     var w = weights[i];
@@ -302,6 +314,13 @@ namespace MorePlayers
                     {
                         int p = who[k] + shift;
                         if (p >= players) whole = false; else moved.Add(p);
+                    }
+                    if (!whole && shared != null && !ballOfThree && shared.connectedPlayers.Count < Stock)
+                    {
+                        // BuildWeightChains (66C780) takes tie point i % count, so the weight for two holds a third.
+                        for (int k = 0; k < moved.Count; k++) shared.connectedPlayers.Add(moved[k]);
+                        if (moved.Count > 0) addedWeights++;
+                        continue;
                     }
                     if (!whole && !(ballOfThree && moved.Count == 2)) continue;
                     var c = new Dyn();
@@ -332,6 +351,42 @@ namespace MorePlayers
                 }
             }
             Plugin.L.LogInfo($"Chains {t.name} for {players}: +{addedLinks} links, +{addedAnchors} anchors, +{addedWeights} weights.");
+        }
+
+        // The other end of the stock link that holds the player, or -1.
+        static int Partner(List<Link> links, int stock, int player)
+        {
+            for (int i = 0; i < stock; i++)
+            {
+                if (links[i].player0SpawnIndex == player) return links[i].player1SpawnIndex;
+                if (links[i].player1SpawnIndex == player) return links[i].player0SpawnIndex;
+            }
+            return -1;
+        }
+
+        static bool AllLinked(List<Link> links)
+        {
+            for (int p = 0; p < Stock; p++)
+                if (!Linked(links, p)) return false;
+            return true;
+        }
+
+        // Every stock player hangs on a weight shared with another; returns the entry that holds player 0.
+        static Dyn SharedByAll(List<Dyn> weights, int stock)
+        {
+            Dyn first = null;
+            int held = 0;
+            for (int i = 0; i < stock; i++)
+            {
+                var who = weights[i].connectedPlayers;
+                if (who == null || who.Count < 2) return null;
+                for (int k = 0; k < who.Count; k++)
+                {
+                    if (who[k] < Stock) held++;
+                    if (who[k] == 0) first = weights[i];
+                }
+            }
+            return held == Stock ? first : null;
         }
 
         static readonly System.Collections.Generic.Dictionary<int, int> _spread = new System.Collections.Generic.Dictionary<int, int>();

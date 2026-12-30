@@ -11,7 +11,7 @@ namespace MorePlayers
     public class Plugin : BasePlugin
     {
         public const string Guid = "chainedbeasts.moreplayers";
-        public const string Version = "0.1.1";
+        public const string Version = "0.1.2";
         public const int Capacity = 6;
         internal const string MoreColors = "chainedbeasts.morecolors";
 
@@ -78,6 +78,12 @@ namespace MorePlayers
             Patch(typeof(UILobbyEvilOwner), nameof(UILobbyEvilOwner.Initialise), nameof(Hooks.OwnerUiPre), null);
             Patch(typeof(UILobbyEvilOwnerPage), nameof(UILobbyEvilOwnerPage.Initialise), nameof(Hooks.OwnerPagePre), null);
             Patch(typeof(EvilOwner), nameof(EvilOwner.GenerateOptions), null, nameof(Hooks.OwnerOptionsPost));
+            Patch(typeof(UIReveal), nameof(UIReveal.RevealPotion), null, nameof(Hooks.RevealSeenPost));
+            Patch(typeof(UIReveal), nameof(UIReveal.RevealInjury), null, nameof(Hooks.RevealSeenPost));
+            Patch(typeof(UIReveal), nameof(UIReveal.RevealUpgrade), null, nameof(Hooks.RevealSeenPost));
+            Patch(typeof(UIReveal), nameof(UIReveal.RevealSurgery), null, nameof(Hooks.RevealSeenPost));
+            Patch(typeof(TimeManager), nameof(TimeManager.Update), null, nameof(Hooks.TimeTickPost));
+            Patch(typeof(TimeManager), nameof(TimeManager.CalculateTimeScaleValue), null, nameof(Hooks.TimeScalePost));
             Patch(typeof(UILobbyShop), nameof(UILobbyShop.Initialise), nameof(Hooks.ShopUiPre), null);
             Patch(typeof(UILobbyShop), nameof(UILobbyShop.Build), nameof(Hooks.ShopUiPre), null);
             Patch(typeof(UILobbyShopSelectionPage), nameof(UILobbyShopSelectionPage.Initialise), nameof(Hooks.ShopCardPre), null);

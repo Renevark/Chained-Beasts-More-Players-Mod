@@ -21,9 +21,11 @@ To play the normal game again, set Enabled = false in BepInEx\\config\\chainedbe
 Saves: a run or a history entry with more than four players is kept in a file "SaveData.moreplayers" next to
 the save, so the save itself still loads without the mod. Runs with four or fewer players are saved as usual.
 
-New in {version}: weapon racks and a shield for players 5 and 6 in the starting room, the owner's rent offer
-(difficulty V and up) works with five and six players, saved names on the "load previous run" screen for
-players 5 and 6, a slightly faster start.
+New in {version}: with five players, chain layouts that tie every vanilla player now tie the fifth as well
+(a pair and a trio, or three on one ball); the night's per-player result scenes run faster above four players,
+so the row takes as long as it does with four; the trainer's level bar is on two rows with larger tiles; six
+players get 2 small, 4 medium and 1 large potion at the healer; the trader's hands for players 5 and 6 sit on
+the LEAVE button.
 
 This is a test build. Known rough edges: the tutorial with five or six players is only lightly checked,
 difficulty for five and six players is untuned, and local co-op with more than four players is unpolished.

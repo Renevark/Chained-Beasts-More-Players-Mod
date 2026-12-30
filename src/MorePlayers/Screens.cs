@@ -29,7 +29,8 @@ namespace MorePlayers
                     if ((int)potions[i].injury < 0) random = true;
                 }
                 int want = have + players - Stock;
-                foreach (int pick in new[] { 1, 3, 2, 4, 0 })
+                // The second list holds one large, two medium, two small: both mediums first (five 2/3/1, six 2/4/1).
+                foreach (int pick in new[] { 1, 2, 3, 4, 0 })
                 {
                     if (have >= want || more == null || pick >= more.Count) continue;
                     var p = more[pick];
@@ -173,7 +174,20 @@ namespace MorePlayers
         internal static void ShopUi(UILobbyShop ui)
         {
             Grow.List(ui.playerCursors, Cap);
-            Grow.List(ui.readyIndicatorTransforms, Cap);
+            ReadySpots(ui.readyIndicatorTransforms, ui.groupReady);
+        }
+
+        // Update (994D50) sends a cursor at the purchase button to readyIndicatorTransforms[player]: the button's own indicators.
+        static void ReadySpots(Il2CppSystem.Collections.Generic.List<RectTransform> spots, UIGroupReady ready)
+        {
+            if (spots == null || spots.Count == 0 || spots.Count >= Cap) return;
+            if (ready != null) Hud.GrowReadyIndicators(ready);
+            var marks = ready == null ? null : ready.indicators;
+            bool same = marks != null && marks.Length >= Cap;
+            for (int i = 0; same && i < spots.Count; i++)
+                same = spots[i] != null && marks[i] != null && spots[i].Pointer == marks[i].Pointer;
+            if (!same) { Grow.List(spots, Cap); return; }
+            for (int i = spots.Count; i < Cap; i++) spots.Add(marks[i]);
         }
 
         internal static void ShopCard(UILobbyShopSelectionPage card) => Grow.List(card.playerIndicatorsFocus, Cap);
@@ -280,10 +294,14 @@ namespace MorePlayers
         const float CardColumn = 490f, TrainColumn = 500f;
         // The level-up row shares the screen width between the players: a LEARN button's width and the cursor beside the last one.
         const float UpgradeButton = 408f, CursorRoom = 90f;
-        // The experience bar's span as a share of the screen width, clear of the trainer portrait.
-        const float BarLeft = 0.26f, BarRight = 0.932f;
+        // The experience bar's span with its level cap, as a share of the screen width. Stock: portrait 5.9-21.5%, cap from 23.3%.
+        const float BarLeft = 0.203f, BarRight = 0.932f;
+        // In canvas units: the level cap's reach left of the bar, and the portrait's move to the left above four players.
+        const float CapLead = 223f, PortraitShift = 77f;
+        // Above four players the bar's tiles sit on two rows at this scale; the pair's centre is BarRise above the stock bar's.
+        const float BarScale = 1.2f, BarRise = 15f;
 
-        // HandleStateInitialise (9A6FD0) builds 5 experience segments per player; HandleStateTrainingAdvanced (9A8AC0)
+        // Initialise (9AA0C0) builds 5 experience segments per player; HandleStateTrainingAdvanced (9A8AC0)
         // one progress card under progressLayoutGroups[i] and one TRAIN page under playerLayoutGroup per player.
         internal static void TrainerRows(UILobbyTrainer ui)
         {
@@ -303,7 +321,13 @@ namespace MorePlayers
             if (ui.playerLayoutGroup != null)
                 Rows.FitColumns(ui.playerLayoutGroup.transform.TryCast<RectTransform>(), n, n > Stock ? TrainColumn : 0f);
             if (ui.experienceSegmentLayout != null)
-                Rows.FitSpan(ui.experienceSegmentLayout.transform.TryCast<RectTransform>(), n > Stock, BarLeft, BarRight);
+            {
+                var bar = ui.experienceSegmentLayout.transform.TryCast<RectTransform>();
+                float step = Rows.SecondRow(bar, ui.experienceSegmentLayout.TryCast<HorizontalLayoutGroup>(), ui.experienceSegments, n > Stock);
+                Rows.FitSpan(bar, n > Stock, BarLeft, BarRight, CapLead, step > 0f ? BarScale : 1f, step > 0f ? step * 0.5f * BarScale + BarRise : 0f);
+            }
+            if (ui.portraitRoot != null)
+                Rows.Shift(ui.portraitRoot.transform.TryCast<RectTransform>(), n > Stock ? -PortraitShift : 0f);
             var upgrades = ui.playerUpgradePages;
             var row = upgrades == null || upgrades.Length == 0 || upgrades[0] == null ? null : upgrades[0].transform.parent.TryCast<RectTransform>();
             if (row != null)
@@ -417,8 +441,101 @@ namespace MorePlayers
             if (k < 1f) row.localScale = new Vector3(stock.Scale.x * k, stock.Scale.y * k, stock.Scale.z);
         }
 
-        // Takes a self-sizing bar out of its parent's layout and scales it into a share of the parent's width.
-        internal static void FitSpan(RectTransform bar, bool fit, float left, float right)
+        // Moves an element sideways from its stock position; 0 puts it back.
+        internal static void Shift(RectTransform rt, float dx)
+        {
+            if (rt == null) return;
+            if (!_stock.TryGetValue(rt.GetInstanceID(), out var stock)) _stock[rt.GetInstanceID()] = stock = (rt.localScale, rt.anchoredPosition);
+            rt.anchoredPosition = new Vector2(stock.At.x + dx, stock.At.y);
+        }
+
+        const string RowName = "MorePlayersRow";
+        // Room between the rows for the line and padlock that hang under a tile.
+        const float RowGap = 38f;
+
+        // split: the second half of the bar's tiles and its end cap go to a row under it. Returns the rows' distance, 0 for one row.
+        internal static float SecondRow(RectTransform bar, HorizontalLayoutGroup layout, Il2CppSystem.Collections.Generic.List<UILobbyTrainerExperienceSegment> tiles, bool split)
+        {
+            if (bar == null || layout == null || tiles == null) return 0f;
+            var held = bar.Find(RowName);
+            var row = held == null ? null : held.TryCast<RectTransform>();
+            if (!split || tiles.Count < 2)
+            {
+                if (row == null) return 0f;
+                var cap = row.Find("EndCap");
+                if (cap != null) { cap.SetParent(bar, false); cap.SetSiblingIndex(1); }
+                for (int i = 0; i < tiles.Count; i++)
+                    if (tiles[i] != null && tiles[i].transform.parent.Pointer == row.Pointer) tiles[i].transform.SetParent(bar, false);
+                row.gameObject.SetActive(false);
+                return 0f;
+            }
+            LayoutRebuilder.ForceRebuildLayoutImmediate(bar);
+            float step = bar.rect.height + RowGap;
+            if (row == null)
+            {
+                var go = new GameObject(RowName);
+                row = go.AddComponent<RectTransform>();
+                row.SetParent(bar, false);
+                go.layer = bar.gameObject.layer;
+                go.AddComponent<LayoutElement>().ignoreLayout = true;
+                var group = go.AddComponent<HorizontalLayoutGroup>();
+                group.spacing = layout.spacing;
+                group.childAlignment = layout.childAlignment;
+                group.childControlWidth = layout.childControlWidth;
+                group.childControlHeight = layout.childControlHeight;
+                group.childForceExpandWidth = layout.childForceExpandWidth;
+                group.childForceExpandHeight = layout.childForceExpandHeight;
+                group.childScaleWidth = layout.childScaleWidth;
+                group.childScaleHeight = layout.childScaleHeight;
+                var pad = layout.padding;
+                group.padding = new RectOffset(pad.left, pad.right, pad.top, pad.bottom);
+                go.AddComponent<ContentSizeFitter>().horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+                row.anchorMin = row.anchorMax = row.pivot = new Vector2(0f, 1f);
+                Notch(bar.Find("LevelCap"), row);
+            }
+            row.gameObject.SetActive(true);
+            row.sizeDelta = new Vector2(row.sizeDelta.x, bar.rect.height);
+            row.anchoredPosition = new Vector2(0f, -step);
+            var end = bar.Find("EndCap");
+            if (end != null) end.SetParent(row, false);
+            int half = (tiles.Count + 1) / 2;
+            for (int i = 0; i < tiles.Count; i++)
+            {
+                var t = tiles[i] == null ? null : tiles[i].transform;
+                var home = i < half ? bar : row;
+                if (t != null && t.parent.Pointer != home.Pointer) t.SetParent(home, false);
+            }
+            LayoutRebuilder.ForceRebuildLayoutImmediate(row);
+            return step;
+        }
+
+        // The level cap's sprite is the hexagon and the arrow notch in one; this share from the right is the notch.
+        const float NotchShare = 0.31f;
+
+        // Starts the second row with the level cap's notch alone.
+        static void Notch(Transform cap, RectTransform row)
+        {
+            if (cap == null) return;
+            var notch = Object.Instantiate(cap.gameObject, row);
+            notch.name = "Notch";
+            for (int i = notch.transform.childCount - 1; i >= 0; i--)
+            {
+                var part = notch.transform.GetChild(i).gameObject;
+                part.SetActive(false);
+                Object.Destroy(part);
+            }
+            var art = notch.GetComponent<Image>();
+            if (art == null) { Object.Destroy(notch); return; }
+            art.type = Image.Type.Filled;
+            art.fillMethod = Image.FillMethod.Horizontal;
+            art.fillOrigin = (int)Image.OriginHorizontal.Right;
+            art.fillAmount = NotchShare;
+            notch.transform.SetAsFirstSibling();
+        }
+
+        // Takes a self-sizing bar out of its parent's layout and scales it into a share of the parent's width, at most `most`.
+        // lead: how far a child reaches left of the bar's own rect, in the bar's units; rise: its move up from the stock height.
+        internal static void FitSpan(RectTransform bar, bool fit, float left, float right, float lead, float most = 1f, float rise = 0f)
         {
             var parent = bar == null ? null : bar.parent.TryCast<RectTransform>();
             if (parent == null) return;
@@ -436,10 +553,11 @@ namespace MorePlayers
             if (width < 1f || room < 1f) return;
             if (element == null) element = bar.gameObject.AddComponent<LayoutElement>();
             element.ignoreLayout = true;
-            float k = Mathf.Min(1f, room / width);
+            if (!_stock.TryGetValue(bar.GetInstanceID(), out var stock)) _stock[bar.GetInstanceID()] = stock = (bar.localScale, bar.anchoredPosition);
+            float k = Mathf.Min(most, room / (width + lead));
             bar.localScale = new Vector3(k, k, 1f);
-            float x = left * parent.rect.width + width * k * bar.pivot.x - bar.anchorMin.x * parent.rect.width;
-            bar.anchoredPosition = new Vector2(x, bar.anchoredPosition.y);
+            float x = left * parent.rect.width + lead * k + width * k * bar.pivot.x - bar.anchorMin.x * parent.rect.width;
+            bar.anchoredPosition = new Vector2(x, stock.At.y + rise);
         }
 
         // Scales a row of per-player elements by k, centred on its own rect; keepY 0 holds the bottom edge, 1 the top.

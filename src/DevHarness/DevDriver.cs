@@ -101,7 +101,9 @@ namespace CbDev
                 case "guards": return Plugin.Guards();
                 case "quit": Application.Quit(); return "quitting";
                 case "shot": ScreenCapture.CaptureScreenshot(arg); return arg;
-                case "timescale": Time.timeScale = float.Parse(arg, System.Globalization.CultureInfo.InvariantCulture); return arg;
+                case "timescale":
+                    if (string.IsNullOrWhiteSpace(arg)) return Time.timeScale.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
+                    Time.timeScale = float.Parse(arg, System.Globalization.CultureInfo.InvariantCulture); return arg;
                 case "scenes": return Scenes();
                 case "tree": return Tree(arg);
                 case "call": return Call(arg);

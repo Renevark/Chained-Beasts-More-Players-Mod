@@ -340,6 +340,24 @@ namespace MorePlayers
             catch (Exception e) { Fail(nameof(PodiumPost), e); }
         }
 
+        internal static void RevealSeenPost(UIReveal __instance)
+        {
+            try { Pace.Seen(__instance); }
+            catch (Exception e) { Fail(nameof(RevealSeenPost), e); }
+        }
+
+        internal static void TimeTickPost(TimeManager __instance)
+        {
+            try { Pace.Tick(__instance); }
+            catch (Exception e) { Fail(nameof(TimeTickPost), e); }
+        }
+
+        internal static void TimeScalePost(ref float __result)
+        {
+            try { Pace.Scale(ref __result); }
+            catch (Exception e) { Fail(nameof(TimeScalePost), e); }
+        }
+
         internal static void LevelBudgetPost(ref float __result)
         {
             try { Balance.LevelBudget(ref __result); }
