@@ -109,7 +109,7 @@ namespace MorePlayers
 
         internal static void ChainChoicePre(EnemyLevelMakeup __instance)
         {
-            try { Chains.Extend(__instance.layout, true); }
+            try { Chains.StripAll(__instance.layout); Chains.Extend(__instance.layout, true); }
             catch (Exception e) { Fail(nameof(ChainChoicePre), e); }
         }
 

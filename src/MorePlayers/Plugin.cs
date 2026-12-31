@@ -11,7 +11,7 @@ namespace MorePlayers
     public class Plugin : BasePlugin
     {
         public const string Guid = "chainedbeasts.moreplayers";
-        public const string Version = "0.1.2";
+        public const string Version = "0.1.3";
         public const int Capacity = 6;
         internal const string MoreColors = "chainedbeasts.morecolors";
 

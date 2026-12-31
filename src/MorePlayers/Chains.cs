@@ -245,8 +245,10 @@ namespace MorePlayers
 
             bool snake = Snake(links);
             int addedLinks = 0, addedAnchors = 0, addedWeights = 0;
-            // A player whose partner's seat is empty joins player 0's group, where the stock four are all in groups.
-            var joined = new System.Collections.Generic.HashSet<int>();
+            // A player whose partner's seat is empty, where the stock four are all in groups: joins one, or gets a ball.
+            int way = -1;
+            var alone = new System.Collections.Generic.List<int>();
+            var tied = new System.Collections.Generic.HashSet<int>();
             if (links != null)
             {
                 if (snake || Threes(t))
@@ -265,10 +267,10 @@ namespace MorePlayers
                         int odd = a < players ? a : b < players ? b : -1;
                         // With a weight of their own (BallPlayerPlayer) the odd one keeps it, as the third of three does in stock.
                         bool weighted = odd >= 0 && weights != null && Held(weights, odd - Stock);
-                        int end = grouped && odd >= 0 && !weighted ? Partner(links, stock, 0) : -1;
-                        if (end < 0 || joined.Contains(odd)) continue;
-                        links.Add(NewLink(end, odd, l));
-                        joined.Add(odd);
+                        if (!grouped || odd < 0 || weighted || !tied.Add(odd)) continue;
+                        if (way < 0) way = Way(weights != null);
+                        if ((way & 1) == 1) { alone.Add(odd); continue; }
+                        links.Add(NewLink(links[(way >> 1) % stock].player1SpawnIndex, odd, l));
                         addedLinks++;
                     }
                 }
@@ -292,7 +294,7 @@ namespace MorePlayers
             if (weights != null)
             {
                 int stock = weights.Count;
-                var shared = snake ? null : SharedByAll(weights, stock);
+                bool shared = !snake && SharedByAll(weights, stock);
                 for (int i = 0; i < stock; i++)
                 {
                     var w = weights[i];
@@ -315,11 +317,15 @@ namespace MorePlayers
                         int p = who[k] + shift;
                         if (p >= players) whole = false; else moved.Add(p);
                     }
-                    if (!whole && shared != null && !ballOfThree && shared.connectedPlayers.Count < Stock)
+                    if (!whole && shared && !ballOfThree)
                     {
+                        if (moved.Count == 0) continue;
+                        if (way < 0) way = Way(true);
+                        if ((way & 1) == 1) { for (int k = 0; k < moved.Count; k++) alone.Add(moved[k]); continue; }
                         // BuildWeightChains (66C780) takes tie point i % count, so the weight for two holds a third.
-                        for (int k = 0; k < moved.Count; k++) shared.connectedPlayers.Add(moved[k]);
-                        if (moved.Count > 0) addedWeights++;
+                        var held = weights[(way >> 1) % stock].connectedPlayers;
+                        for (int k = 0; k < moved.Count; k++) held.Add(moved[k]);
+                        addedWeights++;
                         continue;
                     }
                     if (!whole && !(ballOfThree && moved.Count == 2)) continue;
@@ -327,6 +333,17 @@ namespace MorePlayers
                     c.connectedPlayers = moved;
                     c.objectPrefab = w.objectPrefab;
                     c.spawnAtZero = w.spawnAtZero;
+                    weights.Add(c);
+                    addedWeights++;
+                }
+                for (int k = 0; k < alone.Count; k++)
+                {
+                    var one = new List<int>();
+                    one.Add(alone[k]);
+                    var c = new Dyn();
+                    c.connectedPlayers = one;
+                    c.objectPrefab = Ball();
+                    c.spawnAtZero = false;
                     weights.Add(c);
                     addedWeights++;
                 }
@@ -350,18 +367,54 @@ namespace MorePlayers
                     }
                 }
             }
-            Plugin.L.LogInfo($"Chains {t.name} for {players}: +{addedLinks} links, +{addedAnchors} anchors, +{addedWeights} weights.");
+            string spare = way < 0 ? "" : (way & 1) == 1 ? " Odd player: own ball." : $" Odd player: with group {(way >> 1) + 1}.";
+            Plugin.L.LogInfo($"Chains {t.name} for {players}: +{addedLinks} links, +{addedAnchors} anchors, +{addedWeights} weights.{spare}");
         }
 
-        // The other end of the stock link that holds the player, or -1.
-        static int Partner(List<Link> links, int stock, int player)
+        static int _join = -1;
+        static UnityEngine.GameObject _ball;
+
+        // Test aid: "call MorePlayers.Chains.Join <0-3|none>": 0 and 2 join the first and second group, 1 and 3 give a ball.
+        internal static string Join(string way)
         {
-            for (int i = 0; i < stock; i++)
+            _join = int.TryParse(way, out int n) && n >= 0 ? n : -1;
+            return "odd player: " + (_join < 0 ? "from the run's seed" : "way " + (_join & 3));
+        }
+
+        // Even: join group way / 2. Odd: a ball of their own. One in three each, the same on every peer: the run's seed and finished levels.
+        static int Way(bool weights)
+        {
+            bool ball = weights && Ball() != null;
+            if (_join >= 0) return ball ? _join & 3 : _join & 2;
+            var run = NetworkSingleton<NetworkSession>.Instance?.runDataManager;
+            if (run == null) run = UnityEngine.Object.FindObjectOfType<RunDataManager>();
+            if (run == null) Plugin.L.LogWarning("Chains: no run data, the odd player's tie is picked without the run's seed.");
+            uint x = run == null ? 0u : unchecked((uint)(run.runSeed * 31 + run.completedLevels));
+            x = unchecked(x * 2654435761u);
+            x ^= x >> 15;
+            x = unchecked(x * 2246822519u);
+            x ^= x >> 13;
+            int pick = (int)(x % (ball ? 3u : 2u));
+            return pick == 2 ? 1 : pick << 1;
+        }
+
+        // The stock ball for one player (BallAndChain).
+        static UnityEngine.GameObject Ball()
+        {
+            if (_ball != null) return _ball;
+            var all = UnityEngine.Resources.FindObjectsOfTypeAll<ArenaChainTogether>();
+            for (int i = 0; i < all.Length; i++)
             {
-                if (links[i].player0SpawnIndex == player) return links[i].player1SpawnIndex;
-                if (links[i].player1SpawnIndex == player) return links[i].player0SpawnIndex;
+                var weights = all[i] == null ? null : all[i].dynamicChainConnections;
+                for (int k = 0; weights != null && k < weights.Count; k++)
+                {
+                    var w = weights[k];
+                    var who = w == null ? null : w.connectedPlayers;
+                    if (who == null || who.Count != 1 || w.objectPrefab == null || w.objectPrefab.name != "ChainWeight") continue;
+                    return _ball = w.objectPrefab;
+                }
             }
-            return -1;
+            return null;
         }
 
         static bool AllLinked(List<Link> links)
@@ -371,22 +424,18 @@ namespace MorePlayers
             return true;
         }
 
-        // Every stock player hangs on a weight shared with another; returns the entry that holds player 0.
-        static Dyn SharedByAll(List<Dyn> weights, int stock)
+        // Every stock player hangs on a weight shared with another, and no weight holds them all.
+        static bool SharedByAll(List<Dyn> weights, int stock)
         {
-            Dyn first = null;
             int held = 0;
             for (int i = 0; i < stock; i++)
             {
                 var who = weights[i].connectedPlayers;
-                if (who == null || who.Count < 2) return null;
+                if (who == null || who.Count < 2 || who.Count >= Stock) return false;
                 for (int k = 0; k < who.Count; k++)
-                {
                     if (who[k] < Stock) held++;
-                    if (who[k] == 0) first = weights[i];
-                }
             }
-            return held == Stock ? first : null;
+            return held == Stock;
         }
 
         static readonly System.Collections.Generic.Dictionary<int, int> _spread = new System.Collections.Generic.Dictionary<int, int>();
@@ -549,7 +598,19 @@ namespace MorePlayers
             return c;
         }
 
-        // Added entries hold a player above the stock four; an added weight entry never holds player 0.
+        // RandomlySelectChainLayout reads SlowsPlayersDown (66FDA0: any weight with a prefab), so it must see stock data.
+        internal static void StripAll(ArenaLayout arena)
+        {
+            var all = arena == null ? null : arena.chainLayouts;
+            for (int i = 0; all != null && i < all.Length; i++)
+            {
+                var t = all[i] == null ? null : all[i].TryCast<ArenaChainTogether>();
+                if (t == null || Loop(t) || FindExtra(t.name) != null) continue;
+                Strip(t.playerChainConnections, t.staticChainConnections, t.dynamicChainConnections);
+            }
+        }
+
+        // Added links, anchors and weight players are the ones above the stock four.
         static void Strip(List<Link> links, List<Fixed> anchors, List<Dyn> weights)
         {
             if (links != null)
@@ -564,13 +625,15 @@ namespace MorePlayers
                 var who = weights[i].connectedPlayers;
                 if (who == null) continue;
                 bool extra = false, first = false;
+                int stock = 0;
                 for (int k = 0; k < who.Count; k++)
                 {
-                    if (who[k] >= Stock) extra = true;
+                    if (who[k] >= Stock) extra = true; else stock++;
                     if (who[k] == 0) first = true;
                 }
                 if (!extra) continue;
-                if (!first) { weights.RemoveAt(i); continue; }
+                // A stock entry that took extra players holds player 0 or two stock players; (3 4 5) is a copy of (0 1 2).
+                if (!first && stock < 2) { weights.RemoveAt(i); continue; }
                 for (int k = who.Count - 1; k >= 0; k--)
                     if (who[k] >= Stock) who.RemoveAt(k);
             }
