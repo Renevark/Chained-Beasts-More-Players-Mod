@@ -11,7 +11,7 @@ namespace MorePlayers
     public class Plugin : BasePlugin
     {
         public const string Guid = "chainedbeasts.moreplayers";
-        public const string Version = "0.1.3";
+        public const string Version = "1.0.0";
         public const int Capacity = 6;
         internal const string MoreColors = "chainedbeasts.morecolors";
 
@@ -28,6 +28,7 @@ namespace MorePlayers
             var enabled = Config.Bind("General", "Enabled", false,
                 "Raise the player limit to " + Capacity + ". Online, every player needs the same More Players file, the same [Balance] values and the same number of More Colors colours; other games are refused as a version mismatch, in both directions. Turn this off to play with the unmodded game.");
             if (!enabled.Value) { L.LogInfo("More Players is off (General/Enabled)."); return; }
+            ModShared.CrashReports.Off(Log);
             BarSlots = Config.Bind("Layout", "PlayerBarSlots", 5, "Slots per row of a page in the bottom player bar above four players; the rest scroll. 7 shows all (smallest), 4 gives the largest icons.").Value;
             BarStretch = UnityEngine.Mathf.Clamp(Config.Bind("Layout", "PlayerBarStretch", 1.25f, "Extra height of the bottom player bar above four players, as a factor on its scale (1 keeps the icons square, 1.25 is a quarter taller).").Value, 1f, 1.6f);
             Base5 = UnityEngine.Mathf.Clamp(Config.Bind("Balance", "EnemyBudgetFive", 3f, "Enemy budget and big boss health base for five players. The game's own values: 1.6 for two players, 2.15 for three, 2.6 for four.").Value, 0.5f, 20f);

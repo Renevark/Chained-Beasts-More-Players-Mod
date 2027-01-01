@@ -13,7 +13,7 @@ namespace MoreColors
     public class Plugin : BasePlugin
     {
         public const string Guid = "chainedbeasts.morecolors";
-        public const string Version = "0.2.1";
+        public const string Version = "0.2.2";
 
         internal static ManualLogSource L;
         internal static ConfigEntry<bool> CompressTextures;
@@ -39,6 +39,7 @@ namespace MoreColors
             }
             Palette.Load(colours.Value);
             if (Palette.Extra.Length == 0) { L.LogInfo("No extra colours configured; nothing to do."); return; }
+            ModShared.CrashReports.Off(Log);
 
             _harmony = new Harmony(Guid);
             Type model = typeof(AgentModel);

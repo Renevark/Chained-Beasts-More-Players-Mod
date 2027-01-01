@@ -1,0 +1,64 @@
+Third-party software in this package
+====================================
+
+The full More Players package carries the BepInEx mod loader so that it works after one extraction. None of
+the files listed here were written by the authors of More Players or More Colors, and none were modified. Each
+stays under its own licence; the licence texts are in this folder. The sources are at the addresses given.
+
+Loader
+------
+BepInEx 6 (bleeding edge build 785): BepInEx\core\BepInEx.*.dll
+    Copyright (C) 2020 BepInEx Team. GNU LGPL 2.1 or later (LGPL-2.1.txt).
+    https://github.com/BepInEx/BepInEx
+Unity Doorstop: winhttp.dll, doorstop_config.ini
+    NeighTools. GNU LGPL 2.1 (LGPL-2.1.txt).
+    https://github.com/NeighTools/UnityDoorstop
+Il2CppInterop: BepInEx\core\Il2CppInterop.*.dll
+    BepInEx Team and contributors. GNU LGPL 3.0 (LGPL-3.0.txt, GPL-3.0.txt).
+    https://github.com/BepInEx/Il2CppInterop
+HarmonyX: BepInEx\core\0Harmony.dll
+    Copyright (c) 2020 BepInEx. MIT (MIT.txt).
+    https://github.com/BepInEx/HarmonyX
+MonoMod: BepInEx\core\MonoMod.*.dll
+    Copyright (c) 2015 - 2020 0x0ade. MIT (MIT.txt).
+    https://github.com/MonoMod/MonoMod
+Mono.Cecil: BepInEx\core\Mono.Cecil*.dll
+    Copyright (c) 2008 - 2015 Jb Evain. Copyright (c) 2008 - 2011 Novell, Inc. MIT (MIT.txt).
+    https://github.com/jbevain/cecil
+AsmResolver: BepInEx\core\AsmResolver*.dll
+    Copyright (c) 2016-2026 Washi. MIT (MIT.txt).
+    https://github.com/Washi1337/AsmResolver
+Cpp2IL, LibCpp2IL, StableNameDotNet, WasmDisassembler: BepInEx\core
+    Copyright (c) 2020 Sam Byass. MIT (MIT.txt).
+    https://github.com/SamboyCoding/Cpp2IL
+Disarm: BepInEx\core\Disarm.dll
+    Copyright (c) 2025 Sam Byass. MIT (MIT.txt).
+    https://github.com/SamboyCoding/Disarm
+Iced: BepInEx\core\Iced.dll
+    Copyright (C) 2018-present iced project and contributors. MIT (MIT.txt).
+    https://github.com/icedland/iced
+Capstone.NET: BepInEx\core\Gee.External.Capstone.dll
+    Copyright (c) Ahmed Garhy. MIT (MIT.txt). A binding for the Capstone engine,
+    Copyright (c) 2013, COSEINC. BSD 3-Clause (BSD-3-Clause-Capstone.txt).
+    https://github.com/9ee1/Capstone.NET  https://github.com/capstone-engine/capstone
+AssetRipper.CIL, AssetRipper.Primitives: BepInEx\core
+    Copyright (c) 2024 ds5678 (CIL); AssetRipper (Primitives). MIT (MIT.txt).
+    https://github.com/AssetRipper
+SemanticVersioning: BepInEx\core\SemanticVersioning.dll
+    Copyright (c) Adam Reeve. MIT (MIT.txt).
+    https://github.com/adamreeve/semver.net
+Dobby: BepInEx\core\dobby.dll
+    jmpews. Apache 2.0 (Apache-2.0.txt).
+    https://github.com/jmpews/Dobby
+
+Runtime
+-------
+.NET runtime 6.0.7, with Microsoft.Extensions.* and Microsoft.Bcl.AsyncInterfaces: dotnet\
+    Copyright (c) .NET Foundation and Contributors. MIT (MIT.txt).
+    https://github.com/dotnet/runtime/tree/v6.0.7
+    Its own third-party notices: https://github.com/dotnet/runtime/blob/v6.0.7/THIRD-PARTY-NOTICES.TXT
+
+Not included
+------------
+Unity's base libraries and the files the loader generates from the game are not in this package. The loader
+downloads the first and builds the second on the first start.

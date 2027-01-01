@@ -350,6 +350,7 @@ namespace MorePlayers
         {
             try { Pace.Tick(__instance); }
             catch (Exception e) { Fail(nameof(TimeTickPost), e); }
+            if ((UnityEngine.Time.frameCount & 15) == 0) ModShared.CrashReports.Check();
         }
 
         internal static void TimeScalePost(ref float __result)

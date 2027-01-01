@@ -14,6 +14,7 @@ namespace MoreColors
         {
             if ((++_frame & 7) != 0) return;
             Hooks.ModelDepth = 0;
+            ModShared.CrashReports.Check();
             try { SaveGuard.Sync(false); }
             catch (Exception e) { Hooks.Fail("Ticker save", e); }
             try { if (Lib.Ensure()) Bank.Step(); }

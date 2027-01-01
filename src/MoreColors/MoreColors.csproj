@@ -3,11 +3,13 @@
   <PropertyGroup>
     <AssemblyName>MoreColors</AssemblyName>
     <RootNamespace>MoreColors</RootNamespace>
-    <Version>0.2.1</Version>
+    <Version>0.2.2</Version>
     <DefineConstants Condition="'$(Probe)' == 'true'">$(DefineConstants);PROBE</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>
+    <Reference Include="UnityEngine.CrashReportingModule"><HintPath>$(BepInExInterop)\UnityEngine.CrashReportingModule.dll</HintPath><Private>false</Private></Reference>
+    <Compile Include="..\Shared\CrashReports.cs" Link="CrashReports.cs" />
     <Reference Include="Assembly-CSharp"><HintPath>$(BepInExInterop)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Assembly-CSharp-firstpass"><HintPath>$(BepInExInterop)\Assembly-CSharp-firstpass.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.UI"><HintPath>$(BepInExInterop)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
