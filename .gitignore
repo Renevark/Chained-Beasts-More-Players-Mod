@@ -4,7 +4,7 @@ obj/
 tools/RvaDump/out/
 dist/
 
-# generated from the game binary (rebuild with the commands in CLAUDE.md)
+# generated from the game binary
 decomp/
 gh/proj/
 gh/out/

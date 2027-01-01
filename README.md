@@ -93,8 +93,10 @@ Add `-p:Deploy=true` to copy the DLL into `BepInEx\plugins`.
 | `src/DevHarness` | A development-only plugin that drives a muted, windowed test instance. It is not part of the packages. |
 | `tools`, `gh` | Reverse engineering and test scripts. |
 | `docs/more-players` | Research notes on raising the player count. |
-| `CHANGELOG.md` | What changed and why, in full. |
-| `CLAUDE.md` | Working notes for the AI assistant used on this project; they double as the developer guide. |
+
+## Licence
+
+The mods' own code is under the MIT licence; see [LICENSE](LICENSE).
 
 ## Credits
 

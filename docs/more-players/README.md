@@ -206,13 +206,13 @@ and screen rectangles from the running game.
 - Whether eight players fit in the fight camera, and frame time with more enemies.
 - The 3D rooms (lobby cells, trainer, surgeon line-up) were measured as UI rectangles only; camera and prop positions
   for 5+ need a pass in the running game.
-- Kick, Twitch polls and host migration were not read. The boss scripts were (`CHANGELOG.md`): no per-player limits.
+- Kick, Twitch polls and host migration were not read. The boss scripts were (project changelog, not in this repository): no per-player limits.
 - Dense slots: several arrays are sized by player count but indexed by slot, so a gap after a disconnect would throw.
   True at four players too; the lobby work must keep slots without gaps.
 
 ## 10. Live state
 
-Local co-op, dev instance, six virtual players. History is in `CHANGELOG.md`.
+Local co-op, dev instance, six virtual players. History is in the project changelog (not in this repository).
 
 Works without exceptions:
 - Lobby: six join, pick colours and ready; four players with the mod match stock.
@@ -235,7 +235,7 @@ Works without exceptions:
 - Six layouts for exactly six players (`Chains.Extras`): snake of four and a pair, two triangles, an H, 3 + 2 + 1, two
   rings of three, and a ring of three players each dragging a partner. They are copies of stock layouts appended to
   each arena's list, picked by the game's own weights (1 each, about 10% of six-player levels together).
-- The chain hooks were audited twice by an independent agent; findings and fixes are in `CHANGELOG.md`.
+- The chain hooks were audited twice by an independent agent; findings and fixes are in the project changelog (not in this repository).
 - Crowd result pages after a fight: six pages at 4/6.
 
 Wrong or missing:
@@ -245,7 +245,7 @@ Wrong or missing:
 - Player 5's button glyphs show the global device (slot 4 is `eInputSource.GLOBAL`).
 
 Afflictions across six: fight, healer, trainer and surgeon checked in local co-op with injuries on players 5 and 6
-(`CHANGELOG.md`). Boss fights, the surgeon after a boss, win and loss endings, podium and final stats checked with six
-(`CHANGELOG.md`); enemy budget and big boss health are extended to five and six (`Balance.cs`, `[Balance]` config).
+(project changelog, not in this repository). Boss fights, the surgeon after a boss, win and loss endings, podium and final stats checked with six
+(project changelog, not in this repository); enemy budget and big boss health are extended to five and six (`Balance.cs`, `[Balance]` config).
 Not run yet: restore of a saved run, anything online.
-Do not copy a `ChainAttachmentPoint`: a second one under the ring made memory run away in the hub (see `CHANGELOG.md`).
+Do not copy a `ChainAttachmentPoint`: a second one under the ring made memory run away in the hub (project changelog, not in this repository).

@@ -230,7 +230,7 @@ Found by `tools/imm4.py` in the functions above; none is a player count.
 
 ## 6. Live checks
 
-Run with six virtual players in local co-op; results are in `CHANGELOG.md` ("Afflictions across six players").
+Run with six virtual players in local co-op; results are in the project changelog (not in this repository) ("Afflictions across six players").
 Done: 1 (offer flags), 3, 5 (with the hooks in place), 6, 7, 9. Item 4 cannot be run: `Contagious` is `ReadyToTest`
 and not available in this build. Items 2 and 8 need an online session. Item 2's `GivePlayerForceInjuryType` goes
 through `PlayerData.AddInjury` (7AD010), which refuses an injury not offered in the current mode;
