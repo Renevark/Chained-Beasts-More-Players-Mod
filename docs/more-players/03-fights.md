@@ -116,7 +116,7 @@ How it works. One shared `ArenaCamera` (singleton; `zoomMin` +0x40 = 50, `zoomMa
 | --- | --- | --- | --- | --- | --- |
 | Target group members | 6C0040; Cinemachine `AddMember` (a List) | E | No limit | None | CONFIRMED |
 | Framing limits (`zoomMin`/`zoomMax`, group framing size, min/max distance on the transposer) | `ArenaCamera` fields; prefab values | E | Online: unchanged. Local co-op with 5+ on one screen: the group may not fit at max zoom | Raise `zoomMax` and the transposer's maximum distance by player count after dumping the values | PLAUSIBLE |
-| Off-screen markers: `Dictionary<ulong, UIOffscreenPlayerMarker>` | `UIGameHUD` +0x158; `RefreshOffscreenPlayerMarkers` 941D80 (not read) | E | Dictionary keyed by object id; no limit expected. Marker colour comes from the per-player colour arrays (other report) | Check live | PLAUSIBLE |
+| Off-screen markers: `Dictionary<ulong, UIOffscreenPlayerMarker>` | `UIGameHUD` +0x158; `RefreshOffscreenPlayerMarkers` 941D80 (not read) | E | Dictionary keyed by object id; no limit expected. Marker color comes from the per-player color arrays (other report) | Check live | PLAUSIBLE |
 
 ### 2.5 Downed, revive, game over
 
@@ -179,7 +179,7 @@ AIAttackerPie.c:121) appends, `RearrangeSlices` (649EA0, :1120) spreads the book
 | --- | --- | --- | --- | --- | --- |
 | `Player.contagiousCarrierLastInRange = new float[4]` (+0x988) | ctor 797FF0, Player.c:37591; `GetContagiousCarriersInRange` 76F340, Player.c:23236 guards `playerIndex < Length` | B | No crash. A contagious carrier (injury 0x3F0) with index >= 4 is ignored by every other player | Postfix on the Player ctor or spawn: replace with `float[N]`, same initial value as the original entries | CONFIRMED |
 | `PlayerManager.GetRandomAlly` | 7D4AF0, PlayerManager.c | E | Builds a List from `players`; any N | None | CONFIRMED |
-| `UIGameHUD.playerHealthBarPrefabs[PlayerIndex]` (+0x48, local players) and `playerClientHealthBarPrefabs[PlayerIndex]` (+0x50, remote players) | `CreateAgentHealthBar` 93FF50, UIGameHUD.c:3834 (player part about 4040-4070) | A | IndexOutOfRange when the bar of player index >= 4 is created: no health bar, and whatever the caller does after it is skipped | At HUD Awake (93F0A0) grow both arrays to N, entries 4+ = copies of entries 0-3 (colour then fixed up by the colours work) | CONFIRMED (code); lengths PLAUSIBLE |
+| `UIGameHUD.playerHealthBarPrefabs[PlayerIndex]` (+0x48, local players) and `playerClientHealthBarPrefabs[PlayerIndex]` (+0x50, remote players) | `CreateAgentHealthBar` 93FF50, UIGameHUD.c:3834 (player part about 4040-4070) | A | IndexOutOfRange when the bar of player index >= 4 is created: no health bar, and whatever the caller does after it is skipped | At HUD Awake (93F0A0) grow both arrays to N, entries 4+ = copies of entries 0-3 (color then fixed up by the colors work) | CONFIRMED (code); lengths PLAUSIBLE |
 | `UIAgentHealthBar.Initialise`: loop bound `min(array(+0x120).Length, PlayerCount)` | 9194A0, UIAgentHealthBar.c:640 | C | Safe clamp; whatever it shows per player stops at the array length | Check live what the array is | CONFIRMED (bound) |
 | `MusicManager.playerPitches = new int[4]` (+0xD8) | ctor 6755B0, MusicManager.c:2490 | B | No reader found; unused | None | PLAUSIBLE |
 | `Enemy.get_IsReadyForExecution` (696E40) and `Player.UpdateStuckInObstacleRescue` allocate a 4-element array of the same non-player type | arr of class `_DAT_184d75958` | B | Looks like a 4-corner or 4-direction probe, not players (not read in full) | None expected | PLAUSIBLE |

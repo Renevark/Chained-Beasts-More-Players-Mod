@@ -173,7 +173,7 @@ Built: `src/MorePlayers/Handshake.cs`.
   `Full+6a-ff647fa`.
 - Hash inputs: mod version, protocol character (raised on any change to the wire format or to anything in the
   generation path), `Capacity`, a digest of the patch table (`Patcher.Digest`), the four `[Balance]` values after
-  clamping, the length of the colour table (4, or More Colors' count: the host hands players five and six an index
+  clamping, the length of the color table (4, or More Colors' count: the host hands players five and six an index
   of 4 or more, and a client with a shorter table reads past its end), and the module version id of the DLL, so two
   builds with different code never share a tag.
 - The getter feeds all three controllers' `ConnectionApproval`, the payload built at start-up and on every transport

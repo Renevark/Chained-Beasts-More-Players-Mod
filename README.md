@@ -3,7 +3,7 @@
 Two mods for [Chained Beasts](https://store.steampowered.com/app/3569420/) (Featherweight Games):
 
 - **More Players** raises the lobby from four players to six, online and in local co-op.
-- **More Colors** adds eight beast colours, so six players can each have their own.
+- **More Colors** adds eight beast colors, so six players can each have their own.
 
 ![Six players in the lobby](docs/img/lobby-six.jpg)
 
@@ -53,8 +53,8 @@ the save itself still loads without the mod. Runs with four or fewer players are
 To play with unmodded players again, move both `MorePlayers.dll` and `MoreColors.dll` out of `BepInEx\plugins` and
 restart the game. Put them back to play modded.
 
-`Enabled = false` in `BepInEx\config\chainedbeasts.moreplayers.cfg` turns off More Players only. The extra colours
-stay, and More Colors on its own does not check the other players: in a lobby with unmodded players an extra colour
+`Enabled = false` in `BepInEx\config\chainedbeasts.moreplayers.cfg` turns off More Players only. The extra colors
+stay, and More Colors on its own does not check the other players: in a lobby with unmodded players an extra color
 breaks their game. Do not mix More Colors with unmodded players.
 
 ## After a game update
@@ -88,7 +88,7 @@ Add `-p:Deploy=true` to copy the DLL into `BepInEx\plugins`.
 
 | Path | What |
 | --- | --- |
-| `src/MoreColors` | The colour mod. Design and limits: `src/MoreColors/NOTES.md`. |
+| `src/MoreColors` | The color mod. Design and limits: `src/MoreColors/NOTES.md`. |
 | `src/MorePlayers` | The player count mod: byte patches listed in `sites.txt` plus hooks. |
 | `src/DevHarness` | A development-only plugin that drives a muted, windowed test instance. It is not part of the packages. |
 | `tools`, `gh` | Reverse engineering and test scripts. |

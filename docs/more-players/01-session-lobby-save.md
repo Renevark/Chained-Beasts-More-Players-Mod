@@ -78,9 +78,9 @@ beastIndex, ..., slotAssigned +0xB0, slotFocused +0xB8, ...) and two tattoo arra
 | `PlayerSlot(this, i)` created for `i < 4`; each takes `characterSpawnPoints[i]`, `characterLights[i]`, `characterReadyLights[i]`, `cellDoors[i]`, `cursedFireNPFX[i]` | `OnNetworkSpawn` 0x6F2D00 (`:4635`), `cmp ebx,4` at 0x6F3168. Arrays at +0xC0, +0xC8, +0xD0, +0xD8, +0x148/150/158 | LIT-LOOP + PREFAB | no slot object, so no model, door or lights for player 5+; with the loop patched alone, `characterSpawnPoints[4]` throws | Prefix on `OnNetworkSpawn`: clone the scene objects and grow the five arrays to `CAP` (new cell positions have to be designed), then the patched loop builds the slots | CONFIRMED (loop); array sizes of 4 are PLAUSIBLE |
 | Restore names: four separate `NetworkVariable<FixedString64Bytes>` `restorePlayer0Name..3Name` (+0x1C8..+0x1E0) | written in `OnNetworkSpawn` (`:5147`-`:5213`); read by `GetRestorePlayerName` 0x6E3B80 (`:14441`) | FIELDS | read: slot 4+ returns the default "Player N" text. Write: for index 4+ no case matches and the code writes into `restorePlayer0Name`, so slot 0 shows the last extra player's name | Do not add NetworkVariables. Prefix `GetRestorePlayerName` for `slotIndex >= 4` to return `activeCheckpoint.runData.playerDatas[slot].playerName` (the checkpoint is already sent to clients by `BroadcastCheckpointRpc`); postfix `OnNetworkSpawn` to rewrite `restorePlayer0Name` | CONFIRMED (code); that `playerName` travels in the checkpoint RPC is PLAUSIBLE |
 | Restore loop bounded by the checkpoint's `playerCount`, writing the `restore*` UIState arrays | `OnNetworkSpawn` (`:5074`-`:5150`) | dynamic bound into size-4 arrays | throws at index 4 when a checkpoint has more than 4 players. This is what breaks the unmodded game, see 2.6 | fixed by the larger UIState arrays | CONFIRMED |
-| Loops over 4 players in lobby logic | `get_IsOpenToJoin` 0x6FB6C0 (@0x6FB732); `OnClientConnected` 0x6F19E0 (@0x6F205F); `OnClientDisconnected` 0x6F2180 (@0x6F239D); `GetInviteSlotIndex` 0x6E38F0 (@0x6E3954); `CommitClientPreferences` 0x6E2E90 (@0x6E332C); `BroadcastStateUpdateRpc` 0x6E29C0 (@0x6E2DE0); `SendStateRpc` 0x6F4240 (@0x6F458F); `HandleNavigationRpc` 0x6EBEC0 (@0x6EC69B, 0x6EC81B, 0x6ECA37); `HandleSubmitRpc` 0x6EE200 (@0x6EE9F7, 0x6EEC37, 0x6EED4C, 0x6EED82, 0x6EED8E, 0x6EF2E5); `HandleGameStart` 0x6E5D80 (@0x6E6F50); `HandleRestoreCheckpointActivated` 0x6EDD50 (@0x6EDFEF); `HandleRestoreCheckpointCancelled` 0x6EE020 (@0x6EE1D9); `HandleColorSelected` 0x6E55B0 (@0x6E55F7); `AssignPlayerColor` 0x6E2290 (@0x6E237B) | LIT-LOOP | players 5+ skipped: lobby stays "open" wrongly, ready counting ignores them, colour swaps miss them, no invite slot, `AssignPlayerIndex` not called for them at game start | Byte patch each. Each site must be classified against the decompile first; three sites in `HandleSubmitRpc` were not individually classified | CONFIRMED for the listed functions; per-site meaning in `HandleSubmitRpc`/`HandleNavigationRpc` PLAUSIBLE |
+| Loops over 4 players in lobby logic | `get_IsOpenToJoin` 0x6FB6C0 (@0x6FB732); `OnClientConnected` 0x6F19E0 (@0x6F205F); `OnClientDisconnected` 0x6F2180 (@0x6F239D); `GetInviteSlotIndex` 0x6E38F0 (@0x6E3954); `CommitClientPreferences` 0x6E2E90 (@0x6E332C); `BroadcastStateUpdateRpc` 0x6E29C0 (@0x6E2DE0); `SendStateRpc` 0x6F4240 (@0x6F458F); `HandleNavigationRpc` 0x6EBEC0 (@0x6EC69B, 0x6EC81B, 0x6ECA37); `HandleSubmitRpc` 0x6EE200 (@0x6EE9F7, 0x6EEC37, 0x6EED4C, 0x6EED82, 0x6EED8E, 0x6EF2E5); `HandleGameStart` 0x6E5D80 (@0x6E6F50); `HandleRestoreCheckpointActivated` 0x6EDD50 (@0x6EDFEF); `HandleRestoreCheckpointCancelled` 0x6EE020 (@0x6EE1D9); `HandleColorSelected` 0x6E55B0 (@0x6E55F7); `AssignPlayerColor` 0x6E2290 (@0x6E237B) | LIT-LOOP | players 5+ skipped: lobby stays "open" wrongly, ready counting ignores them, color swaps miss them, no invite slot, `AssignPlayerIndex` not called for them at game start | Byte patch each. Each site must be classified against the decompile first; three sites in `HandleSubmitRpc` were not individually classified | CONFIRMED for the listed functions; per-site meaning in `HandleSubmitRpc`/`HandleNavigationRpc` PLAUSIBLE |
 | Guards `index > 3` | `GetDisplayNameClientIndex` 0x6E3780 (@0x6E37AA); `EnsureDisplayNameClientIndex` 0x6E3360 (@0x6E3390); `NavigateDisplayNameClient` 0x6F1670 (@0x6F16EF, and `cmp ebx,4; jae` @0x6F1734); `HandleNavigationDisplayNameHoverRpc` 0x6E9110 (@0x6E93DB); `StoreLocalPlayerPreferences` 0x6F4610 (`cmp r14d,3; ja` @0x6F47EE); `PlayerSlot.FlashNewlyEquippedTattoos` 0x735CB0 (@0x735D4D, 0x735DDC); `PlayerSlot.Refresh` 0x736A40 (`:3315`, `:3549`, `:3562`) | LIT-GUARD | ignored: no name navigation, preferences of local players 5+ not stored, slot visuals not refreshed | Byte patch to `CAP-1` | CONFIRMED |
-| Not player limits (leave alone) | `HandleNavigationColourSelectedRpc` 0x6E81C0 @0x6E8452 and the clamp in `HandleNavigationRpc` `:8462` (colour index, MoreColors owns them); `HandleRestoreCheckpointActivated` @0x6EDDF4 (cursed tier clamp 0..3); `HandleGameStart` @0x6E6768 (tattoo slot loop, PLAUSIBLE) | OTHER | none | none | CONFIRMED |
+| Not player limits (leave alone) | `HandleNavigationColourSelectedRpc` 0x6E81C0 @0x6E8452 and the clamp in `HandleNavigationRpc` `:8462` (color index, MoreColors owns them); `HandleRestoreCheckpointActivated` @0x6EDDF4 (cursed tier clamp 0..3); `HandleGameStart` @0x6E6768 (tattoo slot loop, PLAUSIBLE) | OTHER | none | none | CONFIRMED |
 
 The full machine-code list for this type (44 functions, 127 immediates) was produced with a capstone scan; it has to be
 regenerated and classified again after any game update.
@@ -90,8 +90,8 @@ regenerated and classified again after any game update.
 | What | Where | Kind | At player 5+ | Remedy | Conf. |
 | --- | --- | --- | --- | --- | --- |
 | `UIGameServerLobby.pages` (+0x30), four `UIGameServerLobbyPage` | `Initialise` 0x965450 (`cmp ebx,4` @0x96560C); `Refresh` 0x967340 (@0x967792, 0x967977); `RefreshCursors` 0x966B30 (`cmp ecx,3; ja` @0x966D82, loop @0x96716F) | PREFAB + LIT-LOOP | no page for player 5+; with loops patched alone `pages[4]` throws | Clone a page per extra player before `Initialise`, grow the array, re-lay out the row; then byte patch the loops | CONFIRMED (loops); four pages in the prefab is PLAUSIBLE |
-| `UIGameServerLobbyPage` per-player loops and a `new bool[4]` | `Initialise` 0x95F2F0 (@0x95F3E9); `Refresh` 0x962590 (@0x96285E, 0x9629C5); `IsInviteFocusedLocally` 0x95FBC0 (@0x95FC72); `RefreshRestoreState` 0x960060 (@0x9604E8); `.ctor` 0x964830 (`mov edx,4` @0x9648AB) | LIT-LOOP, LIT-ARR | players 5+ ignored in "who holds this colour / slot" checks | Byte patch. `Refresh` @0x963ACE and @0x963C04 are state-enum compares, not players | CONFIRMED |
-| `UIGameServerLobbyColour.Refresh` loop over players | 0x95B820, `cmp` @0x95B912 | LIT-LOOP | a colour held by player 5+ is not shown as taken | Byte patch | CONFIRMED |
+| `UIGameServerLobbyPage` per-player loops and a `new bool[4]` | `Initialise` 0x95F2F0 (@0x95F3E9); `Refresh` 0x962590 (@0x96285E, 0x9629C5); `IsInviteFocusedLocally` 0x95FBC0 (@0x95FC72); `RefreshRestoreState` 0x960060 (@0x9604E8); `.ctor` 0x964830 (`mov edx,4` @0x9648AB) | LIT-LOOP, LIT-ARR | players 5+ ignored in "who holds this color / slot" checks | Byte patch. `Refresh` @0x963ACE and @0x963C04 are state-enum compares, not players | CONFIRMED |
+| `UIGameServerLobbyColour.Refresh` loop over players | 0x95B820, `cmp` @0x95B912 | LIT-LOOP | a color held by player 5+ is not shown as taken | Byte patch | CONFIRMED |
 | `UIGameReconnectLobby.playerStatuses` (+0x48) | `Refresh` 0x94DE90 (`UIGameReconnectLobby.c:425`) loops over the array length | PREFAB | no status row for players beyond the array; no exception seen | Clone rows and grow the array | loop CONFIRMED; array size PLAUSIBLE |
 | `GameReconnectLobby.UIState` | sized by `clientCount`; serialiser allocates by count | none | works | none | CONFIRMED |
 
@@ -120,13 +120,13 @@ Save layout: `PersistentData.Data` (Newtonsoft JSON) holds `CheckpointSolo` (+0x
 | `PersistentData.Data.OnDataChanged` `mov edx,4` at 0x88264C | adds the value 4 to a list | OTHER | not a player limit | none | CONFIRMED |
 | `Data.TattooPreferences` (list of arrays), `CosmeticPreferences` (list) | written by `StoreLocalPlayerPreferences` | unknown | may be indexed per local player | check when implementing local co-op | not examined |
 
-### 2.7 Colours beyond what MoreColors handles
+### 2.7 Colors beyond what MoreColors handles
 
 | What | Where | Kind | At player 5+ | Remedy | Conf. |
 | --- | --- | --- | --- | --- | --- |
-| `AssignPlayerColor`: collects the colours of the other players for `i < 4`; if the preference is taken, picks the first free colour among 0..3; throws `System.Exception` when none is free | 0x6E2290 (`GameServerLobby.c:11015`), `cmp ebx,4; jl` @0x6E237B, `cmp edi,4; jge` @0x6E23BA. MoreColors only clamps the preference in a prefix; the body is stock | LIT-LOOP | with four stock colours the 5th player always hits the exception, inside `OnClientConnected` | Replace the body with a prefix: scan all `CAP` players, choose from every colour the colour mod provides. More colours than players is a hard requirement, so the colour mod (or a built-in equivalent) is a prerequisite | CONFIRMED |
-| Colour swap and "taken" display | `HandleColorSelected` @0x6E55F7, `HandleSubmitRpc` swap loops, `UIGameServerLobbyColour.Refresh` @0x95B912 | LIT-LOOP | two players can end up with the same colour; taken colours shown as free | Byte patch (listed in 2.3 and 2.4) | CONFIRMED |
-| MoreColors' stock fallback `index % 4` for saved and sent colour preferences | `src/MoreColors` (`SaveGuard`, client clamp) | OTHER | harmless, but gives duplicates as a preference; `AssignPlayerColor` then resolves it | none | CONFIRMED |
+| `AssignPlayerColor`: collects the colors of the other players for `i < 4`; if the preference is taken, picks the first free color among 0..3; throws `System.Exception` when none is free | 0x6E2290 (`GameServerLobby.c:11015`), `cmp ebx,4; jl` @0x6E237B, `cmp edi,4; jge` @0x6E23BA. MoreColors only clamps the preference in a prefix; the body is stock | LIT-LOOP | with four stock colors the 5th player always hits the exception, inside `OnClientConnected` | Replace the body with a prefix: scan all `CAP` players, choose from every color the color mod provides. More colors than players is a hard requirement, so the color mod (or a built-in equivalent) is a prerequisite | CONFIRMED |
+| Color swap and "taken" display | `HandleColorSelected` @0x6E55F7, `HandleSubmitRpc` swap loops, `UIGameServerLobbyColour.Refresh` @0x95B912 | LIT-LOOP | two players can end up with the same color; taken colors shown as free | Byte patch (listed in 2.3 and 2.4) | CONFIRMED |
+| MoreColors' stock fallback `index % 4` for saved and sent color preferences | `src/MoreColors` (`SaveGuard`, client clamp) | OTHER | harmless, but gives duplicates as a preference; `AssignPlayerColor` then resolves it | none | CONFIRMED |
 
 ### 2.8 Other
 
@@ -150,7 +150,7 @@ Save layout: `PersistentData.Data` (Newtonsoft JSON) holds `CheckpointSolo` (+0x
    match, **connected count must be below 4**, and after `CloseLobby` the PlayerID must be in the whitelist.
 4. Transport `ClientConnected` (Steam 0xA35560): `ClientIdentifier.Assign` gives the lowest free player index. No limit.
 5. `NetworkSession.ServerClientConnected`: adds to the client list, then `readyForNextScene[playerIndex]` (size 4).
-6. `GameServerLobby.OnClientConnected`: UIState arrays (size 4), `SetState` guard, `AssignPlayerColor` (4 colours).
+6. `GameServerLobby.OnClientConnected`: UIState arrays (size 4), `SetState` guard, `AssignPlayerColor` (4 colors).
 7. `GameServerLobby.Update`: start refused while more than 4 clients are present.
 
 Local co-op skips 1 to 3 and is gated by `AddLocalClient` (count below 4), then follows 4 to 7.
@@ -166,7 +166,7 @@ Host and every client need the same patch set (the serialisers are shared).
 4. `ClientList`: ctor (3 sites), `Write` (1), `NetworkSerialize` (3 instances).
 5. `NetworkSceneRoot`: ctor array and `NotifyStateRpc` minimum.
 6. `GameServerLobby.UIState`: ctor (58 sites by pattern), `NetworkSerialize` (3 instances), the 10 accessor guards.
-7. `AssignPlayerColor` replaced, with at least as many colours as players.
+7. `AssignPlayerColor` replaced, with at least as many colors as players.
 
 At that point a 5th client is accepted, has player index 4, appears in the client list on every machine and has lobby state.
 It is still invisible and cannot start a run. For that: `GameServerLobby` ctor arrays, the `PlayerSlot` loop with cloned
@@ -213,7 +213,7 @@ What the mod has to do (same place MoreColors uses: the `PlatformFileUtility.Wri
   (history). If the unmodded game has since written its own checkpoint, that one wins.
 - A side file next to the save survives unmodded sessions; an extra JSON key inside `SaveData` is dropped the first time
   the unmodded game saves. Whether Steam auto-cloud syncs a side file is an open question.
-- Colour indices above 3 inside checkpoints and history are already handled by MoreColors.
+- Color indices above 3 inside checkpoints and history are already handled by MoreColors.
 - Built as `src/MorePlayers/SaveGuard.cs` (side file `SaveData.moreplayers`; the load side is a prefix, so the data
   is back before the game walks the checkpoints).
 
@@ -244,12 +244,12 @@ Most likely to go wrong, highest first:
 1. Lobby scene and UI growth (cloning cells, doors, lights, pages; layout for 6 to 8). Most work, least mechanical, and
    every number about the prefabs is still unverified.
 2. Completeness of the byte-patch table. One missed loop or guard gives a silent partial failure (a player who cannot ready,
-   a colour shown as free) instead of an exception. `HandleSubmitRpc` and `HandleNavigationRpc` have the most unclassified sites.
+   a color shown as free) instead of an exception. `HandleSubmitRpc` and `HandleNavigationRpc` have the most unclassified sites.
 3. Wire format and the handshake. If the tag fails to apply on one side, a mixed lobby desynchronises. It must fail closed.
 4. Save guard. A missed path writes a checkpoint the unmodded game cannot open. Test with the sandbox save only.
 5. Restore-checkpoint flow with more than 4 saved players (four hard-coded name variables, slot picker loops).
 6. Game updates: every RVA moves. The table needs a regeneration script, not hand editing.
-7. Colour dependency: fewer colours than players means an exception on join.
+7. Color dependency: fewer colors than players means an exception on join.
 
 Cheapest to try first:
 

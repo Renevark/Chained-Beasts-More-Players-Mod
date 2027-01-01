@@ -53,7 +53,7 @@ This class is shared with the arena and the server lobby, so it probably belongs
 | --- | --- | --- | --- | --- | --- |
 | `GameLevelLobbyExtras.spawnPositions[player.PlayerIndex]` (Transform[] +0x20), teleport on entry | `GameLobby.c:1612-1628` (`Player.TeleportRpc`) | PREFAB | IndexOutOfRange inside the player loop; later players are not placed and the rest of the handler is skipped | Grow the array on every `GameLevelLobbyExtras` (one per hub variant: Carthage, Germania, Rome, RomeAlt, Senate) before the state change: clone transforms with an offset | CONFIRMED (length PLAUSIBLE) |
 | Same array, walk-in target | `GameLobby.c:1793-1830` (`Player.AutoMove`) | PREFAB | Same | Same fix covers it | CONFIRMED |
-| `playerHealthBarPrefabs[playerIndex]` (+0x78), `playerClientHealthBarPrefabs[playerIndex]` (+0x80) | `UIGameLevelLobby.CreateAgentHealthBar` 9487A0 `UIGameLevelLobby.c:1160-1185` | PREFAB | IndexOutOfRange when the bar for player 5+ is created; called from `Initialise` for each player, so the HUD init aborts | Postfix on the view's creation or prefix on `CreateAgentHealthBar`: extend both arrays to N (reuse entry `i % 4`, or clone and recolour) | CONFIRMED (length PLAUSIBLE) |
+| `playerHealthBarPrefabs[playerIndex]` (+0x78), `playerClientHealthBarPrefabs[playerIndex]` (+0x80) | `UIGameLevelLobby.CreateAgentHealthBar` 9487A0 `UIGameLevelLobby.c:1160-1185` | PREFAB | IndexOutOfRange when the bar for player 5+ is created; called from `Initialise` for each player, so the HUD init aborts | Postfix on the view's creation or prefix on `CreateAgentHealthBar`: extend both arrays to N (reuse entry `i % 4`, or clone and recolor) | CONFIRMED (length PLAUSIBLE) |
 | `int[4]` filled by `PlayerIndex` in the clever-monkey reveal | `GameLevelLobby.<RevealCleverMonkey>d__12.MoveNext` 6DE900 `GameLevelLobby.c:163`, write at `:223` | ALLOC | Throws only if a player with index 4+ has beast type 6 with variant 0; the reveal coroutine dies | Rare. Prefix-replace the coroutine step, or accept (reveal skipped for that case) | CONFIRMED |
 | `equipmentTooltips.Length != 4` throws | `UIGameLevelLobby.Initialise` 949200 `UIGameLevelLobby.c:165-180` | LITERAL | Not per player (four equipment racks). Do NOT resize this array | None | CONFIRMED |
 | `playerBounds = new BoxCollider[4]` (+0xF0) | `GameLevelLobbyExtras..ctor` 6CC1F0 `GameLevelLobbyExtras.c:2560` | ALLOC | Not per player: four walls around the group (`InitialiseCamera`, `UpdatePlayerBounds`) | None. The walls keep the group together; `playerBoundsSize` (+0xE4) may feel tight with 8 players (live check) | CONFIRMED |
@@ -259,7 +259,7 @@ Three patterns, all present:
 - Fixed serialized arrays or lists on the view prefab, indexed by player index (limit = prefab length): `playerCursors` (doctor, trainer, surgeon, shop, evil owner, group dialogue), `playerIndicators` / `acceptIndicators` / `rejectIndicators` (missions), `UIGroupReady.indicators`, `readyIndicatorTransforms` (shop), `playerUpgradePages` and `progressLayoutGroups` (trainer), per-card `playerIndicatorsFocus` / `playerIndicatorsSelected` (doctor, shop), `playerInteractionAnchors` (evil owner), `playerHealthBarPrefabs` (hub HUD), `spawnPositions` (hub scene), `layouts` (trainer room), `perPlayerEnvironments` (surgeon room).
 - Arrays allocated in code with a literal 4: `UILobbyDoctorSelectionPage.focusedPlayerIndices` (`new bool[4]`), `RunDataManager.weaponSpawnTypes`, `NetworkSceneRoot.clientStates`.
 
-`UIPlayerCursor.Initialise(clientID)` (9D31F0) takes its colour and gender from the player's `PlayerData`, so a cloned cursor works for any player once initialised.
+`UIPlayerCursor.Initialise(clientID)` (9D31F0) takes its color and gender from the player's `PlayerData`, so a cloned cursor works for any player once initialised.
 
 ### f. Weapon spawns in the preparation room
 
@@ -295,7 +295,7 @@ Object names in the hierarchy are not in the decompile. Find each object with th
 | 11 | Missions | `UILobbyMissions` | lengths of `acceptIndicators`, `rejectIndicators`, `playerIndicators`; their parent layout |
 | 12 | Evil owner | `UILobbyEvilOwner` / `UILobbyEvilOwnerPage` | `playerCursors.Length`; `playerInteractionAnchors.Length`; `playerIndicatorLayoutGroup` |
 | 13 | Group dialogue | `UIGroupDialogue` | `playerCursors.Count`; `groupReady.indicators.Length` |
-| 14 | All | any cloned `UIPlayerCursor` | after `Initialise(clientID)` for a fifth client: colour and name correct (depends on the colour work for players 5+) |
+| 14 | All | any cloned `UIPlayerCursor` | after `Initialise(clientID)` for a fifth client: color and name correct (depends on the color work for players 5+) |
 
 Behaviour checks once a 5+ session can be started in the dev instance: hub entry log for the three exceptions in section 5 (items 1-3); doctor with N+1 potions; trainer room with the generated layout; surgeon framing; pickup of an extra loose weapon and returning it near the racks (`PickupDistanceToRack`).
 

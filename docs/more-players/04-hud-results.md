@@ -1,7 +1,7 @@
 # More players 04: fight HUD, results, end of run, codex, pause, hints
 
 Static research only (decompile in `decomp/src`, layouts in `decomp/rva_dump.txt`). Nothing was run. "Slot" means
-`ClientIdentifier.playerIndex` (`Player.PlayerIndex`, +0x20 of the identifier); "colour" means `PlayerData.colorIndex` (+0x20 of
+`ClientIdentifier.playerIndex` (`Player.PlayerIndex`, +0x20 of the identifier); "color" means `PlayerData.colorIndex` (+0x20 of
 `PlayerData`), which MoreColors already handles. Serialized array and list lengths cannot be read statically: every "length 4" below
 is PLAUSIBLE until measured live (section 4).
 
@@ -33,17 +33,17 @@ There are no fixed per-player panels in a fight. Each agent gets a `UIAgentHealt
 and kept in `healthBars` (+0x150, keyed by `NetworkObjectId`). `LateUpdate` places it with `Camera.WorldToScreenPoint`
 (`UIAgentHealthBar.c:2058`). The prefab for a player's bar is picked by slot. `Awake` (93F0A0, `UIGameHUD.c:1778`) runs
 `InitCrowdMeters`, subscribes to the player spawn events, creates a bar for every existing player, then sets up the mission tracker
-and wave markers. Fill colour and name come from `playerColors[colorIndex]` and the transport's display name. Money, mission
+and wave markers. Fill color and name come from `playerColors[colorIndex]` and the transport's display name. Money, mission
 tracker, wave markers and boss bars are shared, not per player.
 
 | What | Where | Index | Kind | At slot 4+ | Remedy | Confidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| `playerHealthBarPrefabs` (+0x48), owner's own bar | `CreateAgentHealthBar` 93FF50, `UIGameHUD.c:3834`, read at `:4061-4064`; same body reached from `OnPlayerSpawned` 941AC0 (`:2909`) | slot | S | `IndexOutOfRangeException`. No bar for that player. Inside `Awake` it aborts the rest of `Awake` (mission tracker, wave markers); inside the spawn event it aborts the rest of `Player.OnNetworkSpawn` | Postfix on `UIGameHUD.Awake` is too late (the loop is inside it): use a prefix on `Awake` or on `CreateAgentHealthBar` that grows both arrays to the player cap with entry `i % 4`. Colour is applied later by colour index, so reusing a prefab is safe if the four differ only in tint | CONFIRMED (code); length 4 and prefab differences PLAUSIBLE |
+| `playerHealthBarPrefabs` (+0x48), owner's own bar | `CreateAgentHealthBar` 93FF50, `UIGameHUD.c:3834`, read at `:4061-4064`; same body reached from `OnPlayerSpawned` 941AC0 (`:2909`) | slot | S | `IndexOutOfRangeException`. No bar for that player. Inside `Awake` it aborts the rest of `Awake` (mission tracker, wave markers); inside the spawn event it aborts the rest of `Player.OnNetworkSpawn` | Postfix on `UIGameHUD.Awake` is too late (the loop is inside it): use a prefix on `Awake` or on `CreateAgentHealthBar` that grows both arrays to the player cap with entry `i % 4`. Color is applied later by color index, so reusing a prefab is safe if the four differ only in tint | CONFIRMED (code); length 4 and prefab differences PLAUSIBLE |
 | `playerClientHealthBarPrefabs` (+0x50), other players' bars and the reduced bar (`GetCantSeeStamAndHealthLevel == 1`) | same function, `:4061` and `:4096-4104` | slot | S | same throw, on every machine that draws that player | same prefix | CONFIRMED |
 | `UIAgentHealthBar.targetMarkers` (+0x120): one "player N targets this" marker per slot on every bar (enemy, boss, player) | `SetTarget` 91C060 `UIAgentHealthBar.c:2403` (bounds `:2438`); `HideTarget` 919450 `:2511`; callers `Player.SetTarget` 787820 `Player.c:20813`, `Player.ClearTarget` 763A90 | slot | S, P | `IndexOutOfRangeException` inside `Player.SetTarget`. First target: thrown after `NetworkAgent.SetTarget`, so the target is set but the caller is cut short. Later changes: `HideTarget` throws before `NetworkAgent.SetTarget`, so the target can never change | Cheapest: prefix on `SetTarget` and `HideTarget` that rewrites `playerIndex` to `playerIndex % targetMarkers.Length` (shares a marker). Proper: in a prefix on `UIAgentHealthBar.Initialise` (9194A0) clone the last marker under its parent and grow the array, then offset it | CONFIRMED (code); length 4 PLAUSIBLE |
-| Marker setup loop `for i < min(targetMarkers.Length, PlayerCount)` → `TargetMarkerOnHealthBar.Setup(i)` | `UIAgentHealthBar.c:636-652`; `Setup` 8CD400 | slot, then colour | clamp in code | no throw; markers past the array are never coloured | fixed by growing the array | CONFIRMED |
-| Bar fill and name tint `playerColors[colorIndex]` | `UIAgentHealthBar.c:432-436` | colour | colour table | MoreColors | none | CONFIRMED |
-| Off-screen marker, one per owned player with skill 0xD7 | `RefreshOffscreenPlayerMarkers` 941D80 `UIGameHUD.c:2618`; `UIOffscreenPlayerMarker.Initialise` 9D1FC0 | colour (`PlayerData.PlayerColor`) | instantiated per player, dictionary by object id | works | none | CONFIRMED |
+| Marker setup loop `for i < min(targetMarkers.Length, PlayerCount)` → `TargetMarkerOnHealthBar.Setup(i)` | `UIAgentHealthBar.c:636-652`; `Setup` 8CD400 | slot, then color | clamp in code | no throw; markers past the array are never colored | fixed by growing the array | CONFIRMED |
+| Bar fill and name tint `playerColors[colorIndex]` | `UIAgentHealthBar.c:432-436` | color | color table | MoreColors | none | CONFIRMED |
+| Off-screen marker, one per owned player with skill 0xD7 | `RefreshOffscreenPlayerMarkers` 941D80 `UIGameHUD.c:2618`; `UIOffscreenPlayerMarker.Initialise` 9D1FC0 | color (`PlayerData.PlayerColor`) | instantiated per player, dictionary by object id | works | none | CONFIRMED |
 | Crowd meters: one per LOCAL player. 1 local: the scene's `crowdMeter` (+0x138). 2: clones of `crowdMeter2P` (+0xD8). 3: `crowdMeter3P` (+0xE0). 4 or more: `crowdMeter4P` (+0xE8), `count` clones under the template's parent | `InitCrowdMeters` 941220 `UIGameHUD.c:1649`, chain at `:1710-1719`; bound in `CrowdManager.StartLevel` BA1FF0 `CrowdManager.c:1199` (`allCrowdMeters[i].Init(localPlayers[i].PlayerIndex)`) | local player order | L, A | no throw. 5+ local players get 5+ clones of the 4P template in a container sized for four. Online with one local player per machine is unaffected | layout only: postfix on `InitCrowdMeters` scales or re-spaces the clones' parent when `allCrowdMeters.Count > 4` | CONFIRMED (code); container layout PLAUSIBLE |
 | `CrowdManager.playerCrowdDatas` (+0xB0) = `new PlayerCrowdData[PlayerCount]`, indexed by slot | `CrowdManager.c:1062-1063`, `CrowdAnimator.c:1034`, `:1063` | slot | C, sized by count | fine while slots are dense | none (fight-mechanics area) | CONFIRMED |
 | Wave markers: `Exception` when non-boss waves > 4 | `UIGameHUD.c:2049` | not per player | L | n/a unless another mod part adds waves | none | CONFIRMED |
@@ -67,10 +67,10 @@ own health bar (`statusEffectRoot` +0xC8).
 
 | What | Where | Index | Kind | At slot 4+ | Remedy | Confidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| `UIManager.markerLayouts` (`List<UIMarkerLayout>` +0x78) read as `markerLayouts[playerIndex]`, twice: parent for the new `InteractionMarker` (`markerLayoutRoot` +0x30) and its home layout | `Player.OnNetworkSpawn` 77F4F0, `Player.c:4365` and `:4383` (owner only) | slot | S, P | `ArgumentOutOfRangeException` on the owner's machine. Everything after it in `OnNetworkSpawn` is skipped: target marker, beast model and colour, `PlayerManager.OnPlayerSpawned` (`:4506`). The player is never registered | Prefix on `Player.OnNetworkSpawn` (or postfix on `UIManager.Awake`): clone the last `UIMarkerLayout` under the same parent and add it to the list until `Count` reaches the cap | CONFIRMED (code); count 4 PLAUSIBLE |
+| `UIManager.markerLayouts` (`List<UIMarkerLayout>` +0x78) read as `markerLayouts[playerIndex]`, twice: parent for the new `InteractionMarker` (`markerLayoutRoot` +0x30) and its home layout | `Player.OnNetworkSpawn` 77F4F0, `Player.c:4365` and `:4383` (owner only) | slot | S, P | `ArgumentOutOfRangeException` on the owner's machine. Everything after it in `OnNetworkSpawn` is skipped: target marker, beast model and color, `PlayerManager.OnPlayerSpawned` (`:4506`). The player is never registered | Prefix on `Player.OnNetworkSpawn` (or postfix on `UIManager.Awake`): clone the last `UIMarkerLayout` under the same parent and add it to the list until `Count` reaches the cap | CONFIRMED (code); count 4 PLAUSIBLE |
 | Marker pool by target: `FindLayoutForMarker` reuses a layout already on the same target, else the marker's home layout, else any free one; none free logs an error and shows nothing | A6B500 `UIManager.c:2786` | target | S | fine once the list has one layout per player | same fix | CONFIRMED |
-| `InteractionMarker` colours `playerColors` / `playerColorsDark` | `Initialise` B53010 `InteractionMarker.c:153` | colour | colour table | MoreColors | none | CONFIRMED |
-| World `TargetMarker` (one per owned player, `GameLibrary.targetMarkerPrefab` under `agentOverlayRoot`), `AttractMarker`, `TelegrapherArc` | `OnTargetSet` 8CDCA0, `Activate` 671340, `TelegrapherArc.c:459` | slot → `GetPlayerDataByIndex` → colour | search by slot, colour table | works; `GetPlayerDataByIndex` (7FACB0) is a search, no cap | none | CONFIRMED |
+| `InteractionMarker` colors `playerColors` / `playerColorsDark` | `Initialise` B53010 `InteractionMarker.c:153` | color | color table | MoreColors | none | CONFIRMED |
+| World `TargetMarker` (one per owned player, `GameLibrary.targetMarkerPrefab` under `agentOverlayRoot`), `AttractMarker`, `TelegrapherArc` | `OnTargetSet` 8CDCA0, `Activate` 671340, `TelegrapherArc.c:459` | slot → `GetPlayerDataByIndex` → color | search by slot, color table | works; `GetPlayerDataByIndex` (7FACB0) is a search, no cap | none | CONFIRMED |
 | Ground ring `playerIndicator` (+0x6B0): `playerIndicatorColorP1` if slot 0, else `...P2` | `Player.c:4492-4503` | slot (0 or not) | L | works | none | CONFIRMED |
 | Popups above a player (`ShowBuffPopup` stack index, `UINewInjury`, damage popups, downed/revive state on the health bar) | `UIGameHUD.c:3415-3833` | agent reference | instantiated per event | works | none | CONFIRMED |
 | `PlayerIndicatorSwap.sprites[idx]` | 8999F0 | own counter, cycles modulo length | S | not per player | none | CONFIRMED |
@@ -78,16 +78,16 @@ own health bar (`statusEffectRoot` +0xC8).
 ### 2.4 Cursors and glyphs
 
 `UIPlayerCursor` instances belong to the lobby, hub, group dialogue and reconnect screens (other reports, and 2.10). The class
-itself is colour-indexed except `InitialiseLocal`. `UIInputActionGlyph.inputSource` (+0x20) stores the slot directly in an enum
+itself is color-indexed except `InitialiseLocal`. `UIInputActionGlyph.inputSource` (+0x20) stores the slot directly in an enum
 `PLAYER_ONE..PLAYER_FOUR = 0..3, GLOBAL = 4`.
 
 | What | Where | Index | Kind | At slot 4+ | Remedy | Confidence |
 | --- | --- | --- | --- | --- | --- | --- |
 | `inputSource = playerIndex`; value 4 means GLOBAL | `SetInputSource` 975380 / 975500 (`UIInputActionGlyph.c:774`, `:846`); `RefreshInputSource` 974D20 `:911` (`!= 4` at `:1002`) | slot | L (enum value) | Slot 4 is read as GLOBAL: with 2+ local players its glyphs show the last active device, not that player's. Slots 5+ resolve correctly through `GetClientByPlayerIndex`. With one local player per machine the global input is already that player's | Prefix on `RefreshInputSource` with a side table (glyph → real slot, filled by prefixes on both `SetInputSource`): for slot 4 run the body with `GameInput.GetClientInput(GetClientByPlayerIndex(4))` | CONFIRMED |
-| Outline colour: `GetPlayerColourFromInputSource` returns the colour index (4 for GLOBAL); `SetOutlines` does nothing for GLOBAL, replaces any value above 3 with `inputSource`, then renames sprites to `<name>_<outline>` | 974630 `:1236` (`:1282`); 975650 `:1125` (`:1161-1163`) | colour, falling back to slot | L | Slot 4: no outline pass. Slots 5-7 with a colour above 3: sprite `<name>_5..7`, which the TMP sprite asset probably lacks, so the outline glyph is blank or a fallback | Prefix on `SetOutlines`: pass `outline % 4` (or the nearest stock colour) | CONFIRMED (code); missing sprites PLAUSIBLE |
-| `UIPlayerCursor.SetColor(colourIndex)`: `playerColors`, `pointerHands` (+0x60), `readyHands` (+0x68) | 9D3830 `UIPlayerCursor.c:315` | colour | S | MoreColors grows these | none | CONFIRMED |
-| `UIPlayerCursor.InitialiseLocal(playerIndex)`: label "P{n+1}", `playerColors[playerIndex]`, `SetColor(playerIndex)` | 9D3040 `UIPlayerCursor.c:253`; only caller `UIGameServerLobby.Initialise` 965450 | slot used as colour | colour table | throws when slot >= table length (stock: 4). With MoreColors it shows colour number = slot until `RefreshCursors` sets the real one | lobby report; tables of at least max players, or a prefix that clamps | CONFIRMED |
-| `UIPlayerColourise.Set(...)` | 9D2D50 `UIPlayerColourise.c:1` | colour | colour table | MoreColors | none | CONFIRMED |
+| Outline color: `GetPlayerColourFromInputSource` returns the color index (4 for GLOBAL); `SetOutlines` does nothing for GLOBAL, replaces any value above 3 with `inputSource`, then renames sprites to `<name>_<outline>` | 974630 `:1236` (`:1282`); 975650 `:1125` (`:1161-1163`) | color, falling back to slot | L | Slot 4: no outline pass. Slots 5-7 with a color above 3: sprite `<name>_5..7`, which the TMP sprite asset probably lacks, so the outline glyph is blank or a fallback | Prefix on `SetOutlines`: pass `outline % 4` (or the nearest stock color) | CONFIRMED (code); missing sprites PLAUSIBLE |
+| `UIPlayerCursor.SetColor(colourIndex)`: `playerColors`, `pointerHands` (+0x60), `readyHands` (+0x68) | 9D3830 `UIPlayerCursor.c:315` | color | S | MoreColors grows these | none | CONFIRMED |
+| `UIPlayerCursor.InitialiseLocal(playerIndex)`: label "P{n+1}", `playerColors[playerIndex]`, `SetColor(playerIndex)` | 9D3040 `UIPlayerCursor.c:253`; only caller `UIGameServerLobby.Initialise` 965450 | slot used as color | color table | throws when slot >= table length (stock: 4). With MoreColors it shows color number = slot until `RefreshCursors` sets the real one | lobby report; tables of at least max players, or a prefix that clamps | CONFIRMED |
+| `UIPlayerColourise.Set(...)` | 9D2D50 `UIPlayerColourise.c:1` | color | color table | MoreColors | none | CONFIRMED |
 | `UIControlGlyph.SetControlText`: text side chosen by `slot != 0` / `slot != 2` | 927FE0, `UIControlGlyph.c:265-268` | slot | L | slots 4+ take the "other" side; cosmetic (tutorial) | none | CONFIRMED |
 | `UIClientNavigation`, `UIClientNavigationButton.ownerPlayerIndex`, `GameInput.clientInputs` | type layouts | client id | dictionaries | no fixed tables | none | CONFIRMED |
 
@@ -110,7 +110,7 @@ finished each result step in `GameLevel.resultStepComplete` (+0x178), `new bool[
 | What | Where | Index | Kind | At slot 4+ | Remedy | Confidence |
 | --- | --- | --- | --- | --- | --- | --- |
 | One page per client | `UIGameResultCrowd.c:1986` | client order | loop, `LayoutGroup` | N pages | layout only | CONFIRMED |
-| Name, health bar, heart tints | `UIGameResultCrowdPage.Initialise` 954EB0 `UIGameResultCrowdPage.c:776` | colour | colour table | MoreColors | none | CONFIRMED |
+| Name, health bar, heart tints | `UIGameResultCrowdPage.Initialise` 954EB0 `UIGameResultCrowdPage.c:776` | color | color table | MoreColors | none | CONFIRMED |
 | Pose trigger `poseIndex` (+0x158) = day + slot, `% 4` and `% 8` | `UIGameResultCrowdPage.c:1999`, `:2010`, `:2099` | slot | modulo | players share poses | none | CONFIRMED |
 | MVP indexes into `pages` | `AnimateIn` 9398A0 `UIGameResultCrowd.c:915` | position in Clients | list | works | none | CONFIRMED |
 
@@ -127,7 +127,7 @@ three awards, shown in the page's serialized `awards[]` (+0x70). Each page embed
 | Group page per client | `UIGameResultFinalStats.c:818-845` | client order | loop, `LayoutGroup` | N pages | layout only | CONFIRMED |
 | `awards[clientID.playerIndex]` | `UIGameResultFinalStats.c:846-850`; array from `RunDataManager.c:17827` | slot | C, sized by count | fine while slots are dense | none | CONFIRMED |
 | Award pick for a player with few candidate categories: random pick retried while already chosen | `RunDataManager.c:18287` | slot | loop in code | not a player-count limit by itself; the decompile does not settle whether fewer than 3 candidates ends in duplicates or a stall | watch `Player.log` with 6-8 players; replace the body by a prefix if it stalls | PLAUSIBLE |
-| Page tint and model | `UIGameResultFinalStatsPage.Initialise` 957030 `UIGameResultFinalStatsPage.c:346` | colour | `PlayerColor`, `AgentModel.SetColor` | MoreColors | none | CONFIRMED |
+| Page tint and model | `UIGameResultFinalStatsPage.Initialise` 957030 `UIGameResultFinalStatsPage.c:346` | color | `PlayerColor`, `AgentModel.SetColor` | MoreColors | none | CONFIRMED |
 
 ### 2.8 End-run poses (`RunEndPoses`, `EndRunPlayerModel`, `PlayerEndPoses`)
 
@@ -139,7 +139,7 @@ model sets is switched on only when `players.Count == N`. It then walks the play
 | What | Where | Index | Kind | At slot 4+ | Remedy | Confidence |
 | --- | --- | --- | --- | --- | --- | --- |
 | `modelsPlayerCount1..4` (+0x48..+0x60) | toggles `RunEndPoses.c:158-224`; `PushInputBlock` `:242`; selection `:247-268`; `LogError` and return `:281` | slot, set chosen by player count | A, L | with 5+ players every set stays off, the first player gets an input block, the error is logged and the loop exits. No throw: empty podium, the other players keep input | Postfix when count > 4: switch on the 4-player set and its parents, clone `EndRunPlayerModel`s for the extras and place them, `ApplyPlayerData` for each, `PushInputBlock` for every player after the first. The literals cannot be changed from a prefix | CONFIRMED |
-| Crown material, hair | `EndRunPlayerModel.ApplyPlayerData` 699490 `EndRunPlayerModel.c:316`, `ApplyLook` `:421` | colour | S | MoreColors | none | CONFIRMED |
+| Crown material, hair | `EndRunPlayerModel.ApplyPlayerData` 699490 `EndRunPlayerModel.c:316`, `ApplyLook` `:421` | color | S | MoreColors | none | CONFIRMED |
 | `PlayerEndPoses.playerModelTransforms` (+0x20), `List[i]` | `InitialisePlayerModels` 7D3BB0 `PlayerEndPoses.c:201` (read `:289`) | position in the sorted player list | S | `ArgumentOutOfRange` once players exceed the list | debug only | CONFIRMED |
 
 ### 2.9 Meta progression reveal and unlock popups
@@ -150,9 +150,9 @@ model sets is switched on only when `players.Count == N`. It then walks the play
 
 | What | Where | Index | Kind | At slot 4+ | Remedy | Confidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| `UIReveal.SetPlayerName(playerIndex)`: `if (3 < playerIndex) return;` after hiding the label. Callers: RevealInjury, RevealUpgrade, RevealPotion, RevealSurgery, RevealForgottenSkill | A0CC20 `UIReveal.c:11655` (test at `:11696`) | slot | L | name label stays hidden for slots 4+; no throw | Prefix that runs the body for slot > 3: find the client, set `playerNameText` (+0x2F8) text and colour, show it | CONFIRMED |
-| Name colour in the same function | `UIReveal.c:11787` | colour | colour table | MoreColors | none | CONFIRMED |
-| Meta bar fill colour | `UIMetaProgressionReveal.Setup` 9CEEC0 `UIMetaProgressionReveal.c:1834` | colour | colour table | MoreColors | none | CONFIRMED |
+| `UIReveal.SetPlayerName(playerIndex)`: `if (3 < playerIndex) return;` after hiding the label. Callers: RevealInjury, RevealUpgrade, RevealPotion, RevealSurgery, RevealForgottenSkill | A0CC20 `UIReveal.c:11655` (test at `:11696`) | slot | L | name label stays hidden for slots 4+; no throw | Prefix that runs the body for slot > 3: find the client, set `playerNameText` (+0x2F8) text and color, show it | CONFIRMED |
+| Name color in the same function | `UIReveal.c:11787` | color | color table | MoreColors | none | CONFIRMED |
+| Meta bar fill color | `UIMetaProgressionReveal.Setup` 9CEEC0 `UIMetaProgressionReveal.c:1834` | color | color table | MoreColors | none | CONFIRMED |
 
 ### 2.10 Codex history
 
@@ -167,7 +167,7 @@ expanded view instantiates one `UICodexPlayerInfoPage` per beast under a `Horizo
 | Record array `beastHistoryData` (+0x10) | `NetworkSession.c:11419` | iteration order | C, sized by count | N entries | none in a modded game | CONFIRMED |
 | Collapsed row `listBeastIcons` (`List<Image>` +0x70), `listBeastIcons[i]` for every beast | `UICodexHistoryPage.Initialise` 900180 `UICodexHistoryPage.c:438`, loop `:623-668` | beast order | S, P | `ArgumentOutOfRangeException` at beast index = list count, inside the coroutine: that page is half-built and no later page of the batch is created | Prefix on `Initialise`: clone the last icon under `listBeastIconGroup` (+0x58) and add it until `Count >= beastHistoryData.Length` | CONFIRMED (code); count 4 PLAUSIBLE |
 | Expanded per-beast pages | `SetExpanded` 900BC0 `UICodexHistoryPage.c:691` | beast order | loop, parent `playerInfoGroup` (+0x68) | N pages in one horizontal group | layout only | CONFIRMED |
-| Name tint `playerColors[beast.colorIndex]` | `UICodexPlayerInfoPage.Initialise` 91E280 | colour | colour table | MoreColors | none | CONFIRMED |
+| Name tint `playerColors[beast.colorIndex]` | `UICodexPlayerInfoPage.Initialise` 91E280 | color | color table | MoreColors | none | CONFIRMED |
 | `UICodexPlayerInfoPage.Initialise(Checkpoint, playerIndex)` hides itself when `playerIndex >= checkpoint players` | 91E3C0 | slot | range check | nothing shown | none | CONFIRMED |
 
 **Save without the mod.** Newtonsoft loads an array of any length, so the save loads. Opening Codex > History in an unmodded game
@@ -280,7 +280,7 @@ Behaviour, once the session cap is lifted (needs several local players):
 18. A group dialogue in the hub with 5+ players; the stab scene (dialogue trigger 0x12) with 5 and 6 players.
 19. Sandbox save: `SaveHistoryCodexRpc` with 5+ players written with `Probe.Save` to a named file, then Codex > History with the
     mod and without it.
-20. Local co-op with 5 local players: glyphs of the player in slot 4 (GLOBAL collision) and outline colours of slots 5+.
+20. Local co-op with 5 local players: glyphs of the player in slot 4 (GLOBAL collision) and outline colors of slots 5+.
 
 ## 5. Risk ranking
 

@@ -31,7 +31,7 @@ length, and needs no change. Sixteen enum values have no reader in the code at a
 | HallucinatePickups (18) | Fake weapons on the ground for that player | `PickupManager.activeHallucinationPickups` (+0xA8) and `T_lastPickupHallucination` (+0xD0) are `new [PlayerCount]` in `PickupManager.Init` 7A4480 (`PickupManager.c:52`, allocations at `:114-123`); used in `StartLevel` 7A7990 (`:292`) and `Update` 7A7EF0 (`:561`) | Works (V). Needs slots without gaps, like every array indexed by slot | None |
 | Contagious (1008) | A carrier within range lends its injuries to nearby players | `Player.contagiousCarrierLastInRange = new float[4]` (+0x988) in `Player..ctor` 797FF0 (`Player.c:37591`); `GetContagiousCarriersInRange` 76F340 (`Player.c:23236`) skips a carrier when `PlayerIndex >= Length`; `ContagiousInjurySkulls` 764FE0 (`:23096`) | **Partly.** No exception. A carrier in slot 4-5 infects nobody; players in slots 4-5 still catch it from carriers in slots 0-3 (V) | Byte patch: `798851: BA 04 00 00 00`, immediate byte at 798852, 4 -> 8 |
 | KidneyFailure (1103), Amputation_Kidney (10005), PuncturedLung (1302), Amputation_Lung (10006) | Another player can donate a kidney or lung at the surgeon | See 2.1 | **Breaks** when the recipient is in slot 4-5 (V for the missing effect, I for the exception) | Hook, see 2.1 |
-| ColourBlindness (204), WontDrinkCertainPotions (1100), AlwaysDrinkPotion (1101) | Healer screen: greyscale, refused potion colours, forced pick | See 2.2 | Rules work (V). The potion card throws on its own four-entry array (known) | `UILobbyDoctorSelectionPage..ctor` 97EAB0: `97EB5D: BA 04 00 00 00`, immediate byte at 97EB5E, 4 -> 8 (same site as `02-hub-screens.md` 2.5) |
+| ColourBlindness (204), WontDrinkCertainPotions (1100), AlwaysDrinkPotion (1101) | Healer screen: greyscale, refused potion colors, forced pick | See 2.2 | Rules work (V). The potion card throws on its own four-entry array (known) | `UILobbyDoctorSelectionPage..ctor` 97EAB0: `97EB5D: BA 04 00 00 00`, immediate byte at 97EB5E, 4 -> 8 (same site as `02-hub-screens.md` 2.5) |
 | CameraFocusOnAlly (215) | Online: the camera drifts towards one other player. Damage x1.1 while that player faces you | See section 3 | Works (V) | None |
 | AttackTeammate (1000) | You swing at the nearest living ally in range, on a random timer | `Player.UpdateInjuryAttackTeammate` 78E520 (`Player.c:7871`), loop over `PlayerManager.players` | Works (V) | None |
 | AlliesAttackYou (1002) | The nearest living ally is forced to attack towards you (`ForceAttackTowardRpc` 76D180) | `Player.UpdateInjuryAlliesAttackYou` 78DD70 (`Player.c:8080`), loop over `players` | Works (V) | None |
@@ -66,7 +66,7 @@ and only tests for solo, exactly one and exactly two (`NotInSinglePlayer`, `NotI
 - `RunDataManager.PerformSurgeryRpc` 801100 (`RunDataManager.c:15956`, effects at `:16236-16300`) maps 8..11 and 12..15
   back to `playerDatas[0..3]` and cures that player. No effect, no cure. (V)
 - `StringManager.GetSurgeryDesc` 8BF750 (`StringManager.c:613`, donation text at `:1225-1330`) reads `specialEffects[0]`
-  and then `playerDatas[index]` for the recipient's name and colour. With an empty list that is `List.get_Item(0)`,
+  and then `playerDatas[index]` for the recipient's name and color. With an empty list that is `List.get_Item(0)`,
   which throws. Callers: `UILobbySurgeonPlayerPage.Refresh` 996DC0 and `UIReveal.RevealSurgery` A02290. So the donor's
   surgeon page fails while it is being built. (I: the throw itself was not observed.)
 
@@ -81,25 +81,25 @@ writes its own line.
 | Minimum | Postfix on `SurgeryGenerator.GetSurgeries`: remove surgeries of type 141 or 143 whose `specialEffects` is empty. Runs the same on every peer, so the option indices stay in step | No exception. Players in slots 4-5 cannot receive an organ |
 | Full | Same postfix writes a mod value instead (for example 100 + slot for a kidney, 200 + slot for a lung). Postfix on `PerformSurgeryRpc` (Execute stage only) applies the game's own three-way cure to `playerDatas[slot]`: remove 10005, else remove 1103, else add skill 2001 (lung: 10006, 1302, 2004). Prefix on `GetSurgeryDesc` builds the donation line for the mod values | Donation to any slot |
 
-### 2.2 Healer: colour blindness and potion allergy
+### 2.2 Healer: color blindness and potion allergy
 
-- The allergy is to the **potion's** colour, not a player's. `Potion.GetPotionColour` B58490 returns the colour of the
+- The allergy is to the **potion's** color, not a player's. `Potion.GetPotionColour` B58490 returns the color of the
   potion model (`eColour`: Green 0, Blue 1, Red 2, Orange 3, Pink 4, Yellow 5). `WontDrinkCertainPotions` severity 1
   refuses Green, severity 2+ refuses Green and Red. (V)
-- A colour-blind player is never allergic: `IsAllergicToPotion` 829E90 (`UIGameLobbyDoctorRpc.c:4237`) returns false as
+- A color-blind player is never allergic: `IsAllergicToPotion` 829E90 (`UIGameLobbyDoctorRpc.c:4237`) returns false as
   soon as `ColourBlindness` is present. (V)
 - That function has no callers; the same test is inlined in `HandleSubmitRpc` 8288B0 (`:4038-4041`, refuses the pick) and
-  `HandleAutoPick` 826380 (`:7784`, colour test at `:8073`). A hook on `IsAllergicToPotion` alone changes nothing. (V)
+  `HandleAutoPick` 826380 (`:7784`, color test at `:8073`). A hook on `IsAllergicToPotion` alone changes nothing. (V)
 - `HandleAutoPick` (`AlwaysDrinkPotion`) walks `state.clientCount` players in random order and writes into state arrays
   sized by `clientCount`. Severity 1 is a 50% chance; severity also changes which potion is chosen (not read in full). No four. (V)
 - `InjuryGenerator.GeneratePotions` AEFD90 counts the players with 1100 or 1101 over **all** `playerDatas` (not over its
-  `playerCount` argument) and recolours unsafe potions until there is one safe potion per such player
+  `playerCount` argument) and recolors unsafe potions until there is one safe potion per such player
   (`InjuryGenerator.c:1528-1596`). So the planned clamp of the argument to 4 does not break this guarantee; the extra
-  potions the mod adds for players 5-6 are not recoloured, but water is always safe. (V)
-- Colour blindness itself is the full-screen greyscale pass, 0.66 at severity 1 and 1.0 above
+  potions the mod adds for players 5-6 are not recolored, but water is always safe. (V)
+- Color blindness itself is the full-screen greyscale pass, 0.66 at severity 1 and 1.0 above
   (`ColourBlindness.Apply` AEA5F0). Vision effects are applied only for players this machine owns
   (`RenderEffectManager.EnablePlayerEffects` AF6AA0, `EnableInjuryEffects` AF6600). In local co-op every player owns
-  the screen, so one colour-blind player greys it for all; that is today's behaviour and does not depend on the count. (V)
+  the screen, so one color-blind player greys it for all; that is today's behaviour and does not depend on the count. (V)
 - Per-slot data on the card: `focusedPlayerIndices = new bool[4]` (+0x258, patch site in the table) and the prefab list
   `playerIndicatorsFocus` (+0x80, `List<UIPlayerColourise>`), whose length has to be read live.
 
@@ -136,7 +136,7 @@ All values V: weights are the constants 183CDFE60, 183CDFEA0, 183CDFCC4 and the 
 - Marker for yourself: `UIGameHUD.RefreshOffscreenPlayerMarkers` 941D80 (`UIGameHUD.c:2618`, also inlined in
   `UIGameHUD.Update`) creates one `UIOffscreenPlayerMarker` per locally owned player with the injury, in Online mode
   only, in a dictionary keyed by network object id. `UIOffscreenPlayerMarker.LateUpdate` 9D21F0 shows it while your own
-  beast is outside the viewport. Colour comes from `PlayerData.PlayerColor`. (V)
+  beast is outside the viewport. Color comes from `PlayerData.PlayerColor`. (V)
 - Damage: `Player.ModifyAttackDamage` 776D50 (`Player.c:26251`, call at 77822D) multiplies damage by 1.1 while the ally
   is alive and `IsFacedBy(ally, 8.0, 20.0)`. The ally here comes from `Player.GetCameraFocusAlly` 76D8B0
   (`Player.c:8883`), cached in `cameraFocusAlly` (+0x738): same seed, but the candidates are all players other than

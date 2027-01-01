@@ -5,7 +5,7 @@ Nothing here is built yet. This file is the overview; the numbered files hold ev
 
 | File | Covers |
 | --- | --- |
-| `01-session-lobby-save.md` | Connection gates, pre-game lobby, colours, save compatibility, mod handshake |
+| `01-session-lobby-save.md` | Connection gates, pre-game lobby, colors, save compatibility, mod handshake |
 | `02-hub-screens.md` | Healer, trainer, surgeon, merchant, owner, weapon racks, bottom info bar |
 | `03-fights.md` | Difficulty scaling, chains, spawn points, camera, crowd, downed rules |
 | `04-hud-results.md` | Fight HUD, result screens, end-of-run podium, history codex, pause |
@@ -40,9 +40,9 @@ Three mechanisms cover everything found.
 | --- | --- | --- |
 | Byte patch table | Literals inside game code: array sizes, loop bounds, `index > 3` guards | Each site is one byte (`mov edx, 4`, `cmp reg, 4`). Verified on samples with `tools/imm4.py`. Table of address, expected bytes, new byte; all or nothing, like More Colors. Capacity fixed at 8 so arrays never need regrowing |
 | Grow at runtime | Arrays and lists stored on prefabs and scene objects | Clone the last entry up to N. Covers cursors, indicators, health bar prefabs, spawn points, chain data, potion placements |
-| Harmony hooks | Values passed as arguments, balance getters, places where logic must change | Steam lobby size, colour assignment, potion count, difficulty curve, chain layouts, layout scaling |
+| Harmony hooks | Values passed as arguments, balance getters, places where logic must change | Steam lobby size, color assignment, potion count, difficulty curve, chain layouts, layout scaling |
 
-Colours and players are both the number 4 in the code. Each site has to be classified before it is patched: a colour
+Colors and players are both the number 4 in the code. Each site has to be classified before it is patched: a color
 site stays under More Colors, a player site goes in the table.
 
 A game update moves every address. The table needs a regeneration script that finds each site again from its function
@@ -116,7 +116,7 @@ walks `PlayerManager.players`, so most of them already cover slots 4 and 5.
 | Enemy hallucinations (17) | Two arrays of four on `EnemyManager`; the host throws every frame | Two byte sites |
 | Contagious (1008) | One `float[4]` per player; carriers in slots 4-5 infect nobody | One byte site |
 | Organ donation at the surgeon | Recipient is one of four enum values. A recipient in slot 4-5 is not cured, the donor still loses the organ, and the donor's surgeon page should throw | Harmony hooks in `Organs.cs` (no room in the enum); kidney to player 6 and lung to player 5 checked live |
-| Healer potion allergy and colour blindness | Rules work; the potion card's focus array is the known size-4 site | One byte site |
+| Healer potion allergy and color blindness | Rules work; the potion card's focus array is the known size-4 site | One byte site |
 | Injury reveal name label | Hidden for slots 4-5 | One byte site |
 | Attack teammate, allies attack you, slow away from allies, enfeebled when watched, allies look like enemies, dash away, chain injuries, must train more than allies, auto pick | Work | None |
 
@@ -159,11 +159,11 @@ Answers to the three layout questions:
 ## 6. Online, saves and the pre-game lobby
 
 **Gates a fifth player meets, in order:** Steam lobby size (4), connection approval (refuses at 4), the session's
-four-entry arrays, the lobby's four-entry state arrays and colour assignment, and the start check (refuses above 4).
+four-entry arrays, the lobby's four-entry state arrays and color assignment, and the start check (refuses above 4).
 Local co-op skips the first two and is stopped by the "add local player" check instead.
 
-**Colours:** every player needs their own, so more players than four requires more colours. More Colors already
-provides them; colour assignment needs a replacement that hands out any free colour.
+**Colors:** every player needs their own, so more players than four requires more colors. More Colors already
+provides them; color assignment needs a replacement that hands out any free color.
 
 **Mixed lobbies:** the two patched serialisers send 8 entries where the stock game reads 4, so a modded and an unmodded
 game must never connect. The game already compares a build tag in three places before it lets a client in; adding a mod
@@ -179,7 +179,7 @@ four hard-coded name variables.
 ## 7. Order of work
 
 1. **Local proof with a fifth player.** Patch the minimum (add-local-player check, session and lobby arrays, start
-   check), let colour assignment use More Colors, and add a fifth virtual player in the dev instance. No Steam, no second
+   check), let color assignment use More Colors, and add a fifth virtual player in the dev instance. No Steam, no second
    account. This shows whether the patch-table approach holds before anything else is built.
 2. **Reach a fight.** Lobby cell and page for player 5-6, spawn points, health bar prefabs, marker layouts, scene state
    array. Goal: six players standing in an arena.
@@ -215,7 +215,7 @@ and screen rectangles from the running game.
 Local co-op, dev instance, six virtual players. History is in the project changelog (not in this repository).
 
 Works without exceptions:
-- Lobby: six join, pick colours and ready; four players with the mod match stock.
+- Lobby: six join, pick colors and ready; four players with the mod match stock.
 - Run start, first room (six beasts with markers, bars and tooltips), first fight.
 - Bottom player bar: pages show five slots per row (`Layout/PlayerBarSlots`, stock seven) and scroll the rest, which
   puts six pages in one row at 0.82; four slots gives 0.92.

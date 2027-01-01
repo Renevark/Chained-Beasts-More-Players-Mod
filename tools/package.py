@@ -27,7 +27,7 @@ WHAT CHANGES
 - Enemy numbers and big boss health keep growing past four players the way the game grows them up to four.
   The values are under [Balance] in BepInEx\\config\\chainedbeasts.moreplayers.cfg; every player needs the
   same values.
-- More Colors adds eight beast colours, so six players can each have their own.
+- More Colors adds eight beast colors, so six players can each have their own.
 - With four or fewer players the game plays as it does without the mod.
 
 SAVES
@@ -38,8 +38,8 @@ TURNING IT OFF
 To play with unmodded players again, move BOTH MorePlayers.dll and MoreColors.dll out of BepInEx\\plugins and
 restart the game; put them back to play modded.
 Enabled = false in BepInEx\\config\\chainedbeasts.moreplayers.cfg turns off More Players only. The extra
-colours stay, and More Colors on its own does not check the other players: in a lobby with unmodded players an
-extra colour breaks their game. Do not mix More Colors with unmodded players.
+colors stay, and More Colors on its own does not check the other players: in a lobby with unmodded players an
+extra color breaks their game. Do not mix More Colors with unmodded players.
 
 AFTER A GAME UPDATE
 More Players checks the game's code before it changes anything. If an update has changed that code, it turns
